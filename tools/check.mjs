@@ -2,6 +2,7 @@
 // Sem URL usa http://127.0.0.1:8787. Também serve para conferir a produção: `node tools/check.mjs https://mexerica.app`.
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join } from "node:path";
+import vm from "node:vm";
 
 const base = (process.argv[2] || "http://127.0.0.1:8787").replace(/\/$/, "");
 const root = new URL("..", import.meta.url).pathname;
@@ -170,6 +171,52 @@ for (const f of [...html.filter((x) => !planos.includes(x)), "sitemap.xml", "llm
   ok(!/\/plans\b/.test(readFileSync(join(siteDir, f), "utf8")), `${f}: não cita a página de planos`);
 }
 
+// 3g. Erros de JavaScript no PostHog (site.js): desligado sem chave (nenhuma requisição), sem cookie nem storage, sem SDK, e as páginas legais citam o provedor.
+const siteJs = readFileSync(join(siteDir, "assets/site.js"), "utf8");
+const ini = siteJs.indexOf("// 10. erros de JavaScript no PostHog");
+const fim = siteJs.indexOf("var GTM_ID");
+const erroBloco = ini >= 0 && fim > ini ? siteJs.slice(ini, fim) : "";
+ok(/^var POSTHOG_KEY = "(phc_[A-Za-z0-9]+)?";$/m.test(erroBloco) && /^var POSTHOG_HOST = "https:\/\/us\.i\.posthog\.com";$/m.test(erroBloco), "assets/site.js: POSTHOG_KEY vazia (desligado) ou chave pública phc_, e host fixo");
+ok(!/document\.cookie|localStorage|sessionStorage|indexedDB|sendBeacon|XMLHttpRequest|innerHTML|eval\b|navigator\.|document\.referrer|\.userAgent/.test(erroBloco), "assets/site.js (erros de JS): sem cookie, storage, referrer, user agent nem eval");
+function rodaErros(chave) {
+  const handlers = {}, chamadas = [];
+  let acessoProibido = 0;
+  const janela = {
+    fetch: (url, opts) => { chamadas.push({ url, opts }); return Promise.resolve({}); },
+    addEventListener: (nome, fn) => { handlers[nome] = fn; },
+  };
+  const doc = { documentElement: { lang: "pt-BR" } };
+  for (const k of ["cookie", "referrer"]) Object.defineProperty(doc, k, { get() { acessoProibido++; return ""; }, set() { acessoProibido++; } });
+  const ctx = {
+    window: janela, document: doc, fetch: janela.fetch, URL, JSON, String, Array, Uint8Array,
+    location: { href: "https://mexerica.app/pt/docs/?q=1#x", origin: "https://mexerica.app", pathname: "/pt/docs/" },
+    crypto: { getRandomValues: (a) => { for (let i = 0; i < a.length; i++) a[i] = (i * 37 + 11) & 255; return a; } },
+  };
+  for (const k of ["localStorage", "sessionStorage"]) Object.defineProperty(ctx, k, { get() { acessoProibido++; return {}; } });
+  vm.runInNewContext(erroBloco.replace(/^var POSTHOG_KEY = ".*";$/m, 'var POSTHOG_KEY = "' + chave + '";'), ctx);
+  return { handlers, chamadas, acesso: () => acessoProibido };
+}
+const desl = rodaErros("");
+ok(!desl.handlers.error && !desl.handlers.unhandledrejection && desl.chamadas.length === 0, "erros de JS desligado (sem chave): nenhum listener e nenhuma requisição");
+const lig = rodaErros("phc_chavedeteste");
+lig.handlers.error({ filename: "https://mexerica.app/assets/site.js", lineno: 42, message: "x".repeat(300) + " https://a.com/?t=1 a@b.co", error: { name: "TypeError" } });
+lig.handlers.error({ filename: "https://mexerica.app/assets/site.js", lineno: 42, message: "x".repeat(300) + " https://a.com/?t=1 a@b.co", error: { name: "TypeError" } });
+lig.handlers.error({ filename: "https://www.googletagmanager.com/gtm.js", lineno: 1, message: "de terceiro", error: null });
+ok(lig.chamadas.length === 1, "erros de JS ligado: erro repetido vira um só evento e erro de script de terceiro é ignorado (" + lig.chamadas.length + ")");
+const ev = lig.chamadas[0] ? JSON.parse(lig.chamadas[0].opts.body) : {};
+const p = ev.properties || {};
+ok(lig.chamadas[0]?.url === "https://us.i.posthog.com/i/v0/e/?ip=0" && lig.chamadas[0].opts.credentials === "omit" && lig.chamadas[0].opts.referrerPolicy === "no-referrer", "erros de JS: envia ao host de captura com ip=0, sem credenciais nem referrer");
+ok(ev.event === "$exception" && /^[0-9a-f]{32}$/.test(ev.distinct_id) && p.$process_person_profile === false && p.page_path === "/pt/docs/" && p.page_lang === "pt-BR" && p.script_file === "/assets/site.js" && p.script_line === 42 && p.$exception_list?.[0]?.type === "TypeError" && p.$exception_list[0].value.length <= 200 && !/https?:|@/.test(p.$exception_list[0].value), "erros de JS: só as propriedades previstas (mensagem curta sem URL/e-mail, nome, arquivo, linha, idioma, caminho sem query)");
+ok(Object.keys(p).sort().join() === "$exception_list,$process_person_profile,page_lang,page_path,script_file,script_line", "erros de JS: nenhuma outra propriedade");
+for (let i = 0; i < 10; i++) lig.handlers.unhandledrejection({ reason: new Error("falha " + i) });
+ok(lig.chamadas.length === 5, "erros de JS: no máximo 5 eventos por carga (" + lig.chamadas.length + ")");
+ok(new Set(lig.chamadas.map((x) => JSON.parse(x.opts.body).distinct_id)).size === 1, "erros de JS: o mesmo distinct_id aleatório durante a carga da página");
+ok(lig.acesso() === 0, "erros de JS: não toca em cookie, referrer nem storage");
+for (const [f, nome] of [["privacy", "PostHog"], ["privacidade", "PostHog"], ["es/privacy", "PostHog"], ["subprocessors", "PostHog"], ["subprocessadores", "PostHog"], ["es/subprocessors", "PostHog"]]) {
+  const s = readFileSync(join(siteDir, f, "index.html"), "utf8");
+  ok(s.includes(nome) && /IP address|endereço IP|dirección IP|IP do visitante|IP del visitante/.test(s), f + ": cita " + nome + " e o descarte do IP");
+}
+
 // 4. Rotas no servidor (wrangler dev, produção ou worker local se 8787 não estiver aberto).
 import worker from "../worker/index.js";
 const mockEnv = {
@@ -246,6 +293,7 @@ for (const path of ["/", "/termos", "/pagina-que-nao-existe"]) {
   const h = (await get(path)).headers;
   const csp = h.get("content-security-policy") || "";
   ok(csp.includes("frame-ancestors 'none'") && csp.includes("default-src 'none'") && !/script-src[^;]*unsafe-inline/.test(csp), `${path}: CSP`);
+  ok(/connect-src[^;]* https:\/\/us\.i\.posthog\.com(;| |$)/.test(csp) && !/script-src[^;]*posthog/.test(csp), path + ": CSP libera o host de captura do PostHog só em connect-src");
   ok(/max-age=\d{7,}/.test(h.get("strict-transport-security") || ""), `${path}: HSTS`);
   ok(h.get("x-content-type-options") === "nosniff", `${path}: nosniff`);
   ok(!!h.get("referrer-policy"), `${path}: Referrer-Policy`);

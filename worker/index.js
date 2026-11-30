@@ -17,14 +17,15 @@ const LEGAL = {
 // que o site.js injeta quando GTM_ID ou GA_ID está preenchido. Nada de script inline.
 // Os estilos ainda vêm em atributos style e num <style> por página: por isso 'unsafe-inline' em style-src.
 // Os hosts do Google seguem a orientação oficial de CSP do gtag/gtm; o Himetrica usa cdn.himetrica.com
-// para o tracker.js e app.himetrica.com para a coleta (fetch e sendBeacon).
+// para o tracker.js e app.himetrica.com para a coleta (fetch e sendBeacon);
+// us.i.posthog.com recebe só o evento de erro de JavaScript (fetch de site.js, desligado enquanto POSTHOG_KEY estiver vazio).
 const CSP = [
   "default-src 'none'",
   "script-src 'self' https://www.googletagmanager.com https://cdn.himetrica.com https://clerk.mexerica.app https://challenges.cloudflare.com",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
   "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://img.clerk.com",
-  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://app.himetrica.com https://clerk.mexerica.app",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://app.himetrica.com https://clerk.mexerica.app https://us.i.posthog.com",
   "frame-src https://challenges.cloudflare.com",
   "manifest-src 'self'",
   "base-uri 'none'",
