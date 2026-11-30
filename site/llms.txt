@@ -25,28 +25,7 @@
 
 ## Documentation
 
-- [Documentation Index (EN)](https://mexerica.app/docs/) · [Documentação (PT)](https://mexerica.app/pt/docs/) · [Documentación (ES)](https://mexerica.app/es/docs/)
-- [Getting started (EN)](https://mexerica.app/docs/start/) · [Primeiros passos (PT)](https://mexerica.app/pt/docs/start/) · [Primeros pasos (ES)](https://mexerica.app/es/docs/start/)
-- [Berga, the leader (EN)](https://mexerica.app/docs/berga/) · [Berga, o líder (PT)](https://mexerica.app/pt/docs/berga/) · [Berga, el líder (ES)](https://mexerica.app/es/docs/berga/)
-- [Bots (EN)](https://mexerica.app/docs/bots/) · [Bots (PT)](https://mexerica.app/pt/docs/bots/) · [Bots (ES)](https://mexerica.app/es/docs/bots/)
-- [Build your team with Berga (EN)](https://mexerica.app/docs/build/) · [Monte sua equipe com o Berga (PT)](https://mexerica.app/pt/docs/build/) · [Arma tu equipo con Berga (ES)](https://mexerica.app/es/docs/build/)
-- [Who answers a message (EN)](https://mexerica.app/docs/who-answers/) · [Quem responde a uma mensagem (PT)](https://mexerica.app/pt/docs/who-answers/) · [Quién responde un mensaje (ES)](https://mexerica.app/es/docs/who-answers/)
-- [Teamwork (EN)](https://mexerica.app/docs/teamwork/) · [Trabalho em equipe (PT)](https://mexerica.app/pt/docs/teamwork/) · [Trabajo en equipo (ES)](https://mexerica.app/es/docs/teamwork/)
-- [Memory (EN)](https://mexerica.app/docs/memory/) · [Memória (PT)](https://mexerica.app/pt/docs/memory/) · [Memoria (ES)](https://mexerica.app/es/docs/memory/)
-- [Skills (EN)](https://mexerica.app/docs/skills/) · [Skills (PT)](https://mexerica.app/pt/docs/skills/) · [Skills (ES)](https://mexerica.app/es/docs/skills/)
-- [Routines (EN)](https://mexerica.app/docs/routines/) · [Rotinas (PT)](https://mexerica.app/pt/docs/routines/) · [Rutinas (ES)](https://mexerica.app/es/docs/routines/)
-- [WhatsApp (EN)](https://mexerica.app/docs/whatsapp/) · [WhatsApp (PT)](https://mexerica.app/pt/docs/whatsapp/) · [WhatsApp (ES)](https://mexerica.app/es/docs/whatsapp/)
-- [Apps and MCP (EN)](https://mexerica.app/docs/apps/) · [Apps e MCP (PT)](https://mexerica.app/pt/docs/apps/) · [Apps y MCP (ES)](https://mexerica.app/es/docs/apps/)
-- [Voice calls (EN)](https://mexerica.app/docs/voice/) · [Chamadas de voz (PT)](https://mexerica.app/pt/docs/voice/) · [Llamadas de voz (ES)](https://mexerica.app/es/docs/voice/)
-- [Approvals (EN)](https://mexerica.app/docs/approvals/) · [Aprovações (PT)](https://mexerica.app/pt/docs/approvals/) · [Aprobaciones (ES)](https://mexerica.app/es/docs/approvals/)
-- [Access per bot (EN)](https://mexerica.app/docs/access/) · [Acesso por bot (PT)](https://mexerica.app/pt/docs/access/) · [Acceso por bot (ES)](https://mexerica.app/es/docs/access/)
-- [The isolated Linux (EN)](https://mexerica.app/docs/isolated/) · [O Linux isolado (PT)](https://mexerica.app/pt/docs/isolated/) · [El Linux aislado (ES)](https://mexerica.app/es/docs/isolated/)
-- [Engines and plans (EN)](https://mexerica.app/docs/engines/) · [Motores e planos (PT)](https://mexerica.app/pt/docs/engines/) · [Motores y planes (ES)](https://mexerica.app/es/docs/engines/)
-- [Plan limits and cost (EN)](https://mexerica.app/docs/limits/) · [Limites e custo do plano (PT)](https://mexerica.app/pt/docs/limits/) · [Límites y costo del plan (ES)](https://mexerica.app/es/docs/limits/)
-- [More computers (EN)](https://mexerica.app/docs/computers/) · [Mais computadores (PT)](https://mexerica.app/pt/docs/computers/) · [Más computadoras (ES)](https://mexerica.app/es/docs/computers/)
-- [Phone apps (EN)](https://mexerica.app/docs/phone/) · [Apps no celular (PT)](https://mexerica.app/pt/docs/phone/) · [Apps en el celular (ES)](https://mexerica.app/es/docs/phone/)
-- [Linux servers (EN)](https://mexerica.app/docs/server/) · [Servidores Linux (PT)](https://mexerica.app/pt/docs/server/) · [Servidores Linux (ES)](https://mexerica.app/es/docs/server/)
-- [Privacy (EN)](https://mexerica.app/docs/privacy/) · [Privacidade (PT)](https://mexerica.app/pt/docs/privacy/) · [Privacidad (ES)](https://mexerica.app/es/docs/privacy/)
+- [Mexerica documentation](https://docs.mexerica.app/): user guides, features, architecture and developer reference
 
 ## Contact
 

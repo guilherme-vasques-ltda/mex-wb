@@ -99,7 +99,7 @@ var GA_ID = "";
 })();
 
 (function () {
-  // Memória de idioma para que o logo em /docs/ e /about/ volte para /pt/ ou /es/ quando a pessoa veio de lá.
+  // Memória de idioma para que o logo em /about/ volte para /pt/ ou /es/ quando a pessoa veio de lá.
   var docLang = (document.documentElement.lang || "en").toLowerCase();
   var path = window.location.pathname || "/";
   try {

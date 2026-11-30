@@ -167,7 +167,7 @@ for (const f of planos) {
   ok(/limite inteligente|límite inteligente|smart limit/.test(secao("power")) && /limite inteligente|límite inteligente|smart limit/.test(secao("teams")), `${f}: Power e Teams com IA incluída e limite inteligente`);
   ok(!/\btokens?\b|R\$ 49|USD 19|uso justo|fair use|uso justo|classif/i.test(s), `${f}: sem número de token, preço antigo, uso justo nem classificador`);
   const externos = [...s.matchAll(/href="(https?:[^"]+)"/g)].map((m) => m[1]);
-  ok(externos.every((h) => /^https:\/\/(github\.com\/guilherme-vasques-ltda\/mexerica-agents|accounts\.mexerica\.app\/waitlist|web\.mexerica\.app\/)$/.test(h)), `${f}: sem link de pagamento (só GitHub, lista de espera e login)`);
+  ok(externos.every((h) => /^https:\/\/(github\.com\/guilherme-vasques-ltda\/mexerica-agents|accounts\.mexerica\.app\/waitlist|web\.mexerica\.app\/|docs\.mexerica\.app\/(features\/routines)?)$/.test(h)), `${f}: sem link de pagamento (só GitHub, lista de espera, login e documentação)`);
   ok(Object.entries(precos[f]).every(([id, p]) => secao(id).includes(p)), `${f}: preço de cada plano (Light, Power e Teams)`);
 }
 for (const f of [...html.filter((x) => !planos.includes(x)), "sitemap.xml", "llms.txt", "robots.txt"]) {
@@ -271,9 +271,24 @@ const home = await get("/");
 ok(home.status === 200, `/: 200 (${home.status})`);
 
 // 4b. Rotas públicas principais: 200 direto, sem redirecionar.
-for (const path of ["/", "/pt/", "/es/", "/about/", "/docs/", "/routines/", "/vs/", "/pt/routines/", "/pt/vs/", "/es/routines/", "/es/vs/", "/cloud/", "/pt/cloud/", "/es/cloud/", "/assets/cloud.css", "/assets/cloud-waitlist.js", "/robots.txt", "/sitemap.xml", "/llms.txt", "/assets/site.js", "/assets/routines.js"]) {
+for (const path of ["/", "/pt/", "/es/", "/about/", "/routines/", "/vs/", "/pt/routines/", "/pt/vs/", "/es/routines/", "/es/vs/", "/cloud/", "/pt/cloud/", "/es/cloud/", "/assets/cloud.css", "/assets/cloud-waitlist.js", "/robots.txt", "/sitemap.xml", "/llms.txt", "/assets/site.js", "/assets/routines.js"]) {
   const r = await get(path);
   ok(r.status === 200, `${path}: 200 sem redirecionar (${r.status})`);
+}
+
+// 4b2. /docs saiu do site: 301 para docs.mexerica.app nas três línguas, sem sobrar página nem link interno.
+const docsRedirects = {
+  "/docs": "/", "/docs/": "/", "/docs/start/": "/usuarios/comecar", "/pt/docs/start": "/usuarios/comecar", "/es/docs/start/": "/usuarios/comecar",
+  "/docs/routines/": "/features/routines", "/pt/docs/": "/", "/es/docs/": "/", "/es/docs/memory/": "/", "/pt/docs/who-answers": "/",
+};
+for (const [path, destino] of Object.entries(docsRedirects)) {
+  const r = await get(path);
+  ok(r.status === 301 && r.headers.get("location") === "https://docs.mexerica.app" + destino, `${path}: 301 para docs.mexerica.app${destino} (${r.status} ${r.headers.get("location")})`);
+}
+ok(!(await get("/docsx/")).headers.get("location"), "/docsx/: não é redirecionado");
+ok(!files.some((f) => /^(?:(?:pt|es)\/)?docs\//.test(f)), "site/docs, site/pt/docs e site/es/docs não existem mais");
+for (const f of [...html, "sitemap.xml", "llms.txt"]) {
+  ok(!/https:\/\/mexerica\.app\/(?:(?:pt|es)\/)?docs\b|href="\/(?:(?:pt|es)\/)?docs\b/.test(readFileSync(join(siteDir, f), "utf8")), `${f}: sem link para /docs do próprio site`);
 }
 
 // 4c. Nada fora de site/ é publicado: tudo isso responde 404.
