@@ -146,6 +146,9 @@ export function uploadedVersion(output, previous) {
   return entry.version_id;
 }
 
+export const dryRunFlags = ['--dry-run', '--strict', '--keep-vars'];
+export const uploadFlags = source => ['--tag', source, '--keep-vars'];
+
 function runWrangler(target, scratch, additions = {}, flags = []) {
   const binary = new URL('./node_modules/wrangler/bin/wrangler.js', import.meta.url);
   const env = {
@@ -186,7 +189,7 @@ async function publish(env, target, scratch) {
   await checkTip(env, 'github: main antes do upload');
   const output = join(scratch, 'wrangler.jsonl');
   runWrangler(target, scratch, { CLOUDFLARE_ACCOUNT_ID: account, CLOUDFLARE_API_TOKEN: token, WRANGLER_OUTPUT_FILE_PATH: output },
-    ['--tag', source, '--strict', '--keep-vars']);
+    uploadFlags(source));
   verify(target, env.EXPECTED_DIGEST);
   const version = uploadedVersion(readFileSync(output, 'utf8'), previous);
   const uploaded = await cf(`${worker}/versions/${version}`, undefined, 'upload: leitura da versão');
@@ -219,7 +222,7 @@ async function mainCommand([operation, first, second], env) {
     try {
       verify(first, env.EXPECTED_DIGEST);
       if (operation === 'dry-run') {
-        runWrangler(first, scratch, {}, ['--dry-run', '--strict', '--keep-vars']);
+        runWrangler(first, scratch, {}, dryRunFlags);
         verify(first, env.EXPECTED_DIGEST);
         console.log('Wrangler dry-run aprovado.');
       } else {

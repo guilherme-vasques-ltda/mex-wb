@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { build, scanContent, verify } from './package.mjs';
-import { checkCredential, checkDestination, checkEnvironment, checkTip, checkTrigger, destino, failureDetail, lerDestino, request, StepError, uploadedVersion } from './publish.mjs';
+import { checkCredential, checkDestination, checkEnvironment, checkTip, checkTrigger, destino, dryRunFlags, uploadFlags, failureDetail, lerDestino, request, StepError, uploadedVersion } from './publish.mjs';
 
 const repo = destino.repo;
 const sha = 'a'.repeat(40);
@@ -250,4 +250,10 @@ test('a publication only proceeds while the protected main tip is still the vali
   } finally {
     globalThis.fetch = original;
   }
+});
+
+test('the real upload omits --strict while the dry-run keeps it', () => {
+  assert.ok(!uploadFlags(sha).includes('--strict'));
+  assert.deepEqual(uploadFlags(sha), ['--tag', sha, '--keep-vars']);
+  assert.ok(dryRunFlags.includes('--strict') && dryRunFlags.includes('--dry-run'));
 });
