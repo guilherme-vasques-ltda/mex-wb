@@ -20,7 +20,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #B4530A;outline-offset:2p
 .read h3{font-size:18px;line-height:26px;font-weight:600;margin:22px 0 6px}
 .read p{margin:0 0 14px}
 .plans-status{margin:0 0 28px;padding:12px 16px;border-radius:12px;background:#FFF1E0;border:1px solid #EADCC9;font-size:15px;line-height:23px}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch;margin:0}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch;margin:0}
 .plan{display:flex;flex-direction:column;padding:24px;background:#FFFFFF;border:1px solid #EADCC9;border-radius:16px}
 .read .plan-name{margin:0;font-size:24px;line-height:30px}
 .plan-tag{margin:4px 0 18px;color:#6E5A4C;font-size:15px;line-height:23px}
@@ -31,6 +31,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #B4530A;outline-offset:2p
 .plan-list li::before{content:"✓";content:"✓" / "";position:absolute;left:0;top:0;color:#3F7A26;font-weight:700}
 .plan-cta{margin-top:auto}
 .btn{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:48px;padding:10px 20px;border-radius:12px;font-weight:600;font-size:16px;line-height:22px;text-decoration:none;text-align:center;background:#F58A1F;color:#2A1C14;border:2px solid #F58A1F;transition:background-color 160ms ease,border-color 160ms ease}
+.btn[disabled]{opacity:.6;cursor:not-allowed}.btn[disabled]:hover{background:#F58A1F;border-color:#F58A1F}button.btn{width:100%;font-family:inherit}
 .btn:hover{background:#FFA23F;border-color:#FFA23F;color:#2A1C14}
 .btn.ghost{background:transparent;border-color:#2A1C14}
 .btn.ghost:hover{background:#2A1C14;border-color:#2A1C14;color:#FFF8EE}
@@ -45,10 +46,10 @@ a:focus-visible,button:focus-visible{outline:2px solid #B4530A;outline-offset:2p
 .plan-tag{min-height:46px}
 }
 @media (max-width:959px){
-.plans{grid-template-columns:1fr}
 .plan{padding:20px}
 }
 @media (max-width:720px){
+.plans{grid-template-columns:1fr}
 .read h2{font-size:23px;line-height:29px;margin-top:36px}
 .cmp,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block}
 .cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -91,16 +92,16 @@ a:focus-visible,button:focus-visible{outline:2px solid #B4530A;outline-offset:2p
 
   <main class="read" style="max-width: 1080px; margin: 0px auto; padding: clamp(32px, 5vh, 48px) 24px clamp(40px, 7vh, 72px);">
     <h1 style="margin: 0px 0px 12px; font-size: clamp(36px, 5vw, 52px); line-height: 1.08; letter-spacing: -0.02em;">Plans</h1>
-    <p style="font-size: 19px; line-height: 29px; color: rgb(110, 90, 76); max-width: 720px;">Run Mexerica free on your own computer, or choose Light or Teams for more people in one workspace and JEV included.</p>
-    <p class="plans-status">Light and Teams are not on sale yet: their buttons take you to the waitlist. Free takes you to the code on GitHub.</p>
+    <p style="font-size: 19px; line-height: 29px; color: rgb(110, 90, 76); max-width: 720px;">Run Mexerica free on your own computer, or choose Light, Power or Teams for more people in one workspace.</p>
+    <p class="plans-status">Light, Power and Teams are not on sale yet: their buttons stay off for now. Free takes you to the code on GitHub.</p>
 
     <div class="plans">
       <section class="plan" aria-labelledby="plan-free">
         <h2 class="plan-name" id="plan-free">Free</h2>
         <p class="plan-tag">100% free, on your own servers.</p>
         <p class="plan-price">USD 0</p>
-        <p class="plan-unit">no time limit</p>
-        <ul class="plan-list"><li>Runs on your own computer or your own VPS</li><li>Remote access through your own network (Tailscale or SSH, set up by hand)</li><li>JEV works with your own key</li><li>Just you: no Teams features</li></ul>
+        <p class="plan-unit">free to use</p>
+        <ul class="plan-list"><li>Runs on your own computer or your own VPS</li><li>Just you (1 person)</li><li>You sign in with your account as usual</li><li>To use it across computers, you connect the network by hand with Tailscale</li><li>App connectors with a small limit</li></ul>
         <div class="plan-cta"><a class="btn ghost" href="https://github.com/guilherme-vasques-ltda/mexerica-agents">View on GitHub</a></div>
       </section>
       <section class="plan" aria-labelledby="plan-light">
@@ -108,30 +109,41 @@ a:focus-visible,button:focus-visible{outline:2px solid #B4530A;outline-offset:2p
         <p class="plan-tag">For a small team of up to 3 people.</p>
         <p class="plan-price">USD 9</p>
         <p class="plan-unit">per workspace, per month</p>
-        <ul class="plan-list"><li>Up to 3 people in the workspace</li><li>JEV included</li><li>Runs on our cloud</li></ul>
-        <div class="plan-cta"><a class="btn" href="/cloud/">Join the waitlist</a></div>
+        <ul class="plan-list"><li>Up to 3 people in the workspace</li><li>Runs on your computer or your VPS</li><li>Access from anywhere through our tunnel, with no network setup</li><li>The accounts of the people in the workspace, managed by us</li><li>App connectors with a higher limit</li></ul>
+        <div class="plan-cta"><button class="btn" type="button" disabled>Coming soon</button></div>
+      </section>
+      <section class="plan" aria-labelledby="plan-power">
+        <h2 class="plan-name" id="plan-power">Power</h2>
+        <p class="plan-tag">For a small team of up to 5 people.</p>
+        <p class="plan-price">USD 25</p>
+        <p class="plan-unit">per workspace, per month</p>
+        <ul class="plan-list"><li>Up to 5 people in the workspace</li><li>Runs on your computer or your VPS</li><li>Access from anywhere through our tunnel</li><li>AI included, with a smart limit and a usage meter</li><li>Automatic triage (JEV)</li><li>App connectors with no call limit</li></ul>
+        <div class="plan-cta"><button class="btn" type="button" disabled>Coming soon</button></div>
       </section>
       <section class="plan" aria-labelledby="plan-teams">
         <h2 class="plan-name" id="plan-teams">Teams</h2>
         <p class="plan-tag">For teams of up to 10 people.</p>
-        <p class="plan-price">USD 19</p>
+        <p class="plan-price">USD 29</p>
         <p class="plan-unit">per workspace, per month</p>
-        <ul class="plan-list"><li>Up to 10 people in the workspace</li><li>JEV included</li><li>On our cloud or on your own machine</li></ul>
-        <div class="plan-cta"><a class="btn" href="/cloud/">Join the waitlist</a></div>
+        <ul class="plan-list"><li>Up to 10 people in the workspace</li><li>Everything in Light, for more people</li><li>Automatic triage (JEV)</li><li>AI included, with a smart limit and a usage meter</li></ul>
+        <div class="plan-cta"><button class="btn" type="button" disabled>Coming soon</button></div>
       </section>
     </div>
 
     <h2>Compare the plans</h2>
     <div class="cmp-wrap">
       <table class="cmp" role="table" aria-label="Plan comparison table">
-        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What you get</th><th scope="col" role="columnheader">Free</th><th scope="col" role="columnheader">Light</th><th scope="col" role="columnheader">Teams</th></tr></thead>
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What you get</th><th scope="col" role="columnheader">Free</th><th scope="col" role="columnheader">Light</th><th scope="col" role="columnheader">Power</th><th scope="col" role="columnheader">Teams</th></tr></thead>
         <tbody role="rowgroup">
-          <tr role="row"><th scope="row" role="rowheader">Price</th><td role="cell" data-label="Free">USD 0</td><td role="cell" data-label="Light">USD 9 per workspace, per month</td><td role="cell" data-label="Teams">USD 19 per workspace, per month</td></tr>
-          <tr role="row"><th scope="row" role="rowheader">People</th><td role="cell" data-label="Free">Just you, no Teams features</td><td role="cell" data-label="Light">Up to 3</td><td role="cell" data-label="Teams">Up to 10</td></tr>
-          <tr role="row"><th scope="row" role="rowheader">Where it runs</th><td role="cell" data-label="Free">Your own computer or VPS</td><td role="cell" data-label="Light">Our cloud</td><td role="cell" data-label="Teams">Our cloud or your own machine</td></tr>
-          <tr role="row"><th scope="row" role="rowheader">Remote access</th><td role="cell" data-label="Free">Your own network (Tailscale or SSH), set up by hand</td><td role="cell" data-label="Light">Through our cloud</td><td role="cell" data-label="Teams">Through our cloud, or your own network if you host it</td></tr>
-          <tr role="row"><th scope="row" role="rowheader">JEV</th><td role="cell" data-label="Free">Works with your own key</td><td role="cell" data-label="Light">Included</td><td role="cell" data-label="Teams">Included</td></tr>
-          <tr role="row"><th scope="row" role="rowheader">AI plans and third-party VPS</th><td role="cell" data-label="Free">Paid by you, directly to them</td><td role="cell" data-label="Light">Paid by you, directly to them</td><td role="cell" data-label="Teams">Paid by you, directly to them</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Price</th><td role="cell" data-label="Free">USD 0</td><td role="cell" data-label="Light">USD 9 per workspace, per month</td><td role="cell" data-label="Power">USD 25 per workspace, per month</td><td role="cell" data-label="Teams">USD 29 per workspace, per month</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">People</th><td role="cell" data-label="Free">Just you (1 person)</td><td role="cell" data-label="Light">Up to 3</td><td role="cell" data-label="Power">Up to 5</td><td role="cell" data-label="Teams">Up to 10</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Where it runs</th><td role="cell" data-label="Free">Your own computer or VPS</td><td role="cell" data-label="Light">Your computer or your VPS</td><td role="cell" data-label="Power">Your computer or your VPS</td><td role="cell" data-label="Teams">Your computer or your VPS</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Remote access</th><td role="cell" data-label="Free">Tailscale, connected by hand</td><td role="cell" data-label="Light">Our tunnel, with no network setup</td><td role="cell" data-label="Power">Our tunnel, with no network setup</td><td role="cell" data-label="Teams">Our tunnel, with no network setup</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Accounts</th><td role="cell" data-label="Free">You sign in with your account as usual</td><td role="cell" data-label="Light">Managed by us</td><td role="cell" data-label="Power">Managed by us</td><td role="cell" data-label="Teams">Managed by us</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">App connectors</th><td role="cell" data-label="Free">Small limit</td><td role="cell" data-label="Light">Higher limit</td><td role="cell" data-label="Power">No call limit</td><td role="cell" data-label="Teams">Higher limit</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Automatic triage (JEV)</th><td role="cell" data-label="Free">—</td><td role="cell" data-label="Light">—</td><td role="cell" data-label="Power">Included</td><td role="cell" data-label="Teams">Included</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Our AI</th><td role="cell" data-label="Free">—</td><td role="cell" data-label="Light">—</td><td role="cell" data-label="Power">Included, with a smart limit and a usage meter</td><td role="cell" data-label="Teams">Included, with a smart limit and a usage meter</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">AI plans and third-party VPS</th><td role="cell" data-label="Free">Paid by you, directly to them</td><td role="cell" data-label="Light">Paid by you, directly to them</td><td role="cell" data-label="Power">Paid by you, directly to them</td><td role="cell" data-label="Teams">Paid by you, directly to them</td></tr>
         </tbody>
       </table>
     </div>
@@ -139,13 +151,17 @@ a:focus-visible,button:focus-visible{outline:2px solid #B4530A;outline-offset:2p
     <section class="good" aria-labelledby="good-h">
     <h2 id="good-h">Good to know</h2>
     <h3>What is a workspace?</h3>
-    <p>A workspace is one Mexerica setup: its bots, memory and files, kept together. Light and Teams are priced per workspace, per month.</p>
+    <p>A workspace is one Mexerica setup: its bots, memory and files, kept together. Light, Power and Teams are priced per workspace, per month.</p>
+    <h3>Where do the paid plans run?</h3>
+    <p>On your own computer or your VPS, like Free. What the paid plans add is our tunnel for access from anywhere, the management of the workspace accounts and a higher limit on app connectors. Power and Teams also add automatic triage (JEV) and the included AI.</p>
     <h3>What is JEV?</h3>
-    <p>JEV is an optional helper that checks what comes in, such as a new email, and points it to the right bot, following the rules you set. It is included in Light and Teams. On Free, it works with your own key.</p>
+    <p>JEV is an optional helper that checks what comes in, such as a new email, and points it to the right bot, following the rules you set. It is included in Power and Teams.</p>
+    <h3>What is the smart limit?</h3>
+    <p>The AI included in Power and Teams has a smart limit. A meter shows how much of it you have used, as a percentage.</p>
     <h3>Who pays for the AI and the servers?</h3>
-    <p>You do, directly. The AI plans you connect and any VPS you rent from another company are paid to those providers. They are not part of any Mexerica price.</p>
+    <p>You do, directly. The AI plans you connect and any VPS you rent from another company are paid to those providers. They are not part of any Mexerica price. The AI included in Power and Teams is the exception: it comes with the plan.</p>
     <h3>Can I buy a plan today?</h3>
-    <p>Not yet. There is no checkout. Light and Teams lead to the waitlist; Free leads to the code and build notes on GitHub.</p>
+    <p>Not yet. There is no checkout. The Light, Power and Teams buttons stay off for now; Free leads to the code and build notes on GitHub.</p>
     <h3>Which currency?</h3>
     <p>Prices on this page are in US dollars. The Portuguese page shows them in reais.</p>
     </section>

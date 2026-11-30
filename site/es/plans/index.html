@@ -20,7 +20,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #B4530A;outline-offset:2p
 .read h3{font-size:18px;line-height:26px;font-weight:600;margin:22px 0 6px}
 .read p{margin:0 0 14px}
 .plans-status{margin:0 0 28px;padding:12px 16px;border-radius:12px;background:#FFF1E0;border:1px solid #EADCC9;font-size:15px;line-height:23px}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch;margin:0}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch;margin:0}
 .plan{display:flex;flex-direction:column;padding:24px;background:#FFFFFF;border:1px solid #EADCC9;border-radius:16px}
 .read .plan-name{margin:0;font-size:24px;line-height:30px}
 .plan-tag{margin:4px 0 18px;color:#6E5A4C;font-size:15px;line-height:23px}
@@ -31,6 +31,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #B4530A;outline-offset:2p
 .plan-list li::before{content:"✓";content:"✓" / "";position:absolute;left:0;top:0;color:#3F7A26;font-weight:700}
 .plan-cta{margin-top:auto}
 .btn{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:48px;padding:10px 20px;border-radius:12px;font-weight:600;font-size:16px;line-height:22px;text-decoration:none;text-align:center;background:#F58A1F;color:#2A1C14;border:2px solid #F58A1F;transition:background-color 160ms ease,border-color 160ms ease}
+.btn[disabled]{opacity:.6;cursor:not-allowed}.btn[disabled]:hover{background:#F58A1F;border-color:#F58A1F}button.btn{width:100%;font-family:inherit}
 .btn:hover{background:#FFA23F;border-color:#FFA23F;color:#2A1C14}
 .btn.ghost{background:transparent;border-color:#2A1C14}
 .btn.ghost:hover{background:#2A1C14;border-color:#2A1C14;color:#FFF8EE}
@@ -45,10 +46,10 @@ a:focus-visible,button:focus-visible{outline:2px solid #B4530A;outline-offset:2p
 .plan-tag{min-height:46px}
 }
 @media (max-width:959px){
-.plans{grid-template-columns:1fr}
 .plan{padding:20px}
 }
 @media (max-width:720px){
+.plans{grid-template-columns:1fr}
 .read h2{font-size:23px;line-height:29px;margin-top:36px}
 .cmp,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block}
 .cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -91,16 +92,16 @@ a:focus-visible,button:focus-visible{outline:2px solid #B4530A;outline-offset:2p
 
   <main class="read" style="max-width: 1080px; margin: 0px auto; padding: clamp(32px, 5vh, 48px) 24px clamp(40px, 7vh, 72px);">
     <h1 style="margin: 0px 0px 12px; font-size: clamp(36px, 5vw, 52px); line-height: 1.08; letter-spacing: -0.02em;">Planes</h1>
-    <p style="font-size: 19px; line-height: 29px; color: rgb(110, 90, 76); max-width: 720px;">Usa Mexerica gratis en tu propia computadora, o elige Light o Teams para tener más gente en un mismo workspace y JEV incluido.</p>
-    <p class="plans-status">Light y Teams todavía no están a la venta: sus botones llevan a la lista de espera. Free lleva al código en GitHub.</p>
+    <p style="font-size: 19px; line-height: 29px; color: rgb(110, 90, 76); max-width: 720px;">Usa Mexerica gratis en tu propia computadora, o elige Light, Power o Teams para tener más gente en un mismo workspace.</p>
+    <p class="plans-status">Light, Power y Teams todavía no están a la venta: sus botones quedan desactivados por ahora. Free lleva al código en GitHub.</p>
 
     <div class="plans">
       <section class="plan" aria-labelledby="plan-free">
         <h2 class="plan-name" id="plan-free">Free</h2>
         <p class="plan-tag">100% gratis, en tus propios servidores.</p>
         <p class="plan-price">USD 0</p>
-        <p class="plan-unit">sin límite de tiempo</p>
-        <ul class="plan-list"><li>Se ejecuta en tu computadora o en tu propia VPS</li><li>Acceso remoto por tu propia red (Tailscale o SSH, configurado a mano)</li><li>JEV funciona con tu propia clave</li><li>Solo para ti: sin las funciones de Teams</li></ul>
+        <p class="plan-unit">gratis</p>
+        <ul class="plan-list"><li>Se ejecuta en tu computadora o en tu propia VPS</li><li>Solo para ti (1 persona)</li><li>Entras con tu cuenta como siempre</li><li>Para usarlo entre computadoras, conectas la red a mano con Tailscale</li><li>Conectores de apps con un límite pequeño</li></ul>
         <div class="plan-cta"><a class="btn ghost" href="https://github.com/guilherme-vasques-ltda/mexerica-agents">Ver en GitHub</a></div>
       </section>
       <section class="plan" aria-labelledby="plan-light">
@@ -108,30 +109,41 @@ a:focus-visible,button:focus-visible{outline:2px solid #B4530A;outline-offset:2p
         <p class="plan-tag">Para un equipo pequeño, de hasta 3 personas.</p>
         <p class="plan-price">USD 9</p>
         <p class="plan-unit">por workspace, por mes</p>
-        <ul class="plan-list"><li>Hasta 3 personas en el workspace</li><li>JEV incluido</li><li>Se ejecuta en nuestra cloud</li></ul>
-        <div class="plan-cta"><a class="btn" href="/es/cloud/">Unirme a la lista de espera</a></div>
+        <ul class="plan-list"><li>Hasta 3 personas en el workspace</li><li>Se ejecuta en tu computadora o en tu VPS</li><li>Acceso desde cualquier lugar por nuestro túnel, sin configurar la red</li><li>Las cuentas de las personas del workspace, gestionadas por nosotros</li><li>Conectores de apps con un límite mayor</li></ul>
+        <div class="plan-cta"><button class="btn" type="button" disabled>Próximamente</button></div>
+      </section>
+      <section class="plan" aria-labelledby="plan-power">
+        <h2 class="plan-name" id="plan-power">Power</h2>
+        <p class="plan-tag">Para un equipo pequeño, de hasta 5 personas.</p>
+        <p class="plan-price">USD 25</p>
+        <p class="plan-unit">por workspace, por mes</p>
+        <ul class="plan-list"><li>Hasta 5 personas en el workspace</li><li>Se ejecuta en tu computadora o en tu VPS</li><li>Acceso desde cualquier lugar por nuestro túnel</li><li>IA incluida, con límite inteligente y contador de uso</li><li>Triaje automático (JEV)</li><li>Conectores de apps sin límite de llamadas</li></ul>
+        <div class="plan-cta"><button class="btn" type="button" disabled>Próximamente</button></div>
       </section>
       <section class="plan" aria-labelledby="plan-teams">
         <h2 class="plan-name" id="plan-teams">Teams</h2>
         <p class="plan-tag">Para equipos de hasta 10 personas.</p>
-        <p class="plan-price">USD 19</p>
+        <p class="plan-price">USD 29</p>
         <p class="plan-unit">por workspace, por mes</p>
-        <ul class="plan-list"><li>Hasta 10 personas en el workspace</li><li>JEV incluido</li><li>En nuestra cloud o en tu propia máquina</li></ul>
-        <div class="plan-cta"><a class="btn" href="/es/cloud/">Unirme a la lista de espera</a></div>
+        <ul class="plan-list"><li>Hasta 10 personas en el workspace</li><li>Todo lo de Light, para más gente</li><li>Triaje automático (JEV)</li><li>IA incluida, con límite inteligente y contador de uso</li></ul>
+        <div class="plan-cta"><button class="btn" type="button" disabled>Próximamente</button></div>
       </section>
     </div>
 
     <h2>Compara los planes</h2>
     <div class="cmp-wrap">
       <table class="cmp" role="table" aria-label="Tabla comparativa de los planes">
-        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Qué recibes</th><th scope="col" role="columnheader">Free</th><th scope="col" role="columnheader">Light</th><th scope="col" role="columnheader">Teams</th></tr></thead>
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Qué recibes</th><th scope="col" role="columnheader">Free</th><th scope="col" role="columnheader">Light</th><th scope="col" role="columnheader">Power</th><th scope="col" role="columnheader">Teams</th></tr></thead>
         <tbody role="rowgroup">
-          <tr role="row"><th scope="row" role="rowheader">Precio</th><td role="cell" data-label="Free">USD 0</td><td role="cell" data-label="Light">USD 9 por workspace, por mes</td><td role="cell" data-label="Teams">USD 19 por workspace, por mes</td></tr>
-          <tr role="row"><th scope="row" role="rowheader">Personas</th><td role="cell" data-label="Free">Solo tú, sin funciones de Teams</td><td role="cell" data-label="Light">Hasta 3</td><td role="cell" data-label="Teams">Hasta 10</td></tr>
-          <tr role="row"><th scope="row" role="rowheader">Dónde se ejecuta</th><td role="cell" data-label="Free">En tu computadora o en tu VPS</td><td role="cell" data-label="Light">En nuestra cloud</td><td role="cell" data-label="Teams">En nuestra cloud o en tu propia máquina</td></tr>
-          <tr role="row"><th scope="row" role="rowheader">Acceso remoto</th><td role="cell" data-label="Free">Por tu propia red (Tailscale o SSH), configurado a mano</td><td role="cell" data-label="Light">Por nuestra cloud</td><td role="cell" data-label="Teams">Por nuestra cloud, o por tu red si lo alojas tú</td></tr>
-          <tr role="row"><th scope="row" role="rowheader">JEV</th><td role="cell" data-label="Free">Funciona con tu propia clave</td><td role="cell" data-label="Light">Incluido</td><td role="cell" data-label="Teams">Incluido</td></tr>
-          <tr role="row"><th scope="row" role="rowheader">Planes de IA y VPS de terceros</th><td role="cell" data-label="Free">Los pagas tú, directo a ellos</td><td role="cell" data-label="Light">Los pagas tú, directo a ellos</td><td role="cell" data-label="Teams">Los pagas tú, directo a ellos</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Precio</th><td role="cell" data-label="Free">USD 0</td><td role="cell" data-label="Light">USD 9 por workspace, por mes</td><td role="cell" data-label="Power">USD 25 por workspace, por mes</td><td role="cell" data-label="Teams">USD 29 por workspace, por mes</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Personas</th><td role="cell" data-label="Free">Solo para ti (1 persona)</td><td role="cell" data-label="Light">Hasta 3</td><td role="cell" data-label="Power">Hasta 5</td><td role="cell" data-label="Teams">Hasta 10</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Dónde se ejecuta</th><td role="cell" data-label="Free">En tu computadora o en tu VPS</td><td role="cell" data-label="Light">En tu computadora o en tu VPS</td><td role="cell" data-label="Power">En tu computadora o en tu VPS</td><td role="cell" data-label="Teams">En tu computadora o en tu VPS</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Acceso remoto</th><td role="cell" data-label="Free">Tailscale, conectado a mano</td><td role="cell" data-label="Light">Por nuestro túnel, sin configurar la red</td><td role="cell" data-label="Power">Por nuestro túnel, sin configurar la red</td><td role="cell" data-label="Teams">Por nuestro túnel, sin configurar la red</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Cuentas</th><td role="cell" data-label="Free">Entras con tu cuenta como siempre</td><td role="cell" data-label="Light">Las gestionamos nosotros</td><td role="cell" data-label="Power">Las gestionamos nosotros</td><td role="cell" data-label="Teams">Las gestionamos nosotros</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Conectores de apps</th><td role="cell" data-label="Free">Límite pequeño</td><td role="cell" data-label="Light">Límite mayor</td><td role="cell" data-label="Power">Sin límite de llamadas</td><td role="cell" data-label="Teams">Límite mayor</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Triaje automático (JEV)</th><td role="cell" data-label="Free">—</td><td role="cell" data-label="Light">—</td><td role="cell" data-label="Power">Incluido</td><td role="cell" data-label="Teams">Incluido</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Nuestra IA</th><td role="cell" data-label="Free">—</td><td role="cell" data-label="Light">—</td><td role="cell" data-label="Power">Incluida, con límite inteligente y contador de uso</td><td role="cell" data-label="Teams">Incluida, con límite inteligente y contador de uso</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Planes de IA y VPS de terceros</th><td role="cell" data-label="Free">Los pagas tú, directo a ellos</td><td role="cell" data-label="Light">Los pagas tú, directo a ellos</td><td role="cell" data-label="Power">Los pagas tú, directo a ellos</td><td role="cell" data-label="Teams">Los pagas tú, directo a ellos</td></tr>
         </tbody>
       </table>
     </div>
@@ -139,13 +151,17 @@ a:focus-visible,button:focus-visible{outline:2px solid #B4530A;outline-offset:2p
     <section class="good" aria-labelledby="good-h">
     <h2 id="good-h">Bueno saber</h2>
     <h3>¿Qué es un workspace?</h3>
-    <p>Un workspace es una instalación de Mexerica: sus bots, su memoria y sus archivos, juntos. Light y Teams se cobran por workspace, por mes.</p>
+    <p>Un workspace es una instalación de Mexerica: sus bots, su memoria y sus archivos, juntos. Light, Power y Teams se cobran por workspace, por mes.</p>
+    <h3>¿Dónde se ejecutan los planes de pago?</h3>
+    <p>En tu computadora o en tu VPS, como Free. Lo que añaden los planes de pago es nuestro túnel para acceder desde cualquier lugar, la gestión de las cuentas del workspace y un límite mayor en los conectores de apps. Power y Teams añaden además el triaje automático (JEV) y la IA incluida.</p>
     <h3>¿Qué es JEV?</h3>
-    <p>JEV es un ayudante opcional que revisa lo que llega, como un correo nuevo, y lo dirige al bot correcto, según las reglas que tú definas. Viene incluido en Light y Teams. En Free, funciona con tu propia clave.</p>
+    <p>JEV es un ayudante opcional que revisa lo que llega, como un correo nuevo, y lo dirige al bot correcto, según las reglas que tú definas. Viene incluido en Power y Teams.</p>
+    <h3>¿Qué es el límite inteligente?</h3>
+    <p>La IA incluida en Power y Teams tiene un límite inteligente. Un contador muestra cuánto de él has usado, en porcentaje.</p>
     <h3>¿Quién paga la IA y los servidores?</h3>
-    <p>Tú, directo a ellos. Los planes de IA que conectas y cualquier VPS que alquiles a otra empresa se pagan a esos proveedores. Nada de eso forma parte del precio de Mexerica.</p>
+    <p>Tú, directo a ellos. Los planes de IA que conectas y cualquier VPS que alquiles a otra empresa se pagan a esos proveedores. Nada de eso forma parte del precio de Mexerica. La IA incluida en Power y Teams es la excepción: viene con el plan.</p>
     <h3>¿Puedo comprar un plan hoy?</h3>
-    <p>Todavía no. No hay pago en el sitio. Light y Teams llevan a la lista de espera; Free lleva al código y a las notas de instalación en GitHub.</p>
+    <p>Todavía no. No hay pago en el sitio. Los botones de Light, Power y Teams quedan desactivados por ahora; Free lleva al código y a las notas de instalación en GitHub.</p>
     <h3>¿En qué moneda?</h3>
     <p>Los precios de esta página están en dólares estadounidenses. La página en portugués los muestra en reales.</p>
     </section>
