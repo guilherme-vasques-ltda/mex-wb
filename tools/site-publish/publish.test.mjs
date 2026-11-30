@@ -129,6 +129,12 @@ test('only the attested account token, existing Worker and exact new version are
     assert.throws(() => uploadedVersion(JSON.stringify({ ...result, ...bad }), previous));
   }
   assert.throws(() => uploadedVersion(`${JSON.stringify(result)}\n${JSON.stringify(result)}`, previous));
+  const session = JSON.stringify({ type: 'wrangler-session', version: 1 });
+  assert.equal(uploadedVersion(`${session}\n${JSON.stringify(result)}\n`, previous), next);
+  assert.throws(() => uploadedVersion(session, previous), error => error instanceof StepError && error.rule.includes('version-upload ausente'));
+  assert.throws(() => uploadedVersion(`${session}\n${JSON.stringify({ ...result, type: 'other' })}`, previous), error => error instanceof StepError && error.rule.includes('version-upload ausente'));
+  assert.throws(() => uploadedVersion(`${session}\n${JSON.stringify(result)}\n${JSON.stringify(result)}`, previous), error => error instanceof StepError && error.rule.includes('version-upload ausente'));
+  assert.throws(() => uploadedVersion(`${session}\n${JSON.stringify({ ...result, preview_url: 'https://example.invalid' })}`, previous), error => error instanceof StepError && error.rule.includes('campo preview_url'));
 });
 
 test('package of the validated commit, byte changes, symlink, private paths and complete text scan', () => {
