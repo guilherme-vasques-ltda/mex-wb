@@ -154,10 +154,10 @@ export function uploadedVersion(output, previous) {
   return entry.version_id;
 }
 
-export function promotionProof(result, version) {
+export function promotionProof(result, id, version) {
   const [entry] = result.versions ?? [];
   const checks = {
-    id: uuid.test(result.id),
+    id: uuid.test(result.id) && result.id === id,
     versions: result.versions?.length === 1,
     version_id: entry?.version_id === version,
     percentage: entry?.percentage === 100,
@@ -220,7 +220,9 @@ async function publish(env, target, scratch) {
     strategy: 'percentage', versions: [{ version_id: version, percentage: 100 }],
     annotations: { 'workers/message': `Publicação estática ${source}` },
   }, 'promoção');
-  promotionProof(result, version);
+  gate(uuid.test(result.id), 'promoção', 'campo id não confirmado; confira o histórico antes de repetir');
+  const deployment = await cf(`${worker}/deployments/${result.id}`, undefined, 'promoção: leitura do deployment');
+  promotionProof(deployment, result.id, version);
   console.log(`Worker ${WORKER}: fonte ${source}, versão ${version}, anterior ${previous}, deployment ${result.id}.`);
 }
 

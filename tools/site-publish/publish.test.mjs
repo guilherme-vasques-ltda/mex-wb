@@ -264,11 +264,12 @@ test('the real upload omits --strict while the dry-run keeps it', () => {
   assert.ok(dryRunFlags.includes('--strict') && dryRunFlags.includes('--dry-run'));
 });
 
-test('the promotion must be one deployment of the uploaded version at 100% and names only the failing field', () => {
+test('the promotion read back from the deployment (the POST only returns its id) must be one deployment of the uploaded version at 100% and names only the failing field', () => {
   const deployment = { id: '33333333-3333-4333-9333-333333333333', versions: [{ version_id: next, percentage: 100 }] };
-  promotionProof(deployment, next);
-  const rule = (result) => { try { promotionProof(result, next); } catch (error) { return error instanceof StepError ? error.rule : 'outro'; } return 'aceito'; };
+  promotionProof(deployment, deployment.id, next);
+  const rule = (result) => { try { promotionProof(result, deployment.id, next); } catch (error) { return error instanceof StepError ? error.rule : 'outro'; } return 'aceito'; };
   assert.match(rule({ ...deployment, id: 'x' }), /campo id /);
+  assert.match(rule({ ...deployment, id: previous }), /campo id /);
   assert.match(rule({ ...deployment, versions: [] }), /campo versions /);
   assert.match(rule({ ...deployment, versions: deployment.versions.concat(deployment.versions) }), /campo versions /);
   assert.match(rule({ ...deployment, versions: [{ version_id: previous, percentage: 100 }] }), /campo version_id /);
