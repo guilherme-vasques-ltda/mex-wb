@@ -30,7 +30,6 @@ const files = [];
 })(siteDir, "");
 const html = files.filter((f) => f.endsWith(".html"));
 // Páginas da lista de espera da nuvem, em PR separado: o link vindo da página de planos é aceito até elas entrarem (remover depois).
-const cloudPendente = ["/cloud/", "/pt/cloud/", "/es/cloud/"].filter((p) => !files.includes(`${p.slice(1)}index.html`));
 
 // Nada fora de site/ é publicado: os arquivos do repositório não aparecem na lista.
 for (const fora of ["README.md", "THIRD_PARTY.md", "wrangler.jsonc", "worker/index.js", "tools/check.mjs"]) {
@@ -55,7 +54,7 @@ for (const f of html) {
     else continue;
     const clean = path.split("?")[0];
     const target = clean.endsWith("/") ? `${clean.slice(1)}index.html` : clean.slice(1);
-    ok(files.includes(target) || files.includes(`${clean.slice(1)}/index.html`) || cloudPendente.includes(clean), `${f}: link ${href}`);
+    ok(files.includes(target) || files.includes(`${clean.slice(1)}/index.html`), `${f}: link ${href}`);
   }
 }
 
@@ -129,7 +128,27 @@ for (const f of landings) {
   ok(!frase, `${f}: nenhuma frase promete responder clientes${frase ? ` (achou "${frase[0]}")` : ""}`);
 }
 
-// 3e. Página de planos (rascunho): existe nas 3 línguas, com noindex,nofollow, sem canonical nem hreflang, sem link de
+// 3e. Mexerica Cloud (rascunho): páginas fora de busca, sem link de nenhum lugar, formulário inerte por padrão e sem script de terceiro.
+const cloudPages = ["cloud/index.html", "pt/cloud/index.html", "es/cloud/index.html"];
+const cloudOwn = [...cloudPages, "assets/cloud.css", "assets/cloud-waitlist.js"];
+for (const f of cloudPages) {
+  ok(files.includes(f), `${f}: publicado`);
+  const s = readFileSync(join(siteDir, f), "utf8");
+  ok(/<meta name="robots" content="noindex,nofollow">/.test(s), `${f}: noindex,nofollow`);
+  ok(/<button type="submit" class="cw-btn" disabled>/.test(s) && !/<form[^>]*\saction=/.test(s), `${f}: formulário desligado (botão desativado, sem action)`);
+  ok(/href="\/(?:pt\/|es\/)?(?:privacy|privacidade)\/"/.test(s) && /type="checkbox"/.test(s), `${f}: caixa de consentimento com link da política`);
+  const scripts = [...s.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1]);
+  ok(scripts.length === 1 && scripts[0] === "/assets/cloud-waitlist.js", `${f}: só o script próprio (${scripts.join(", ") || "nenhum"})`);
+}
+const cloudJs = readFileSync(join(siteDir, "assets/cloud-waitlist.js"), "utf8");
+ok(/^var ENDPOINT = "(\/[^"]*)?";$/m.test(cloudJs), "assets/cloud-waitlist.js: ENDPOINT vazio (desligado) ou caminho da mesma origem");
+ok(!/innerHTML|outerHTML|insertAdjacentHTML|\beval\b|new Function|https?:\/\//.test(cloudJs), "assets/cloud-waitlist.js: sem innerHTML, eval nem endereço externo");
+for (const f of files.filter((x) => /\.(html|txt|xml|js|css)$/.test(x) && !cloudOwn.includes(x) && !/^(pt\/|es\/)?plans\//.test(x))) {
+  const s = readFileSync(join(siteDir, f), "utf8");
+  ok(!/\/cloud\/?["'<\s)]|cloud-waitlist|cloud\.css|Mexerica Cloud/i.test(s), `${f}: não menciona a página Mexerica Cloud`);
+}
+
+// 3f. Página de planos (rascunho): existe nas 3 línguas, com noindex,nofollow, sem canonical nem hreflang, sem link de
 //     pagamento, e nada a anuncia: nenhuma outra página, o sitemap.xml, o llms.txt nem o robots.txt a citam.
 const planos = ["plans/index.html", "pt/plans/index.html", "es/plans/index.html"];
 const precos = { "plans/index.html": ["USD 9", "USD 19"], "pt/plans/index.html": ["R$ 29", "R$ 49"], "es/plans/index.html": ["USD 9", "USD 19"] };
@@ -200,7 +219,7 @@ const home = await get("/");
 ok(home.status === 200, `/: 200 (${home.status})`);
 
 // 4b. Rotas públicas principais: 200 direto, sem redirecionar.
-for (const path of ["/", "/pt/", "/es/", "/about/", "/docs/", "/routines/", "/vs/", "/pt/routines/", "/pt/vs/", "/es/routines/", "/es/vs/", "/robots.txt", "/sitemap.xml", "/llms.txt", "/assets/site.js", "/assets/routines.js"]) {
+for (const path of ["/", "/pt/", "/es/", "/about/", "/docs/", "/routines/", "/vs/", "/pt/routines/", "/pt/vs/", "/es/routines/", "/es/vs/", "/cloud/", "/pt/cloud/", "/es/cloud/", "/assets/cloud.css", "/assets/cloud-waitlist.js", "/robots.txt", "/sitemap.xml", "/llms.txt", "/assets/site.js", "/assets/routines.js"]) {
   const r = await get(path);
   ok(r.status === 200, `${path}: 200 sem redirecionar (${r.status})`);
 }
