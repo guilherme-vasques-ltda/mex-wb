@@ -151,7 +151,7 @@ for (const f of files.filter((x) => /\.(html|txt|xml|js|css)$/.test(x) && !cloud
 // 3f. Página de planos (rascunho): existe nas 3 línguas, com noindex,nofollow, sem canonical nem hreflang, sem link de
 //     pagamento, e nada a anuncia: nenhuma outra página, o sitemap.xml, o llms.txt nem o robots.txt a citam.
 const planos = ["plans/index.html", "pt/plans/index.html", "es/plans/index.html"];
-const precos = { "plans/index.html": ["USD 9", "USD 19"], "pt/plans/index.html": ["R$ 29", "R$ 49"], "es/plans/index.html": ["USD 9", "USD 19"] };
+const precos = { "plans/index.html": { light: "USD 9", power: "USD 25", teams: "USD 29" }, "pt/plans/index.html": { light: "R$ 29", power: "R$ 79", teams: "R$ 99" }, "es/plans/index.html": { light: "USD 9", power: "USD 25", teams: "USD 29" } };
 for (const f of planos) {
   ok(files.includes(f), `${f}: existe`);
   const s = readFileSync(join(siteDir, f), "utf8");
@@ -159,13 +159,15 @@ for (const f of planos) {
   ok(!/rel="canonical"|hreflang="x-default"|rel="alternate"/.test(s), `${f}: sem canonical nem alternates`);
   ok(!/\bMEXE-\d|claude|gpt|gemini|capy/i.test(s), `${f}: sem texto de bastidor`);
   ok(s.includes('href="/plans/"') && s.includes('href="/pt/plans/"') && s.includes('href="/es/plans/"'), `${f}: seletor de idioma entre as 3 línguas`);
-  const botoes = ["plan-light", "plan-teams"].map((id) => s.match(new RegExp('id="' + id + '"[\\s\\S]*?<\\/section>'))?.[0] ?? "");
-  ok(botoes.every((b) => !/<a\b|href=/.test(b) && /<button[^>]*\bdisabled\b[^>]*>[^<]+<\/button>/.test(b)), `${f}: botões do Light e do Teams desativados, sem link`);
+  const secao = (id) => s.match(new RegExp('id="plan-' + id + '"[\\s\\S]*?<\\/section>'))?.[0] ?? "";
+  ok(["light", "power", "teams"].every((id) => !/<a\b|href=/.test(secao(id)) && /<button[^>]*\bdisabled\b[^>]*>[^<]+<\/button>/.test(secao(id))), `${f}: botões do Light, do Power e do Teams desativados, sem link`);
   ok(!/cloud|nuvem|nube|\bssh\b/i.test(s.replace(/<head>[\s\S]*?<\/head>/, "")), `${f}: sem cloud, nuvem nem SSH no texto`);
   ok(!/composio|plugin/i.test(s), `${f}: não cita o Composio nem plugins`);
+  ok(/limite inteligente|límite inteligente|smart limit/.test(secao("power")) && /limite inteligente|límite inteligente|smart limit/.test(secao("teams")), `${f}: Power e Teams com IA incluída e limite inteligente`);
+  ok(!/\btokens?\b|R\$ 49|USD 19|uso justo|fair use|uso justo|classif/i.test(s), `${f}: sem número de token, preço antigo, uso justo nem classificador`);
   const externos = [...s.matchAll(/href="(https?:[^"]+)"/g)].map((m) => m[1]);
   ok(externos.every((h) => /^https:\/\/(github\.com\/guilherme-vasques-ltda\/mexerica-agents|accounts\.mexerica\.app\/waitlist|web\.mexerica\.app\/)$/.test(h)), `${f}: sem link de pagamento (só GitHub, lista de espera e login)`);
-  ok(precos[f].every((p) => s.includes(p)), `${f}: preços do Light e do Teams (${precos[f].join(" e ")})`);
+  ok(Object.entries(precos[f]).every(([id, p]) => secao(id).includes(p)), `${f}: preço de cada plano (Light, Power e Teams)`);
 }
 for (const f of [...html.filter((x) => !planos.includes(x)), "sitemap.xml", "llms.txt", "robots.txt"]) {
   ok(!/\/plans\b/.test(readFileSync(join(siteDir, f), "utf8")), `${f}: não cita a página de planos`);
