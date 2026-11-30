@@ -8,7 +8,8 @@
 // 9. modal de lista de espera in-page (Clerk Waitlist em mexerica.app + fallback direto) e memória de idioma.
 
 // 10. erros de JavaScript no PostHog (desligado enquanto POSTHOG_KEY estiver vazio): só window error e unhandledrejection.
-// Sem SDK, cookie, storage, IP (ip=0), referrer, user agent nem identificação de pessoa; distinct_id aleatório por carga da página.
+// Sem SDK, cookie, storage, referrer nem identificação de pessoa; distinct_id aleatório por carga da página.
+// Não preencher POSTHOG_KEY antes de provar o descarte de IP e GeoIP no projeto (ip=0 só pede), trocar texto livre por campos permitidos e atualizar a política.
 var POSTHOG_KEY = "";
 var POSTHOG_HOST = "https://us.i.posthog.com";
 (function () {
