@@ -1,0 +1,73 @@
+# CI do site. A CI que termina verde num push na main dispara a publicação (publish-site.yml).
+# Roda em pull request sem segredo e com token só de leitura; PR de fork nunca recebe segredo.
+# O job site valida o site estático com tools/check.mjs (sem wrangler e sem segredo).
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - run: node tools/check.mjs
+
+  pacote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE_SOURCE_SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Testes do gate de publicação
+        run: node --test tools/site-publish/publish.test.mjs
+      - name: Montar o pacote do commit
+        run: node tools/site-publish/publish.mjs build . "$RUNNER_TEMP/site-package"
+      - name: Conferir o site offline
+        run: |
+          mkdir -m 700 "$RUNNER_TEMP/site-check"
+          cp -a "$RUNNER_TEMP/site-package/." "$RUNNER_TEMP/site-check/"
+          mkdir "$RUNNER_TEMP/site-check/tools"
+          cp tools/check.mjs "$RUNNER_TEMP/site-check/tools/check.mjs"
+          printf '%s\n' '{"type":"module"}' > "$RUNNER_TEMP/site-check/package.json"
+          if ! node "$RUNNER_TEMP/site-check/tools/check.mjs" > "$RUNNER_TEMP/site-check.log" 2>&1; then
+            echo '::error::tools/check.mjs falhou; saída suprimida.'
+            exit 1
+          fi
+      - name: Varrer o pacote completo com Gitleaks
+        run: |
+          mkdir -m 700 "$RUNNER_TEMP/site-scanner"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 60 \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz \
+            -o "$RUNNER_TEMP/site-scanner/gitleaks.tgz"
+          echo '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tgz' | (cd "$RUNNER_TEMP/site-scanner" && sha256sum -c)
+          tar -xzf "$RUNNER_TEMP/site-scanner/gitleaks.tgz" -C "$RUNNER_TEMP/site-scanner" gitleaks
+          if ! "$RUNNER_TEMP/site-scanner/gitleaks" dir --config tools/site-publish/gitleaks.toml --redact=100 \
+            --ignore-gitleaks-allow --no-banner "$RUNNER_TEMP/site-package" > "$RUNNER_TEMP/site-gitleaks.log" 2>&1; then
+            echo '::error::Gitleaks bloqueou o pacote; saída redigida e suprimida.'
+            exit 1
+          fi

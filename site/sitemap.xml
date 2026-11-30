@@ -1,0 +1,633 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://mexerica.app/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/about/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/about/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/about/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/pt/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/about/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/about/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/about/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/about/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/about/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/about/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/routines/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/routines/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/routines/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/routines/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/routines/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/pt/routines/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/routines/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/routines/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/routines/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/routines/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/routines/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/routines/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/routines/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/routines/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/routines/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/vs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/vs/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/vs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/vs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/vs/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/pt/vs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/vs/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/vs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/vs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/vs/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/vs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/vs/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/vs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/vs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/vs/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/privacy/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/privacidade/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/privacy/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/privacy/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/terms/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/termos/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/terms/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/termos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/terms/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/termos/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/terms/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/terms/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/termos/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/terms/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/subprocessors/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/subprocessors/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/subprocessadores/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/subprocessors/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/subprocessors/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/subprocessadores/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/subprocessors/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/subprocessadores/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/subprocessors/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/subprocessors/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/subprocessors/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/subprocessors/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/subprocessadores/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/subprocessors/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/subprocessors/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/docs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/pt/docs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/docs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/docs/access/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/access/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/access/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/access/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/access/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/pt/docs/access/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/access/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/access/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/access/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/access/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/docs/access/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/access/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/access/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/access/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/access/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/docs/approvals/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/approvals/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/approvals/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/approvals/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/approvals/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/pt/docs/approvals/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/approvals/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/approvals/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/approvals/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/approvals/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/docs/approvals/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/approvals/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/approvals/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/approvals/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/approvals/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/docs/apps/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/apps/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/apps/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/apps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/apps/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/pt/docs/apps/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/apps/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/apps/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/apps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/apps/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/docs/apps/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/apps/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/apps/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/apps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/apps/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/docs/berga/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/berga/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/berga/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/berga/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/berga/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/pt/docs/berga/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/berga/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/berga/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/berga/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/berga/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/docs/berga/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/berga/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/berga/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/berga/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/berga/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/docs/bots/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/bots/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/bots/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/bots/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/bots/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/pt/docs/bots/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/bots/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/bots/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/bots/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/bots/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/docs/bots/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/bots/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/bots/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/bots/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/bots/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/docs/build/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/build/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/build/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/build/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/build/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/pt/docs/build/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/build/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/build/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/build/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/build/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/docs/build/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/build/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/build/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/build/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/build/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/docs/computers/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/computers/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/computers/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/computers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/computers/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/pt/docs/computers/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/computers/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/computers/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/computers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/computers/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/docs/computers/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/computers/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/computers/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/computers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/computers/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/docs/engines/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/engines/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/engines/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/engines/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/engines/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/pt/docs/engines/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/engines/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/engines/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/engines/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/engines/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/docs/engines/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/engines/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/engines/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/engines/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/engines/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/docs/isolated/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/isolated/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/isolated/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/isolated/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/isolated/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/pt/docs/isolated/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/isolated/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/isolated/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/isolated/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/isolated/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/docs/isolated/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/isolated/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/isolated/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/isolated/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/isolated/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/docs/limits/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/limits/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/limits/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/limits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/limits/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/pt/docs/limits/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/limits/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/limits/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/limits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/limits/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/docs/limits/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/limits/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/limits/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/limits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/limits/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/docs/memory/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/memory/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/memory/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/memory/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/memory/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/pt/docs/memory/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/memory/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/memory/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/memory/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/memory/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/docs/memory/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/memory/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/memory/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/memory/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/memory/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/docs/phone/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/phone/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/phone/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/phone/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/phone/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/pt/docs/phone/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/phone/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/phone/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/phone/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/phone/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/docs/phone/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/phone/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/phone/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/phone/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/phone/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/docs/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/privacy/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/pt/docs/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/privacy/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/docs/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/privacy/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/docs/routines/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/routines/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/routines/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/routines/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/routines/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/pt/docs/routines/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/routines/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/routines/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/routines/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/routines/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/docs/routines/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/routines/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/routines/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/routines/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/routines/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/docs/server/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/server/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/server/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/server/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/server/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/pt/docs/server/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/server/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/server/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/server/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/server/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/docs/server/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/server/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/server/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/server/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/server/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/docs/skills/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/skills/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/skills/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/skills/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/skills/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/pt/docs/skills/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/skills/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/skills/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/skills/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/skills/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/docs/skills/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/skills/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/skills/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/skills/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/skills/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/docs/start/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/start/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/start/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/start/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/start/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/pt/docs/start/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/start/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/start/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/start/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/start/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/docs/start/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/start/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/start/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/start/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/start/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/docs/teamwork/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/teamwork/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/teamwork/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/teamwork/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/teamwork/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/pt/docs/teamwork/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/teamwork/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/teamwork/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/teamwork/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/teamwork/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/docs/teamwork/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/teamwork/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/teamwork/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/teamwork/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/teamwork/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/docs/voice/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/voice/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/voice/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/voice/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/voice/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/pt/docs/voice/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/voice/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/voice/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/voice/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/voice/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/docs/voice/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/voice/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/voice/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/voice/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/voice/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/docs/whatsapp/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/whatsapp/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/whatsapp/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/whatsapp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/whatsapp/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/pt/docs/whatsapp/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/whatsapp/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/whatsapp/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/whatsapp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/whatsapp/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/docs/whatsapp/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/whatsapp/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/whatsapp/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/whatsapp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/whatsapp/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/docs/who-answers/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/who-answers/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/who-answers/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/who-answers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/who-answers/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/pt/docs/who-answers/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/who-answers/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/who-answers/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/who-answers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/who-answers/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/docs/who-answers/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/docs/who-answers/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/docs/who-answers/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/docs/who-answers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/docs/who-answers/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/security/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/security/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/seguranca/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/security/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/security/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/seguranca/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/security/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/seguranca/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/security/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/security/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/security/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/security/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/seguranca/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/security/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/security/"/>
+  </url>
+</urlset>

@@ -1,0 +1,5 @@
+/.github/ @gavasques
+/tools/site-publish/ @gavasques
+/tools/check.mjs @gavasques
+/wrangler.jsonc @gavasques
+/worker/ @gavasques

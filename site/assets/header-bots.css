@@ -1,0 +1,351 @@
+/* Camada decorativa: os mexericinhas e o pingo do "i" entram pela frente dos textos do header. */
+.site-header{--header-width:1200px;--header-inset:24px;--bot-bottom:11px;--logo-w:165px;--logo-h:56px;--bot:38px;--travel:clamp(320px,76vw,880px);position:relative;isolation:isolate;width:100%;--header-bg:#FFEFD9;background:var(--header-bg);box-shadow:0 1px 0 rgba(42,28,20,.04),0 2px 12px rgba(42,28,20,.08);transition:box-shadow .2s ease}
+/* D492: tom pêssego + sombra no lugar da linha; com a página rolada (só no header fixo da landing) a sombra fica mais forte. */
+.site-header.is-scrolled{box-shadow:0 1px 0 rgba(42,28,20,.05),0 6px 20px rgba(42,28,20,.14)}
+/* No fundo pêssego, o seletor de idioma e o botão do menu (bege) sumiam: ficam num branco translúcido. */
+.site-header .langs{background:rgba(255,255,255,.6) !important}
+.site-header .mnav>summary{background:rgba(255,255,255,.6)}
+.header-landing{--header-inset:20px;--bot-bottom:11px}
+.header-docs{--header-width:1240px}
+.site-header .header-inner{position:relative;z-index:1;pointer-events:none}
+.site-header .header-inner> *{position:relative;z-index:1;pointer-events:auto}
+.site-header .mnav[open]{z-index:30}
+.site-header .header-home{flex-shrink:0;margin-right:calc(4 * (var(--bot) + 2px) + 8px)}
+/* Enquanto o pingo do "i" vem pulando com a turma, a logo mostra só "mexerıca" sem o mascote no topo. */
+.site-header.is-awaiting-mascot .header-home img,
+.site-header.is-entering .header-home img{clip-path:inset(58.5% 0 0 0)}
+.header-bots{position:absolute;inset:0;z-index:3;overflow-x:clip;overflow-y:visible;pointer-events:none;visibility:hidden}
+.header-bots.is-ready{visibility:visible}
+.header-bots-track{position:relative;width:calc(100% - var(--header-inset)*2);max-width:var(--header-width);height:100%;margin-inline:auto}
+.header-bot{--bot-index:0;position:absolute;left:calc(var(--logo-w) + 8px + var(--bot-index)*(var(--bot) + 2px));bottom:var(--bot-bottom);width:var(--bot);height:var(--bot);pointer-events:auto}
+.header-bot:nth-child(2){--bot-index:1}
+.header-bot:nth-child(3){--bot-index:2}
+.header-bot:nth-child(4){--bot-index:3}
+.header-bot img{display:block;width:var(--bot);height:var(--bot);object-fit:contain;transform-origin:50% 90%}
+/* O mascote (pingo do "i" da logo) viaja junto com os bots e no final salta e cai sobre o "i" da logo. */
+.header-mascot{position:absolute;left:0;bottom:var(--bot-bottom);width:var(--logo-w);height:var(--logo-h);pointer-events:none;opacity:0}
+.header-mascot img{display:block;width:100%;height:100%;object-fit:contain;clip-path:inset(0 0 41.5% 0);transform-origin:73.1% 55%}
+.header-bots.is-entering .header-mascot{opacity:1;animation:header-mascot-x 5.6s cubic-bezier(.36,0,.24,1) both}
+.header-bots.is-entering .header-mascot img{animation:header-mascot-y 5.6s ease-in-out both}
+.header-bots.is-entering .header-bot{pointer-events:none}
+.header-bots.is-entering .header-bot:nth-child(1){animation:header-bot0-x 5.6s cubic-bezier(.36,0,.24,1) both}
+.header-bots.is-entering .header-bot:nth-child(1) img{animation:header-bot0-y 5.6s ease-in-out both}
+.header-bots.is-entering .header-bot:nth-child(2){animation:header-bot1-x 5.6s cubic-bezier(.36,0,.24,1) both}
+.header-bots.is-entering .header-bot:nth-child(2) img{animation:header-bot1-y 5.6s ease-in-out both}
+.header-bots.is-entering .header-bot:nth-child(3){animation:header-bot2-x 5.6s cubic-bezier(.36,0,.24,1) both}
+.header-bots.is-entering .header-bot:nth-child(3) img{animation:header-bot2-y 5.6s ease-in-out both}
+.header-bots.is-entering .header-bot:nth-child(4){animation:header-bot3-x 5.6s cubic-bezier(.36,0,.24,1) both}
+.header-bots.is-entering .header-bot:nth-child(4) img{animation:header-bot3-y 5.6s ease-in-out both}
+.header-bots.is-idling .header-bot img{animation:header-breathe 1.3s ease-in-out 2}
+
+/* Trajetórias horizontais sincronizadas (batidas exatas em 25%, 34%, 43%, 63% e 72%, com recuo real para trás) */
+@keyframes header-mascot-x{
+  0%{transform:translateX(calc(var(--travel)*1 + 120px))}
+  10%{transform:translateX(calc(var(--travel)*.80 + 110px))}
+  18%{transform:translateX(calc(var(--travel)*.64 + 100px))}
+  25%{transform:translateX(calc(var(--travel)*.54 + 95px))}
+  34%{transform:translateX(calc(var(--travel)*.54 + 45px))}
+  43%{transform:translateX(calc(var(--travel)*.40 + 38px))}
+  52%{transform:translateX(calc(var(--travel)*.40 + 18px))}
+  63%{transform:translateX(calc(var(--travel)*.20 + 20px))}
+  72%{transform:translateX(calc(var(--travel)*.20 + 12px))}
+  80%{transform:translateX(calc(var(--travel)*.04 + 8px))}
+  87%{transform:translateX(2px)}
+  93%,100%{transform:none}
+}
+@keyframes header-bot0-x{
+  0%{transform:translateX(calc(var(--travel)*1 + 125px))}
+  10%{transform:translateX(calc(var(--travel)*.80 + 110px))}
+  18%{transform:translateX(calc(var(--travel)*.64 + 80px))}
+  25%{transform:translateX(calc(var(--travel)*.54 + 56px))}
+  34%{transform:translateX(calc(var(--travel)*.54 + 102px))}
+  43%{transform:translateX(calc(var(--travel)*.40 + 65px))}
+  52%{transform:translateX(calc(var(--travel)*.40 + 48px))}
+  63%{transform:translateX(calc(var(--travel)*.20 + 24px))}
+  72%{transform:translateX(calc(var(--travel)*.20 + 2px))}
+  80%,100%{transform:none}
+}
+@keyframes header-bot1-x{
+  0%{transform:translateX(calc(var(--travel)*1 + 165px))}
+  10%{transform:translateX(calc(var(--travel)*.80 + 155px))}
+  18%{transform:translateX(calc(var(--travel)*.64 + 130px))}
+  25%{transform:translateX(calc(var(--travel)*.54 + 104px))}
+  34%{transform:translateX(calc(var(--travel)*.54 + 98px))}
+  43%{transform:translateX(calc(var(--travel)*.40 + 140px))}
+  52%{transform:translateX(calc(var(--travel)*.40 + 105px))}
+  63%{transform:translateX(calc(var(--travel)*.20 + 20px))}
+  72%{transform:translateX(calc(var(--travel)*.20 + 58px))}
+  80%{transform:translateX(calc(var(--travel)*.04 + 16px))}
+  87%{transform:translateX(4px)}
+  93%,100%{transform:none}
+}
+@keyframes header-bot2-x{
+  0%{transform:translateX(calc(var(--travel)*1 + 205px))}
+  10%{transform:translateX(calc(var(--travel)*.80 + 195px))}
+  18%{transform:translateX(calc(var(--travel)*.64 + 175px))}
+  25%{transform:translateX(calc(var(--travel)*.54 + 148px))}
+  34%{transform:translateX(calc(var(--travel)*.54 + 136px))}
+  43%{transform:translateX(calc(var(--travel)*.40 + 144px))}
+  52%{transform:translateX(calc(var(--travel)*.40 + 118px))}
+  63%{transform:translateX(calc(var(--travel)*.20 + 68px))}
+  72%{transform:translateX(calc(var(--travel)*.20 + 54px))}
+  80%{transform:translateX(calc(var(--travel)*.04 + 32px))}
+  87%{transform:translateX(10px)}
+  93%,100%{transform:none}
+}
+@keyframes header-bot3-x{
+  0%{transform:translateX(calc(var(--travel)*1 + 245px))}
+  10%{transform:translateX(calc(var(--travel)*.80 + 240px))}
+  18%{transform:translateX(calc(var(--travel)*.64 + 220px))}
+  25%{transform:translateX(calc(var(--travel)*.54 + 190px))}
+  34%{transform:translateX(calc(var(--travel)*.54 + 150px))}
+  43%{transform:translateX(calc(var(--travel)*.40 + 140px))}
+  52%{transform:translateX(calc(var(--travel)*.40 + 186px))}
+  63%{transform:translateX(calc(var(--travel)*.20 + 115px))}
+  72%{transform:translateX(calc(var(--travel)*.20 + 88px))}
+  80%{transform:translateX(calc(var(--travel)*.04 + 48px))}
+  87%{transform:translateX(18px)}
+  93%{transform:translateX(4px)}
+  97%,100%{transform:none}
+}
+
+/* Saltos, tombos, trombadas e o pulo final do pingo do "i" sobre a logo */
+@keyframes header-mascot-y{
+  0%{transform:translateY(22px) scale(1.12)}
+  5%{transform:translateY(4px) rotate(-8deg) scale(1.04,1.18)}
+  10%{transform:translateY(23px) rotate(4deg) scale(1.18,.98)}
+  14%{transform:translateY(5px) rotate(-7deg) scale(1.05,1.17)}
+  18%{transform:translateY(23px) rotate(3deg) scale(1.16,1)}
+  21.5%{transform:translateY(8px) rotate(-5deg) scale(1.06,1.16)}
+  25%{transform:translateY(22px) rotate(14deg) scale(.96,1.22)}
+  29.5%{transform:translateY(0px) rotate(-18deg) scale(1.04,1.2)}
+  34%{transform:translateY(24px) rotate(-10deg) scale(1.22,.94)}
+  38.5%{transform:translateY(10px) rotate(6deg) scale(1.06,1.15)}
+  43%{transform:translateY(22px) rotate(0deg) scale(1.14,1.04)}
+  47.5%{transform:translateY(6px) rotate(-8deg) scale(1.05,1.17)}
+  52%{transform:translateY(23px) rotate(4deg) scale(1.17,.98)}
+  57.5%{transform:translateY(5px) rotate(-7deg) scale(1.05,1.17)}
+  63%{transform:translateY(22px) rotate(3deg) scale(1.15,1.02)}
+  67.5%{transform:translateY(9px) rotate(-5deg) scale(1.06,1.15)}
+  72%{transform:translateY(22px) rotate(0deg) scale(1.12,1.06)}
+  80%{transform:translateY(25px) rotate(-6deg) scale(1.26,.82)}
+  87%{transform:translateY(-16px) rotate(-8deg) scale(.92,1.12)}
+  93%{transform:translateY(3px) rotate(4deg) scale(1.18,.82)}
+  97%{transform:translateY(-5px) rotate(-2deg) scale(.96,1.05)}
+  100%{transform:none}
+}
+@keyframes header-bot0-y{
+  0%{transform:none}
+  5%{transform:translateY(-16px) rotate(-9deg) scale(.94,1.08)}
+  10%{transform:translateY(2px) rotate(4deg) scale(1.1,.9)}
+  14%{transform:translateY(-18px) rotate(-11deg) scale(.93,1.09)}
+  18%{transform:translateY(2px) rotate(5deg) scale(1.12,.89)}
+  21.5%{transform:translateY(-15px) rotate(-12deg) scale(.94,1.08)}
+  25%{transform:translateY(-4px) rotate(14deg) scale(.88,1.12)}
+  29.5%{transform:translateY(-16px) rotate(22deg) scale(.95,1.06)}
+  34%{transform:translateY(-2px) rotate(-14deg) scale(.9,1.1)}
+  38.5%{transform:translateY(-14px) rotate(-24deg) scale(.96,1.06)}
+  43%{transform:translateY(5px) rotate(-42deg) scale(1.2,.78)}
+  48%{transform:translateY(5px) rotate(-36deg) scale(1.16,.82)}
+  52%{transform:translateY(-14px) rotate(10deg) scale(.94,1.08)}
+  57.5%{transform:translateY(2px) rotate(-4deg) scale(1.1,.9)}
+  60%{transform:translateY(-11px) rotate(-7deg) scale(.95,1.06)}
+  63%{transform:translateY(1px) rotate(-14deg) scale(1.12,.88)}
+  67.5%{transform:translateY(-12px) rotate(-10deg) scale(.95,1.06)}
+  72%{transform:translateY(2px) rotate(4deg) scale(1.08,.92)}
+  76%{transform:translateY(-7px) rotate(-4deg) scale(.97,1.04)}
+  80%,87%{transform:none}
+  93%{transform:translateY(-5px) rotate(-4deg) scale(.97,1.04)}
+  100%{transform:none}
+}
+@keyframes header-bot1-y{
+  0%{transform:none}
+  6%{transform:translateY(-15px) rotate(-8deg) scale(.94,1.07)}
+  10%{transform:translateY(2px) rotate(4deg) scale(1.09,.91)}
+  14%{transform:translateY(-16px) rotate(-9deg) scale(.94,1.08)}
+  18%{transform:translateY(2px) rotate(4deg) scale(1.1,.9)}
+  22%{transform:translateY(-14px) rotate(-8deg) scale(.95,1.06)}
+  25%{transform:translateY(2px) rotate(3deg) scale(1.08,.92)}
+  30%{transform:translateY(-13px) rotate(-9deg) scale(.95,1.06)}
+  34%{transform:translateY(-2px) rotate(18deg) scale(.89,1.12)}
+  38.5%{transform:translateY(-17px) rotate(24deg) scale(.94,1.08)}
+  43%{transform:translateY(3px) rotate(14deg) scale(1.14,.86)}
+  47.5%{transform:translateY(-15px) rotate(-10deg) scale(.94,1.08)}
+  52%{transform:translateY(2px) rotate(4deg) scale(1.1,.9)}
+  57.5%{transform:translateY(-17px) rotate(-12deg) scale(.93,1.09)}
+  63%{transform:translateY(-2px) rotate(15deg) scale(.9,1.11)}
+  67.5%{transform:translateY(-15px) rotate(20deg) scale(.95,1.06)}
+  72%{transform:translateY(2px) rotate(-12deg) scale(1.12,.88)}
+  76%{transform:translateY(-13px) rotate(-9deg) scale(.95,1.06)}
+  80%{transform:translateY(2px) rotate(4deg) scale(1.08,.92)}
+  84%{transform:translateY(-8px) rotate(-5deg) scale(.97,1.04)}
+  87%,93%{transform:translateY(1px) scale(1.04,.96)}
+  96%{transform:translateY(-4px) rotate(3deg)}
+  100%{transform:none}
+}
+@keyframes header-bot2-y{
+  0%{transform:none}
+  5%{transform:translateY(-14px) rotate(-8deg) scale(.95,1.06)}
+  10%{transform:translateY(2px) rotate(4deg) scale(1.09,.91)}
+  14%{transform:translateY(-15px) rotate(-9deg) scale(.94,1.07)}
+  18%{transform:translateY(2px) rotate(4deg) scale(1.1,.9)}
+  25%{transform:translateY(-19px) rotate(-22deg) scale(.92,1.1)}
+  34%{transform:translateY(5px) rotate(-45deg) scale(1.22,.76)}
+  39%{transform:translateY(5px) rotate(-38deg) scale(1.18,.8)}
+  43%{transform:translateY(2px) rotate(-18deg) scale(1.14,.84)}
+  47.5%{transform:translateY(-16px) rotate(12deg) scale(.93,1.09)}
+  52%{transform:translateY(2px) rotate(-4deg) scale(1.1,.9)}
+  57.5%{transform:translateY(-15px) rotate(-9deg) scale(.94,1.07)}
+  63%{transform:translateY(2px) rotate(4deg) scale(1.09,.91)}
+  67.5%{transform:translateY(-12px) rotate(-7deg) scale(.95,1.06)}
+  72%{transform:translateY(2px) rotate(14deg) scale(1.12,.88)}
+  76%{transform:translateY(-11px) rotate(10deg) scale(.96,1.05)}
+  80%{transform:translateY(2px) rotate(-4deg) scale(1.08,.92)}
+  84%{transform:translateY(-12px) rotate(-8deg) scale(.95,1.06)}
+  90%{transform:translateY(2px) rotate(3deg) scale(1.06,.94)}
+  95%{transform:translateY(-4px) rotate(-3deg)}
+  100%{transform:none}
+}
+@keyframes header-bot3-y{
+  0%{transform:none}
+  6%{transform:translateY(-13px) rotate(-7deg) scale(.95,1.06)}
+  10%{transform:translateY(2px) rotate(4deg) scale(1.08,.92)}
+  14%{transform:translateY(-15px) rotate(-9deg) scale(.94,1.07)}
+  18%{transform:translateY(2px) rotate(4deg) scale(1.09,.91)}
+  22%{transform:translateY(-14px) rotate(-8deg) scale(.95,1.06)}
+  25%{transform:translateY(2px) rotate(4deg) scale(1.09,.91)}
+  30%{transform:translateY(-15px) rotate(-10deg) scale(.94,1.07)}
+  34%{transform:translateY(2px) rotate(5deg) scale(1.1,.9)}
+  38.5%{transform:translateY(-16px) rotate(-12deg) scale(.93,1.08)}
+  43%{transform:translateY(-2px) rotate(18deg) scale(.88,1.12)}
+  47.5%{transform:translateY(-18px) rotate(26deg) scale(.93,1.09)}
+  52%{transform:translateY(4px) rotate(32deg) scale(1.18,.8)}
+  57.5%{transform:translateY(-16px) rotate(-11deg) scale(.93,1.09)}
+  63%{transform:translateY(2px) rotate(4deg) scale(1.1,.9)}
+  67.5%{transform:translateY(-16px) rotate(-10deg) scale(.94,1.08)}
+  72%{transform:translateY(2px) rotate(4deg) scale(1.09,.91)}
+  76%{transform:translateY(-15px) rotate(-9deg) scale(.94,1.07)}
+  80%{transform:translateY(2px) rotate(4deg) scale(1.09,.91)}
+  85%{transform:translateY(-14px) rotate(-9deg) scale(.94,1.07)}
+  91%{transform:translateY(2px) rotate(4deg) scale(1.08,.92)}
+  96%{transform:translateY(-5px) rotate(-3deg)}
+  100%{transform:none}
+}
+@keyframes header-breathe{0%,100%{transform:none}50%{transform:scale(1.015,1.035)}}
+@keyframes header-wave{0%,100%{transform:none}35%{transform:translateY(-5px) rotate(-8deg)}65%{transform:translateY(-2px) rotate(5deg)}}
+@media (hover:hover) and (pointer:fine){.header-bots:not(.is-entering) .header-bot:hover img{animation:header-wave 420ms ease-in-out 1}}
+
+/* Navegação responsiva consolidada (sem conflito entre 860px e 1099px) */
+.mnav{display:none;position:relative}
+.mnav>summary{width:44px;height:44px;box-sizing:border-box;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#F5EBDD;color:#2A1C14;list-style:none;cursor:pointer}
+.mnav>summary::-webkit-details-marker{display:none}
+.mnav .mnav-close,.mnav[open] .mnav-open{display:none}
+.mnav[open] .mnav-close{display:inline}
+.mnav-panel{position:absolute;right:0;top:54px;width:min(260px,calc(100vw - 32px));box-sizing:border-box;padding:8px;background:#FFFFFF;border:1px solid #EADCC9;border-radius:16px;box-shadow:0 18px 48px rgba(42,28,20,0.16);display:flex;flex-direction:column;gap:2px;transform-origin:100% 0;z-index:20}
+.mnav[open] .mnav-panel{animation:menuIn 180ms cubic-bezier(0.22,1,0.36,1)}
+@keyframes menuIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+.mnav-panel a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;color:#2A1C14;text-decoration:none;font-weight:500}
+.mnav-panel a:hover{background:#FFF8EE;color:#2A1C14}
+.mnav-panel .mnav-cta{margin-top:6px;justify-content:center;background:#F58A1F;font-weight:600}
+.mnav-panel .mnav-cta:hover{background:#DD6F10}
+
+.lang-a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;text-decoration:none}
+.lang-a[aria-current]{cursor:default}
+.lang-a:not([aria-current]):hover{color:#2A1C14 !important}
+
+/* Login (web.mexerica.app): pílula secundária ao lado dos idiomas (#A04808, contraste AA sobre o pêssego);
+   na landing some do topo no celular (junto com o CTA) e fica no menu mobile. */
+.login-a:hover{background:#FFFFFF !important;color:#2A1C14 !important}
+.mnav-panel a.mnav-login{font-weight:600;color:#A04808}
+.mnav-panel a.mnav-login:hover{color:#2A1C14}
+
+@media (max-width:1099px){
+  .site-header .header-home{margin-right:calc(2 * (var(--bot) + 2px) + 8px)}
+  .header-bot:nth-child(n+3){display:none}
+  .header-landing .nav-links{display:none !important}
+  .header-landing .mnav{display:block}
+}
+@media (max-width:768px){.header-landing .nav-cta{display:none !important}.header-landing .login-a{display:none !important}}
+/* Celular: logo de 44 px (129 px de largura) e bots de 30 px. */
+@media (max-width:640px){.site-header{--logo-w:129px;--logo-h:44px;--bot:30px}.site-header .header-home img{height:min(44px, calc((100vw - 244px) / 2.94)) !important}}
+/* Headers de leitura têm mais links na mesma linha. */
+@media (max-width:600px){
+  .header-reading .header-home,.header-docs .header-home{margin-right:0}
+  .header-reading .header-bots,.header-docs .header-bots{display:none}
+}
+/* A 375 px, logo + idiomas + menu já preenchem a linha. */
+@media (max-width:480px){
+  .site-header .header-home{margin-right:0}
+  .header-bots{display:none}
+  .site-header .header-inner{gap:10px 8px !important;padding:10px 16px !important}
+}
+
+/* Modal in-page da Lista de espera (Clerk Waitlist integrado + fallback) */
+dialog.waitlist-dialog{width:min(460px,calc(100vw - 28px));max-height:calc(100svh - 32px);margin:auto;padding:24px;border:1px solid #EADCC9;border-radius:22px;background:#FFF8EE;color:#2A1C14;box-shadow:0 24px 64px rgba(42,28,20,.26);font-family:"DM Sans","DM Sans Fallback",system-ui,sans-serif;overflow-y:auto}
+dialog.waitlist-dialog::backdrop{background:rgba(42,28,20,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+dialog.waitlist-dialog[open]{animation:wlIn 200ms cubic-bezier(0.22,1,0.36,1)}
+@keyframes wlIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.wl-top{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
+.wl-top img{width:52px;height:56px;object-fit:contain;flex-shrink:0;margin-top:-2px}
+.wl-top h2{margin:0 0 4px;font:800 22px/1.15 Nunito,'Nunito Fallback',sans-serif;color:#2A1C14}
+.wl-top p{margin:0;font-size:14.5px;line-height:20px;color:#6E5A4C}
+.wl-close{margin-left:auto;width:44px;height:44px;border:1px solid #EADCC9;border-radius:10px;background:#FFFFFF;color:#2A1C14;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0}
+.wl-close:hover{background:#F5EBDD}
+.wl-box{background:#FFFFFF;border:1px solid #EADCC9;border-radius:16px;padding:16px;margin-bottom:12px}
+.wl-mount:empty{display:none}
+.wl-status{margin:0 0 12px;font-size:14px;color:#6E5A4C}
+.wl-ok{padding:14px 16px;border-radius:14px;background:#EAF3E1;border:1px solid #B7D79E;color:#2A1C14;font-size:14.5px;line-height:21px;margin-bottom:12px}
+.wl-actions{display:flex;flex-direction:column;gap:10px}
+.wl-direct{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;background:#F58A1F;color:#2A1C14 !important;font-weight:600;font-size:15px;text-decoration:none;text-align:center}
+.wl-direct:hover{background:#DD6F10}
+.wl-foot{margin:10px 0 0;font-size:12.5px;line-height:18px;color:#6E5A4C;text-align:center}
+
+/* Dicas de interatividade nas demos e link secundário no Hero */
+.demo-hint{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:#FFF1E0;border:1px solid #EADCC9;color:#A04808;font-size:11.5px;line-height:16px;font-weight:600;letter-spacing:.02em}
+.demo-dot{width:6px;height:6px;border-radius:999px;background:#F58A1F;animation:rec 1.6s ease-in-out infinite}
+@keyframes ctaPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,138,31,.45)}60%{box-shadow:0 0 0 7px rgba(245,138,31,0)}}
+.cta-pulse{animation:ctaPulse 2.4s cubic-bezier(0.22,1,0.36,1) infinite}
+.hero-more{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:14.5px;font-weight:600;color:#A04808;text-decoration:none}
+.hero-more:hover{color:#2A1C14;text-decoration:underline;text-underline-offset:3px}
+
+/* Vitrine "Por dentro do app" (Janela desktop da Mexerica) */
+.app-window{background:#FFFFFF;border:1px solid #D9C4A8;border-radius:20px;box-shadow:0 2px 6px rgba(42,28,20,.06),0 24px 60px -16px rgba(42,28,20,.16);overflow:hidden}
+.app-titlebar{display:flex;align-items:center;gap:8px;padding:10px 16px;background:#F5EBDD;border-bottom:1px solid #EADCC9;font-size:12.5px;color:#6E5A4C}
+.app-dots{display:flex;gap:6px;margin-right:6px}
+.app-dots i{width:11px;height:11px;border-radius:999px;display:block}
+.app-body{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:380px}
+.app-side{background:#FAF2E6;border-right:1px solid #EADCC9;padding:14px 12px;display:flex;flex-direction:column;gap:14px;font-size:13px}
+.app-side-sec{display:flex;flex-direction:column;gap:4px}
+.app-side-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#6E5A4C;padding:0 8px 2px}
+.app-side-row{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#2A1C14;font-weight:500}
+.app-side-row.is-active{background:#FFFFFF;box-shadow:0 1px 3px rgba(42,28,20,.08);font-weight:600}
+.app-main{background:#FFFDF9;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.app-composer{background:#FFFFFF;border:1px solid #D9C4A8;border-radius:18px;padding:10px 12px 10px 14px;box-shadow:0 6px 20px rgba(42,28,20,.06);display:flex;flex-direction:column;gap:8px}
+@media (max-width:760px){.app-body{grid-template-columns:1fr}.app-side{border-right:0;border-bottom:1px solid #EADCC9}}
+
+/* Grade complementar de Recursos & Roadmap (#features) */
+.eco-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin-top:16px}
+.eco-card{background:#FFFFFF;border:1px solid #EADCC9;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.eco-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.badge-ready{padding:2px 8px;border-radius:999px;background:#EAF3E1;color:#2F5E1C;font-size:11px;line-height:16px;font-weight:700;white-space:nowrap}
+.badge-soon{padding:2px 8px;border-radius:999px;background:#FFF1E0;color:#B4530A;font-size:11px;line-height:16px;font-weight:700;white-space:nowrap}
+.plat-tag{display:inline-flex;align-items:center;gap:4px;margin-top:2px;font-size:12px;font-weight:600;color:#B4530A;white-space:nowrap}
+
+/* Troca de página (idioma, docs, páginas legais): fusão curta em vez de piscar, com o header parado no lugar. */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .site-header{view-transition-name:site-header}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:200ms}
+}
+@media (prefers-reduced-motion:reduce){
+  .site-header{transition:none}
+  .header-bots{visibility:visible}
+  .site-header .header-home img{clip-path:none !important}
+  .header-mascot{display:none !important}
+  .site-header .header-bot,.site-header .header-bot img,.demo-dot,.cta-pulse,dialog.waitlist-dialog[open]{animation:none !important;transform:none !important}
+}
+html body a:hover{color:#B4530A}
+.lang-a,.login-a{position:relative}
+.lang-a::after,.login-a::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+[data-go]{position:relative}
+[data-go]::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}

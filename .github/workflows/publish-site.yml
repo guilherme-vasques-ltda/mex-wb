@@ -1,0 +1,190 @@
+name: Publicar site estático
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: ${{ (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success') && 'site-production' || format('descartado-{0}', github.run_id) }}
+  cancel-in-progress: false
+
+env:
+  SITE_SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  guard:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Validar contexto antes do checkout
+        env:
+          RUN_NAME: ${{ github.event.workflow_run.name }}
+          RUN_EVENT: ${{ github.event.workflow_run.event }}
+          RUN_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          RUN_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          RUN_HEAD_REPOSITORY: ${{ github.event.workflow_run.head_repository.full_name }}
+        run: |
+          expect() { [ "$2" = "$3" ] || { echo "::error::guard: $1"; exit 1; }; }
+          expect evento "$GITHUB_EVENT_NAME" workflow_run
+          expect ref "$GITHUB_REF" refs/heads/main
+          expect ref-protegida "$GITHUB_REF_PROTECTED" true
+          expect workflow-ref "$GITHUB_WORKFLOW_REF" "$GITHUB_REPOSITORY/.github/workflows/publish-site.yml@refs/heads/main"
+          expect tentativa "$GITHUB_RUN_ATTEMPT" 1
+          expect ci-nome "$RUN_NAME" CI
+          expect ci-evento "$RUN_EVENT" push
+          expect ci-branch "$RUN_BRANCH" main
+          expect ci-resultado "$RUN_CONCLUSION" success
+          expect ci-repositorio "$RUN_HEAD_REPOSITORY" "$GITHUB_REPOSITORY"
+          [[ "$SITE_SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]] || { echo '::error::guard: sha-formato'; exit 1; }
+          expect sha-na-ponta "$SITE_SOURCE_SHA" "$GITHUB_SHA"
+          # O repositório de destino (nome e, quando preenchido, ID) é conferido por publish.mjs protection, a partir de tools/site-publish/destino.json.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            /tools/site-publish/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Comprovar ambientes antes de referenciá-los
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node tools/site-publish/publish.mjs protection site-content-scan
+          node tools/site-publish/publish.mjs protection site-production
+
+  preflight:
+    needs: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: site-content-scan
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      digest: ${{ steps.package.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            /tools/site-publish/
+            /tools/check.mjs
+            /site/
+            /worker/index.js
+            /wrangler.jsonc
+            /.assetsignore
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Verificar ambiente do scanner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ENVIRONMENT_PROOF: ${{ secrets.SITE_SCAN_ENVIRONMENT_ID }}
+        run: node tools/site-publish/publish.mjs protection site-content-scan attested
+      - name: Montar pacote do SHA validado pela CI
+        id: package
+        run: node tools/site-publish/publish.mjs build . "$RUNNER_TEMP/site-package"
+      - name: Conferir site offline
+        run: |
+          mkdir -m 700 "$RUNNER_TEMP/site-check"
+          cp -a "$RUNNER_TEMP/site-package/." "$RUNNER_TEMP/site-check/"
+          mkdir "$RUNNER_TEMP/site-check/tools"
+          cp tools/check.mjs "$RUNNER_TEMP/site-check/tools/check.mjs"
+          printf '%s\n' '{"type":"module"}' > "$RUNNER_TEMP/site-check/package.json"
+          if ! node "$RUNNER_TEMP/site-check/tools/check.mjs" > "$RUNNER_TEMP/site-check.log" 2>&1; then
+            echo '::error::tools/check.mjs falhou; saída suprimida.'
+            exit 1
+          fi
+      - name: Gitleaks no pacote completo
+        run: |
+          mkdir -m 700 "$RUNNER_TEMP/site-scanner"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 60 \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz \
+            -o "$RUNNER_TEMP/site-scanner/gitleaks.tgz"
+          echo '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tgz' | (cd "$RUNNER_TEMP/site-scanner" && sha256sum -c)
+          tar -xzf "$RUNNER_TEMP/site-scanner/gitleaks.tgz" -C "$RUNNER_TEMP/site-scanner" gitleaks
+          if ! "$RUNNER_TEMP/site-scanner/gitleaks" dir --config tools/site-publish/gitleaks.toml --redact=100 \
+            --ignore-gitleaks-allow --no-banner "$RUNNER_TEMP/site-package" > "$RUNNER_TEMP/site-gitleaks.log" 2>&1; then
+            echo '::error::Gitleaks bloqueou o pacote; saída redigida e suprimida.'
+            exit 1
+          fi
+      - name: Verificar termos internos no conteúdo
+        env:
+          SITE_CONTENT_DENYLIST: ${{ secrets.SITE_CONTENT_DENYLIST }}
+        run: node tools/site-publish/publish.mjs scan "$RUNNER_TEMP/site-package"
+      - name: Instalar Wrangler fixado
+        run: npm ci --prefix tools/site-publish --ignore-scripts --no-audit --no-fund
+      - name: Dry-run de upload sem credencial
+        env:
+          EXPECTED_DIGEST: ${{ steps.package.outputs.digest }}
+        run: node tools/site-publish/publish.mjs dry-run "$RUNNER_TEMP/site-package"
+
+  site-production:
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: site-production
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            /tools/site-publish/
+            /tools/check.mjs
+            /site/
+            /worker/index.js
+            /wrangler.jsonc
+            /.assetsignore
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Reconstruir e conferir hash do preflight
+        env:
+          EXPECTED_DIGEST: ${{ needs.preflight.outputs.digest }}
+        run: |
+          node tools/site-publish/publish.mjs build . "$RUNNER_TEMP/site-package"
+          node tools/site-publish/publish.mjs verify "$RUNNER_TEMP/site-package"
+      - name: Instalar Wrangler fixado
+        run: npm ci --prefix tools/site-publish --ignore-scripts --no-audit --no-fund
+      - name: Comprovar ambiente de produção antes de usar o token
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ENVIRONMENT_PROOF: ${{ secrets.SITE_PRODUCTION_ENVIRONMENT_ID }}
+        run: node tools/site-publish/publish.mjs protection site-production attested
+      - name: Enviar e promover somente a versão validada
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_DIGEST: ${{ needs.preflight.outputs.digest }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.SITE_CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.SITE_CLOUDFLARE_ACCOUNT_ID }}
+          APPROVED_TOKEN_ID: ${{ vars.SITE_CLOUDFLARE_TOKEN_ID }}
+        run: node tools/site-publish/publish.mjs publish "$RUNNER_TEMP/site-package"

@@ -1,0 +1,7 @@
+{
+  "name": "site-publish",
+  "private": true,
+  "dependencies": {
+    "wrangler": "4.167.0"
+  }
+}

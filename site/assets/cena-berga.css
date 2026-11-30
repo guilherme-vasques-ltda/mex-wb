@@ -1,0 +1,100 @@
+/* Cena "Como funciona" da landing (Você → Berga → bots → ajudantes). Só as cores, fontes, raios e sombras do site.
+   Sem JavaScript vale a lista .cena-lista (cartões legíveis). Com JavaScript, assets/cena-berga.js monta o palco
+   por cima e a lista fica só para leitor de tela. Nada de @keyframes aqui: o movimento é todo do JS. */
+.cena{--ink:#2A1C14;--ink-2:#6E5A4C;--line:#EADCC9;--card:#FFFFFF;--surface:#FFF8EE;--raised:#F5EBDD;--peach:#FFF1E0;--mx:#F58A1F;--mx-dark:#B4530A;--feixe:rgba(245,138,31,.38);--display:Nunito,"Nunito Fallback",sans-serif;--sans:"DM Sans","DM Sans Fallback",system-ui,sans-serif;position:relative;color:var(--ink)}
+.cena-head{max-width:900px;margin:0 auto var(--head);text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.cena-eyebrow{font-size:13px;line-height:16px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#B4530A}
+.cena-head h2{margin:0;font-family:Nunito,"Nunito Fallback",sans-serif;font-weight:800;font-size:clamp(32px,4vw,46px);line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+.cena-head h2 span{display:inline-block}
+.cena-head p{max-width:640px;margin:0;font-size:17px;line-height:26px;color:#6E5A4C;text-wrap:pretty}
+
+/* ---------- sem JavaScript: lista legível ---------- */
+.cena-lista{display:grid;gap:16px}
+.cena-lista p{margin:0}
+.cena-l-voce,.cena-l-berga,.cena-l-bot{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.cena-l-msgs{margin:8px 0 0;padding:0 0 0 20px;color:var(--ink-2)}
+.cena-l-msgs li::before{content:"“"}.cena-l-msgs li::after{content:"”"}
+.cena-l-berga{display:flex;align-items:center;gap:14px}
+.cena-l-berga img{flex:none;width:52px;height:64px;object-fit:contain}
+.cena-l-bots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.cena-l-bot{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;align-items:start}
+.cena-l-bot>img{grid-row:span 2;width:44px;height:44px;object-fit:contain}
+.cena-l-nome{font-weight:600;font-size:16px;line-height:22px}
+.cena-l-desc{font-size:14px;line-height:20px;color:var(--ink-2)}
+.cena-l-aj{grid-column:1/-1;list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.cena-l-aj li{padding:3px 10px;border-radius:999px;background:var(--peach);font-size:13px;line-height:18px;color:var(--ink-2)}
+.cena-dica{display:none;margin:14px 0 0;text-align:center;font-size:13.5px;line-height:20px;color:var(--ink-2)}
+.cena-js .cena-dica{display:block}
+.cena-js .cena-lista{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* ---------- chip de estado e botão Pausar/Continuar ---------- */
+.cena-chipbox{display:flex;justify-content:center}
+.cena-chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;box-sizing:border-box;padding:4px 4px 4px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:600 13.5px/18px var(--sans);color:var(--ink-2)}
+.cena-chip>i{flex:none;width:8px;height:8px;border-radius:50%;background:#5C9B3A;box-shadow:0 0 0 4px rgba(92,155,58,.18);transition:background-color 300ms ease,box-shadow 300ms ease}
+.cena-chip.ativo>i{background:var(--mx);box-shadow:0 0 0 4px rgba(245,138,31,.22)}
+.cena-chip button{position:relative;min-height:32px;border:0;border-radius:999px;background:var(--raised);color:var(--ink);font:600 13px/18px var(--sans);padding:0 14px;cursor:pointer}
+.cena-chip button::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+.cena[data-estado="parado"] .cena-chip button{display:none}
+.cena[data-estado="parado"] .cena-chip{padding-right:14px}
+@media (hover:hover) and (pointer:fine){.cena-chip button:hover{background:#EADCC9}}
+
+/* ---------- palco ---------- */
+.cena-palco{position:relative;margin:18px auto 0}
+.cena-fx{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.cena-no{position:absolute;left:0;top:0}
+.cena-voce{width:230px;box-sizing:border-box;background:var(--card);border-radius:20px;padding:12px;box-shadow:0 1px 2px rgba(42,28,20,.08),0 18px 48px rgba(42,28,20,.10),0 0 calc(var(--g,0)*28px) calc(var(--g,0)*3px) rgba(245,138,31,calc(var(--g,0)*.45))}
+.cena-quem{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cena-av{flex:none;width:40px;height:40px;border-radius:50%;background:var(--peach);position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.cena-av::before{content:"";position:absolute;left:13px;top:7px;width:14px;height:14px;border-radius:50%;background:#C98A55}
+.cena-av::after{content:"";position:absolute;left:6px;top:24px;width:28px;height:28px;border-radius:50%;background:#C98A55}
+.cena-quem strong{display:block;font:800 15px/19px var(--display)}
+.cena-quem span{display:block;font-size:12.5px;line-height:16px;color:var(--ink-2)}
+.cena-campo{position:relative;height:116px;box-sizing:border-box;border-radius:14px;background:var(--raised);padding:8px 40px 8px 11px;font-size:13.5px;line-height:19px;color:var(--ink);overflow:hidden;transition:background-color 250ms ease,border-radius 250ms cubic-bezier(0.22,1,0.36,1)}
+.cena-campo.enviado{background:var(--mx);border-radius:16px 16px 4px 16px}
+.cena-ph{color:var(--ink-2)}
+.cena-cursor{display:inline-block;width:2px;height:1.05em;background:var(--mx-dark);vertical-align:-.15em;margin-left:1px}
+.cena-env{position:absolute;right:7px;bottom:7px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--ink-2);transition:background-color 200ms ease,color 200ms ease}
+.cena-env.pronto{background:var(--ink);color:#FFF8EE}
+.cena-campo.enviado .cena-env{background:rgba(255,255,255,.55);color:var(--ink)}
+.cena-env svg{width:15px;height:15px}
+.cena-toque{position:absolute;right:7px;bottom:7px;width:28px;height:28px;box-sizing:border-box;border-radius:50%;border:2px solid var(--ink);opacity:0}
+.cena-mouse{position:absolute;width:20px;height:20px;right:-4px;bottom:-8px;opacity:0;filter:drop-shadow(0 2px 3px rgba(42,28,20,.35))}
+
+.cena-berga{width:170px;display:flex;flex-direction:column;align-items:center}
+.cena-miolo{position:relative;width:150px;height:150px;display:grid;place-items:center}
+.cena-halo{position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(closest-side,rgba(245,138,31,.42),rgba(245,138,31,0) 72%);opacity:0}
+.cena-miolo img{position:relative;width:auto;height:136px;filter:drop-shadow(0 14px 16px rgba(120,60,0,.28))}
+.cena-rotulo{display:flex;align-items:center;gap:8px;margin-top:2px;white-space:nowrap;font:800 20px/24px var(--display)}
+.cena-tag{font:700 11px/16px var(--sans);letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--peach);color:#B4530A}
+
+.cena-bot{display:flex;align-items:center;gap:10px;width:210px;height:60px;box-sizing:border-box;margin:0;padding:0 12px 0 8px;text-align:left;font:600 15px/18px var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  border-color:color-mix(in srgb,var(--mx) calc(var(--g,0)*100%),var(--line));
+  box-shadow:0 1px 2px rgba(42,28,20,.06),0 8px 22px -14px rgba(42,28,20,.35),0 0 calc(var(--g,0)*24px) calc(var(--g,0)*3px) rgba(245,138,31,calc(var(--g,0)*.55))}
+.cena-bot[aria-pressed="true"]{border-color:var(--mx-dark);box-shadow:0 0 0 2px var(--mx),0 8px 22px -14px rgba(42,28,20,.35)}
+.cena-bot img{flex:none;width:44px;height:44px;object-fit:contain}
+.cena-bot span{min-width:0}
+.cena-aj{display:flex;flex-direction:column;align-items:center;gap:4px;width:100px}
+.cena-bola{width:40px;height:40px;box-sizing:border-box;border-radius:50%;background:var(--card);display:grid;place-items:center;
+  border:1px solid color-mix(in srgb,var(--mx) calc(var(--g,0)*100%),var(--line));
+  box-shadow:0 6px 14px -8px rgba(42,28,20,.45),0 0 calc(var(--g,0)*16px) calc(var(--g,0)*2px) rgba(245,138,31,calc(var(--g,0)*.55))}
+.cena-bola img{width:30px;height:30px;object-fit:contain}
+.cena-leg{max-width:100%;text-align:center;font:600 11.5px/14px var(--sans);color:var(--ink-2)}
+
+/* ---------- só a partir de 768 px: abaixo disso a seção inteira some (sem vão; a página segue para #berga) e o link
+   "See how it works ↓" do topo troca para a versão que leva a #berga. Mesmo limite do matchMedia de cena-berga.js. ---------- */
+.cena-link-cel{display:none}
+@media not all and (min-width:768px){#how-it-works,.cena-link{display:none}.cena-link-cel{display:inline}}
+
+/* ---------- palco estreito (menos de 1040 px, ou seja, de 768 a ~1080 px de tela): cada bot vira um bloco, com os
+   ajudantes embaixo ---------- */
+.cena-cel .cena-berga{width:150px}
+.cena-cel .cena-miolo{width:112px;height:112px}
+.cena-cel .cena-miolo img{width:auto;height:100px}
+.cena-cel .cena-halo{inset:-22px}
+.cena-cel .cena-rotulo{font-size:18px;line-height:22px}
+.cena-cel .cena-bot{width:var(--bw,280px);height:56px}
+.cena-cel .cena-bot img{width:40px;height:40px}
+.cena-cel .cena-aj{width:var(--aw,92px);gap:3px}
+.cena-cel .cena-bola{width:34px;height:34px}
+.cena-cel .cena-bola img{width:25px;height:25px}
+.cena-cel .cena-leg{font-size:11px;line-height:13px}

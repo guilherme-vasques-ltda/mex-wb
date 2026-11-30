@@ -1,0 +1,1683 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<title>Mexerica · Uma equipe de agentes de IA, liderada pelo Berga</title>
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Mexerica · Uma equipe de agentes de IA, liderada pelo Berga">
+<meta property="og:description" content="Mexerica é um app open source em desenvolvimento. O Berga, líder da equipe, coordena bots que rodam no seu próprio computador.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mexerica">
+<meta property="og:url" content="https://mexerica.app/pt/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:image" content="https://mexerica.app/assets/capa-compartilhamento-mascote-1200x630.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mexerica · Uma equipe de agentes de IA, liderada pelo Berga">
+<meta name="twitter:description" content="Mexerica é um app open source em desenvolvimento. O Berga, líder da equipe, coordena bots que rodam no seu próprio computador.">
+<meta name="twitter:image" content="https://mexerica.app/assets/capa-compartilhamento-mascote-1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Mexerica","legalName":"Guilherme Vasques Ltda","url":"https://mexerica.app/","logo":"https://mexerica.app/assets/logo-mexerica.png","sameAs":["https://x.com/Ga_Vasques"]},{"@type":"SoftwareApplication","name":"Mexerica","applicationCategory":"BusinessApplication","description":"Mexerica é um app open source em desenvolvimento. O Berga, líder da equipe, coordena bots que rodam no seu próprio computador.","url":"https://mexerica.app/pt/","license":"https://www.apache.org/licenses/LICENSE-2.0"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quanto custa?","acceptedAnswer":{"@type":"Answer","text":"O app é gratuito e de código aberto (Apache-2.0). A versão oficial exige uma conta Mexerica gratuita, sem cobrança. Os provedores que você conectar podem cobrar à parte."}},{"@type":"Question","name":"Preciso de chave de API?","acceptedAnswer":{"@type":"Answer","text":"Depende do motor. Alguns fazem login pela própria conta (o Codex usa um código de dispositivo); outros exigem uma chave configurada por você."}},{"@type":"Question","name":"É seguro deixar os agentes trabalharem?","acceptedAnswer":{"@type":"Answer","text":"Cada bot usa apenas as ferramentas que você ativar. Algumas ações pedem o seu sim antes, mas nem toda ação que um motor pode executar é coberta. Revise o que você libera."}},{"@type":"Question","name":"Onde roda?","acceptedAnswer":{"@type":"Answer","text":"No seu próprio computador ou servidor, compilado a partir do código-fonte. Ainda não há instalador publicado para nenhuma plataforma."}},{"@type":"Question","name":"Onde ficam os meus dados?","acceptedAnswer":{"@type":"Answer","text":"Conversas, memória e arquivos ficam guardados no Hub, no seu computador ou servidor. Os provedores que você conectar recebem o que for enviado a eles."}},{"@type":"Question","name":"E se o meu plano chegar no limite?","acceptedAnswer":{"@type":"Answer","text":"Para chats e rotinas elegíveis de Codex e Claude, o bot aguarda e retoma depois que o limite renova. Ele não troca sozinho para uma API paga."}},{"@type":"Question","name":"Já está pronto para uso?","acceptedAnswer":{"@type":"Answer","text":"Ainda não. O código roda em desenvolvimento. Não há instalador publicado, serviço hospedado nem conta ativa, e o chat com os bots não funciona nesta edição pública."}}]}]}</script>
+<meta name="description" content="Mexerica é um app open source em desenvolvimento. O Berga, líder da equipe, coordena bots que rodam no seu próprio computador.">
+<meta name="theme-color" content="#FFF8EE">
+<link rel="preload" href="/assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/avif" imagesrcset="/assets/hero-640.avif 640w, /assets/hero-960.avif 960w, /assets/hero-1280.avif 1280w" imagesizes="(max-width: 1240px) 100vw, 1200px" fetchpriority="high">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+
+<script src="/assets/site.js" defer></script>
+<script src="/assets/cena-berga.js" defer></script>
+<script defer src="https://cdn.himetrica.com/tracker.js" data-api-key="hm_725140b55adcade4c0c6e760bde3524da21ca4ca7cc91ef1"></script>
+<style>
+body{margin:0;background:#FFF8EE}
+a{color:#B4530A}a:hover{color:#DD6F10}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #B4530A;outline-offset:2px}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+details[open] .faq-plus{transform:rotate(45deg)}
+::selection{background:#FFC170;color:#2A1C14}
+input,textarea{caret-color:#F58A1F}
+html{scrollbar-color:#94785F #F5EBDD;scroll-padding-top:84px}
+button,.press{touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform 140ms cubic-bezier(0.25,0.46,0.45,0.94),background-color 200ms ease}
+button:active,.press:active{transform:scale(0.97);transition-duration:0ms}
+@media (hover:hover) and (pointer:fine){.cta:hover{background-color:#DD6F10 !important}.ghost:hover{background-color:#F5EBDD !important}}
+@keyframes enter{from{opacity:0;transform:translateY(8px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+.enter{animation:enter 360ms cubic-bezier(0.22,1,0.36,1) both}
+.enter-2{animation:enter 360ms cubic-bezier(0.22,1,0.36,1) 90ms both}
+@keyframes ping{0%{transform:scale(1);opacity:.55}100%{transform:scale(2.6);opacity:0}}
+.live{position:relative}
+.live::after{content:"";position:absolute;inset:0;border-radius:999px;background:inherit;animation:ping 1.8s cubic-bezier(0.22,1,0.36,1) infinite}
+@keyframes s1{0%,12%{opacity:0;transform:translateY(6px)}17%,90%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+@keyframes s2{0%,27%{opacity:0;transform:translateY(6px)}32%,90%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+@keyframes s3{0%,42%{opacity:0;transform:translateY(6px)}47%,90%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+@keyframes s4{0%,57%{opacity:0;transform:translateY(6px)}62%,90%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+.s1{animation:s1 8s cubic-bezier(0.22,1,0.36,1) infinite}
+.s2{animation:s2 8s cubic-bezier(0.22,1,0.36,1) infinite}
+.s3{animation:s3 8s cubic-bezier(0.22,1,0.36,1) infinite}
+.s4{animation:s4 8s cubic-bezier(0.22,1,0.36,1) infinite}
+@keyframes typ{0%,22%{opacity:0}26%,40%{opacity:1}44%,100%{opacity:0}}
+.typing{animation:typ 8s ease infinite}
+@keyframes dot{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-3px);opacity:1}}
+.dot{animation:dot 1s ease infinite}
+@keyframes travel{0%,12%{transform:translateX(0)}42%,58%{transform:translateX(150px)}88%,100%{transform:translateX(0)}}
+.travel{animation:travel 8s cubic-bezier(0.645,0.045,0.355,1) infinite}
+@keyframes rec{0%,100%{opacity:1}50%{opacity:.35}}
+.rec{animation:rec 1.2s ease infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+.draw path{stroke-dasharray:260;stroke-dashoffset:260;animation:draw 900ms cubic-bezier(0.22,1,0.36,1) 500ms forwards}
+@keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(-10deg)}}
+.sway{transform-origin:10% 90%;animation:sway 5s ease-in-out infinite}
+/* pausa os loops das cenas fora da tela; a revelação (.in) termina mesmo assim */
+.scene-paused :not(.in){animation-play-state:paused !important}
+@media (max-width:720px){.caps{grid-template-columns:1fr !important}}
+@media (prefers-reduced-motion:reduce){.sway{animation:none}.draw path{animation:none;stroke-dashoffset:0}.enter,.enter-2{animation:none}.live::after{animation:none}button:active,.press:active{transform:none}.s1,.s2,.s3,.s4{animation:none;opacity:1;transform:none}.typing{animation:none;opacity:0}.dot,.travel,.rec,.legend{animation:none}}
+@keyframes legend{0%,70%,100%{transform:rotate(-4deg)}78%{transform:rotate(3deg) scale(1.06)}86%{transform:rotate(-6deg)}93%{transform:rotate(-3deg)}}
+.legend{animation:legend 4s ease-in-out infinite;transform:rotate(-4deg);transform-origin:20% 100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.skip{position:absolute;left:12px;top:-80px;z-index:100;padding:12px 16px;border-radius:10px;background:#2A1C14;color:#FFF8EE !important;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+main:focus{outline:none}
+.nav-a{display:inline-flex;align-items:center;min-height:44px;color:#2A1C14;text-decoration:none;background:linear-gradient(#B4530A,#B4530A) 0 calc(100% - 10px)/0 2px no-repeat;transition:background-size 220ms cubic-bezier(0.22,1,0.36,1),color 160ms ease}
+.nav-a:hover{color:#B4530A;background-size:100% 2px}
+/* a folhinha do título (svg.sway) passa até ~0,55em da última letra; no PT ela saía da tela e dava rolagem lateral */
+#top{overflow-x:clip}
+:root{--sec:clamp(20px,2.8vh,32px);--band:clamp(28px,4.2vh,48px);--head:24px}
+@media (max-width:640px){#features article>div:first-child{min-height:0 !important}:root{--sec:20px;--band:28px;--head:20px}}
+.hero-art{position:relative}
+.hl{position:absolute;pointer-events:none;opacity:0}
+.hl-point{left:61.3%;top:57%;width:2.6%;aspect-ratio:1;margin:-1.3% 0 0 -1.3%;border-radius:999px;border:2px solid #F58A1F;box-sizing:border-box}
+.hl-t1,.hl-t2,.hl-t3{left:64.2%;width:6.6%;height:6.4%;border-radius:10px;box-shadow:0 0 0 2px #5C9B3A,0 0 18px 4px rgba(140,198,63,0.45)}
+.hl-t1{top:34.4%}.hl-t2{top:54.4%}.hl-t3{top:73.6%}
+@media (prefers-reduced-motion:no-preference){
+.hero-art picture{display:block;animation:heroIn 700ms cubic-bezier(0.22,1,0.36,1) both}
+.hl-point{animation:hlPoint 7s ease-out 1s 3}
+.hl-t1{animation:hlTask 7s ease-in-out 1.6s 3}
+.hl-t2{animation:hlTask 7s ease-in-out 2.1s 3}
+.hl-t3{animation:hlTask 7s ease-in-out 2.6s 3}
+}
+@keyframes heroIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes hlPoint{0%{opacity:.9;transform:scale(.6)}14%{opacity:0;transform:scale(2.4)}100%{opacity:0}}
+@keyframes hlTask{0%{opacity:0;transform:scale(.96)}6%{opacity:1;transform:scale(1.04)}14%{opacity:.85;transform:scale(1)}24%,100%{opacity:0;transform:scale(1)}}
+/* D488/D488b (imagem sem corte no topo): no desktop deitado a dobra cabe na tela: a seção ocupa a altura útil e a imagem encolhe pela altura que sobra. */
+@media (min-width:900px) and (orientation:landscape){
+#top{height:min(calc(100svh - 80px),1000px);box-sizing:border-box;padding-top:clamp(28px,4.2vh,48px) !important}
+#top h1{font-size:clamp(40px,min(6.4vw,8.2vh),78px) !important}
+#top>p{margin-top:clamp(10px,2vh,24px) !important}
+.hero-fit{flex:1 1 0;min-height:0;width:100%;container-type:size;display:flex;justify-content:center;align-items:flex-start;margin-top:clamp(14px,2.8vh,30px)}
+.hero-fit .hero-art{margin-top:0 !important;width:min(100%,1200px,calc(100cqh * 2)) !important}
+/* botão no céu vazio entre a árvore (até ~32% da largura) e os bots (a partir de ~72%), acima da cabeça do Berga */
+.hero-art>.hero-cta{position:absolute;z-index:2;top:12%;left:54%;transform:translateX(-50%);white-space:nowrap}
+}
+@media (max-width:899px){#top>p{margin-top:20px !important}.hero-art>.hero-cta{margin:0 20px 18px}.hero-fit .hero-art{margin-top:18px !important}}
+@media (max-width:640px){.hero-art{margin-left:-20px;margin-right:-20px;width:calc(100% + 40px) !important}}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+.lift{transition:translate 260ms cubic-bezier(0.22,1,0.36,1),box-shadow 260ms cubic-bezier(0.22,1,0.36,1),border-color 200ms ease}
+.lift:hover{translate:0 -3px;box-shadow:0 12px 30px rgba(42,28,20,0.10);border-color:#D9C4A8 !important}
+.bot-ava img{transition:transform 320ms cubic-bezier(0.34,1.56,0.64,1)}
+.bot-card:hover .bot-ava img{transform:rotate(-5deg) scale(1.06)}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+html.rv-on .rv:not(.in){opacity:0}
+html.rv-on .rv.in{animation:rv 640ms cubic-bezier(0.22,1,0.36,1) var(--rv-d,0ms) backwards}
+}
+@keyframes rv{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.faq-plus{transition:transform 240ms cubic-bezier(0.22,1,0.36,1)}
+@supports (interpolate-size:allow-keywords){@media (prefers-reduced-motion:no-preference){
+.faq{interpolate-size:allow-keywords}
+.faq::details-content{block-size:0;overflow:clip;opacity:0;transition:block-size 280ms cubic-bezier(0.22,1,0.36,1),opacity 200ms ease,content-visibility 280ms allow-discrete}
+.faq[open]::details-content{block-size:auto;opacity:1}
+}}
+@media (hover:hover) and (pointer:fine){
+.faq{transition:border-color 200ms ease}
+.faq:hover{border-color:#D9C4A8 !important}
+.cta-dark:hover{background-color:#45301F !important}
+.cta-line:hover{background-color:rgba(42,28,20,0.08) !important}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+a.cta svg{transition:transform 220ms cubic-bezier(0.22,1,0.36,1)}
+a.cta:hover svg{transform:translateX(3px)}
+}
+@media (max-width:560px){
+.bot-card{flex-direction:row !important;align-items:center;gap:14px !important;padding:16px !important}
+.bot-ava{width:72px !important;height:72px !important;margin:0 !important;flex-shrink:0}
+.bot-ava img{width:68px !important;height:68px !important}
+.bot-ava>span{width:28px !important;height:28px !important;bottom:0 !important}
+.plat-grid{grid-template-columns:repeat(2,1fr) !important}
+.plat-grid>a:last-child:nth-child(odd){grid-column:1/-1}
+.eng-grid{grid-template-columns:1fr 1fr !important;gap:10px !important}
+.eng-grid>div{flex-direction:column;align-items:flex-start !important;gap:8px !important;padding:12px !important}
+.eng-grid>div>span:last-child{margin-left:0 !important}
+.build-card{margin-left:0 !important;padding:14px !important}
+.build-head{flex-wrap:wrap}
+.build-head>span:last-child{margin-left:0 !important}
+.cta-berga img{width:110px !important;height:118px !important}
+}
+.foot-nav{gap:2px !important}
+.foot-nav a{display:inline-flex;align-items:center;min-height:36px}
+.foot-nav strong{margin-bottom:6px}
+</style><link rel="alternate" hreflang="en" href="https://mexerica.app/"><link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/"><link rel="alternate" hreflang="es" href="https://mexerica.app/es/"><link rel="alternate" hreflang="x-default" href="https://mexerica.app/"><link rel="canonical" href="https://mexerica.app/pt/"><link rel="stylesheet" href="/assets/header-bots.css"><link rel="stylesheet" href="/assets/cena-berga.css">
+</head>
+<body>
+<div style="min-height: 100vh; background: rgb(255, 248, 238); color: rgb(42, 28, 20); font-family: &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif; font-size: 15px; line-height: 22px;"><a class="skip" href="#main">Pular para o conteúdo</a><header class="site-header header-landing" style="position: sticky; top: 0px; z-index: 10;">
+  <div class="header-bots" aria-hidden="true">
+    <div class="header-bots-track">
+      <span class="header-bot"><img src="/assets/frutinhas/vendas-104.webp" width="38" height="38" decoding="async" alt=""></span>
+      <span class="header-bot"><img src="/assets/frutinhas/developer-104.webp" width="38" height="38" decoding="async" alt=""></span>
+      <span class="header-bot"><img src="/assets/frutinhas/marketing-104.webp" width="38" height="38" decoding="async" alt=""></span>
+      <span class="header-bot"><img src="/assets/frutinhas/financeiro-104.webp" width="38" height="38" decoding="async" alt=""></span>
+      <span class="header-mascot"><img src="/assets/logo-mexerica-mascote-112.webp" srcset="/assets/logo-mexerica-mascote-112.webp 2x, /assets/logo-mexerica-mascote-168.webp 3x" width="165" height="56" decoding="async" alt=""></span>
+    </div>
+  </div>
+  <div class="header-inner" style="max-width: 1200px; margin: 0px auto; padding: 11px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px;">
+    <a class="header-home" href="#top" style="display: flex; align-items: center; flex-shrink: 0;">
+      <img class="nav-logo" src="/assets/logo-mexerica-mascote-112.webp" srcset="/assets/logo-mexerica-mascote-112.webp 2x, /assets/logo-mexerica-mascote-168.webp 3x" alt="Mexerica" width="165" height="56" style="height: 56px; width: auto; display: block;">
+    </a>
+    <nav class="nav-links" aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 4px 20px; flex: 1 1 auto; justify-content: center; font-weight: 500;">
+      <a href="#berga" class="nav-a">Berga</a>
+      <a href="#team" class="nav-a">Equipe</a>
+      <a href="#features" class="nav-a">Recursos</a>
+      <a href="#rules" class="nav-a">Regras</a>
+      <a href="/pt/routines/" class="nav-a">Rotinas</a>
+      <a href="/pt/vs/" class="nav-a">Comparativo</a>
+      <a href="/pt/docs/" class="nav-a">Docs</a>
+    </nav>
+    <div style="display: flex; align-items: center; gap: 12px; flex-shrink: 0; margin-left: auto;">
+      <div class="langs" role="group" aria-label="Idioma" style="display: flex; gap: 2px; padding: 3px; background: rgb(245, 235, 221); border-radius: 999px;">
+        
+          
+            <a href="/" hreflang="en" lang="en" class="lang-a" style="border: 0px; min-width: 44px; height: 32px; padding: 0px 10px; border-radius: 999px; background: transparent; color: rgb(110, 90, 76); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; letter-spacing: 0.04em; cursor: pointer;">EN</a>
+          
+          
+        
+          
+          
+            <a href="/pt/" hreflang="pt-BR" lang="pt-BR" aria-current="true" class="lang-a" style="border: 0px; min-width: 44px; height: 32px; padding: 0px 10px; border-radius: 999px; background: rgb(255, 255, 255); color: rgb(42, 28, 20); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; letter-spacing: 0.04em; box-shadow: rgba(42, 28, 20, 0.12) 0px 1px 2px; cursor: default;">PT</a>
+          
+        
+          
+          
+            <a href="/es/" hreflang="es" lang="es" class="lang-a" style="border: 0px; min-width: 44px; height: 32px; padding: 0px 10px; border-radius: 999px; background: transparent; color: rgb(110, 90, 76); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; letter-spacing: 0.04em; cursor: pointer;">ES</a>
+          
+        
+      </div>
+      <a class="login-a" href="https://web.mexerica.app/" style="display: inline-flex; align-items: center; height: 32px; padding: 0px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.6); color: rgb(160, 72, 8); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; letter-spacing: 0.02em; text-decoration: none;">Entrar</a>
+      <details class="mnav">
+        <summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="mnav-open" d="M4 6h16M4 12h16M4 18h16"></path><path class="mnav-close" d="M18 6 6 18M6 6l12 12"></path></svg></summary>
+        <nav class="mnav-panel" aria-label="Menu">
+          <a href="#berga">Berga</a>
+          <a href="#team">Equipe</a>
+          <a href="#features">Recursos</a>
+          <a href="#rules">Regras</a>
+          <a href="#faq">Perguntas</a>
+          <a href="/pt/routines/">Rotinas</a>
+          <a href="/pt/vs/">Comparativo</a>
+          <a href="/pt/docs/">Docs</a>
+          <a class="mnav-login" href="https://web.mexerica.app/">Entrar</a>
+          <a href="https://accounts.mexerica.app/waitlist">Entrar na lista de espera</a>
+          <a class="press cta mnav-cta" href="https://github.com/guilherme-vasques-ltda/mexerica-agents">Ver no GitHub</a>
+        </nav>
+      </details>
+      <a class="press cta nav-cta" href="https://github.com/guilherme-vasques-ltda/mexerica-agents" style="display: inline-flex; align-items: center; height: 44px; padding: 0px 18px; border-radius: 12px; background: rgb(245, 138, 31); color: rgb(42, 28, 20); font-weight: 600; text-decoration: none;">Ver no GitHub</a>
+    </div>
+  </div></header><main id="main" tabindex="-1"><section id="top" style="max-width: 1200px; margin: 0px auto; padding: clamp(28px, 5vw, 56px) 20px 0px; display: flex; flex-direction: column; align-items: center; text-align: center;">
+  <h1 style="margin: 0px; max-width: 980px; font-family: Nunito, 'Nunito Fallback', ui-rounded, system-ui, sans-serif; font-weight: 800; font-size: clamp(40px, 6.4vw, 78px); line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance;">
+    <span style="display: block;"><span style="position: relative;">Uma equipe de agentes de IA,<svg class="sway" width="0.62em" height="0.62em" viewBox="0 0 40 40" aria-hidden="true" style="position: absolute; right: -0.55em; top: -0.45em;"><path d="M4 34C6 18 18 6 36 4c-2 18-14 30-32 30z" fill="#8CC63F"></path><path d="M6 32C14 22 22 14 32 8" stroke="#5C9B3A" stroke-width="2.5" stroke-linecap="round" fill="none"></path></svg></span></span>
+    <span style="display: block;">liderada pelo <span style="position: relative; white-space: nowrap;">Berga.<svg class="draw" viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; left: 2%; bottom: -0.16em; width: 96%; height: 0.22em; overflow: visible;"><path d="M4 11C60 3 120 4 236 9" stroke="#5C9B3A" stroke-width="6" stroke-linecap="round" fill="none"></path></svg></span></span>
+  </h1>
+  <p style="margin: 28px 0px 0px; max-width: 620px; font-size: 19px; line-height: 29px; color: rgb(110, 90, 76);">A Mexerica está em desenvolvimento. O código é open source; ainda não há instalador publicado. O Berga divide o trabalho entre os bots no seu computador. <a class="cena-link" href="#how-it-works" style="font-weight: 600; font-size: 16px; white-space: nowrap;">Ver como funciona ↓</a><a class="cena-link-cel" href="#berga" style="font-weight: 600; font-size: 16px; white-space: nowrap;">Ver como funciona ↓</a></p>
+
+  
+  <div class="hero-fit"><div class="hero-art" style="width: 100%; max-width: 1200px; margin-top: 24px;">
+      <div class="hero-cta" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 20px;">
+        <a class="press cta" href="https://github.com/guilherme-vasques-ltda/mexerica-agents" style="display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0px 28px; border-radius: 999px; background: rgb(245, 138, 31); color: rgb(42, 28, 20); font-weight: 600; font-size: 17px; text-decoration: none;">Ver no GitHub
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+      </div>
+    <picture>
+      <source type="image/avif" srcset="/assets/hero-640.avif 640w, /assets/hero-960.avif 960w, /assets/hero-1280.avif 1280w" sizes="(max-width: 1240px) 100vw, 1200px">
+      <img src="/assets/hero-1280.webp" srcset="/assets/hero-640.webp 640w, /assets/hero-960.webp 960w, /assets/hero-1280.webp 1280w" sizes="(max-width: 1240px) 100vw, 1200px" width="1280" height="640" fetchpriority="high" decoding="async" alt="Um homem descansa debaixo de uma mexeriqueira enquanto o Berga, líder da equipe de terno e fone, aponta o trabalho para três bots especialistas, cada um à frente da sua fileira de ajudantes." style="width: 100%; height: auto; aspect-ratio: 2 / 1; display: block;">
+    </picture>
+    <span class="hl hl-point" aria-hidden="true"></span>
+    <span class="hl hl-t1" aria-hidden="true"></span>
+    <span class="hl hl-t2" aria-hidden="true"></span>
+    <span class="hl hl-t3" aria-hidden="true"></span>
+  </div></div>
+  <p><a href="https://web.mexerica.app/">Entrar</a> · <a href="https://accounts.mexerica.app/waitlist">Entrar na lista de espera</a></p>
+</section><section style="max-width: 1200px; margin: 0px auto; padding: 12px 20px var(--sec);">
+  <ol class="caps rv" style="margin: 0px; padding: 0px; list-style: none; display: grid; grid-template-columns: 38fr 26fr 36fr; gap: 24px; text-align: center;">
+    
+      <li style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
+        <span style="font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 14px; color: rgb(180, 83, 10);">1</span>
+        <strong style="font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 22px; line-height: 28px;">Você pede.</strong>
+        <span style="max-width: 300px; color: rgb(110, 90, 76); font-size: 15px; line-height: 22px;">Escreva o pedido em palavras simples.</span>
+      </li>
+    
+      <li style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
+        <span style="font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 14px; color: rgb(180, 83, 10);">2</span>
+        <strong style="font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 22px; line-height: 28px;">O Berga coordena.</strong>
+        <span style="max-width: 300px; color: rgb(110, 90, 76); font-size: 15px; line-height: 22px;">Ele divide o trabalho e passa a cada bot a sua parte.</span>
+      </li>
+    
+      <li style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
+        <span style="font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 14px; color: rgb(180, 83, 10);">3</span>
+        <strong style="font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 22px; line-height: 28px;">Os bots entregam.</strong>
+        <span style="max-width: 300px; color: rgb(110, 90, 76); font-size: 15px; line-height: 22px;">Cada bot entrega o resultado ao Berga.</span>
+      </li>
+    
+  </ol></section><section aria-label="Funciona com os motores configurados no seu computador" style="border-top: 1px solid rgb(234, 220, 201); border-bottom: 1px solid rgb(234, 220, 201); background: rgb(255, 255, 255);">
+  <div style="max-width: 1200px; margin: 0px auto; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 32px;">
+    <span style="font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(110, 90, 76);">Funciona com os motores configurados no seu computador</span>
+    
+      <span style="display: inline-flex; align-items: center; gap: 8px; font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 18px; color: rgb(42, 28, 20);">
+        <img src="/assets/logo-claude.svg" alt="" width="20" height="20" loading="lazy" style="width: 20px; height: 20px; display: block;">
+        
+        Claude Code
+      </span>
+    
+      <span style="display: inline-flex; align-items: center; gap: 8px; font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 18px; color: rgb(42, 28, 20);">
+        <img src="/assets/logo-codex.svg" alt="" width="20" height="20" loading="lazy" style="width: 20px; height: 20px; display: block;">
+        
+        Codex
+      </span>
+    
+      <span style="display: inline-flex; align-items: center; gap: 8px; font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 18px; color: rgb(42, 28, 20);">
+        <img src="/assets/logo-cursor.svg" alt="" width="20" height="20" loading="lazy" style="width: 20px; height: 20px; display: block;">
+        
+        Cursor
+      </span>
+    
+      <span style="display: inline-flex; align-items: center; gap: 8px; font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 18px; color: rgb(42, 28, 20);">
+        <img src="/assets/logo-gemini.svg" alt="" width="20" height="20" loading="lazy" style="width: 20px; height: 20px; display: block;">
+        
+        Gemini
+      </span>
+    
+      <span style="display: inline-flex; align-items: center; gap: 8px; font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 18px; color: rgb(42, 28, 20);">
+        <img src="/assets/logo-grok.svg" alt="" width="20" height="20" loading="lazy" style="width: 20px; height: 20px; display: block;">
+        
+        Grok
+      </span>
+    
+      <span style="display: inline-flex; align-items: center; gap: 8px; font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 18px; color: rgb(42, 28, 20);">
+        <img src="/assets/logo-opencode.svg" alt="" width="20" height="20" loading="lazy" style="width: 20px; height: 20px; display: block;">
+        
+        OpenCode
+      </span>
+    
+  </div></section><section id="how-it-works" aria-labelledby="how-it-works-title" style="max-width: 1200px; margin: 0px auto; padding: var(--sec) 20px;">
+  <div class="cena-head">
+    <span class="cena-eyebrow rv">Como funciona</span>
+    <h2 id="how-it-works-title" class="rv"><span>Uma mensagem</span> <span>para o Berga.</span></h2>
+    <p>Ele escolhe os bots de que o pedido precisa, e cada bot trabalha com os ajudantes que você der a ele.</p>
+    <p>As cenas abaixo mostram o desenho do sistema. O chat com os bots não funciona nesta edição pública.</p>
+    <p><small>Exemplo ilustrativo, não é uma gravação do app.</small></p>
+  </div>
+  <div class="cena" data-cena data-t-you="Você" data-t-where="no app da Mexerica" data-t-ph="Escreva para o Berga" data-t-lead="Líder da equipe" data-t-ready="{n} bots prontos" data-t-busy="O Berga está coordenando…" data-t-paused="Em pausa" data-t-pause="Pausar" data-t-play="Continuar">
+    <div class="cena-lista">
+      <div class="cena-l-voce"><p><strong>Você</strong> pode pedir ao Berga:</p><ul class="cena-l-msgs"><li data-bots="all">Berga, o que preciso saber hoje?</li><li data-bots="vendas pesquisa compras">Escreve os follow-ups dos leads novos, organiza meus e-mails e vê as renovações.</li><li data-bots="financeiro marketing">Concilia os recibos da semana e me avisa o que mudou no gasto com anúncios.</li><li data-bots="rh developer suporte">Separa os melhores candidatos, corrige o bug do checkout e resume as mensagens dos clientes de hoje.</li></ul></div>
+      <div class="cena-l-berga"><img src="/assets/berga-bust-128.webp" alt="" width="52" height="64" loading="lazy" decoding="async"><p><strong>O Berga</strong>, líder da equipe, passa a cada bot a sua parte do pedido.</p></div>
+      <ul class="cena-l-bots">
+        <li class="cena-l-bot" data-bot="vendas"><img src="/assets/frutinhas/vendas-104.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><strong class="cena-l-nome">Prospecção</strong><span class="cena-l-desc">Pesquisa potenciais clientes e escreve os follow-ups.</span><ul class="cena-l-aj"><li>Pesquisa</li><li>Potenciais clientes</li><li>Follow-ups</li></ul></li>
+        <li class="cena-l-bot" data-bot="pesquisa"><img src="/assets/frutinhas/pesquisa-104.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><strong class="cena-l-nome">Caixa de entrada</strong><span class="cena-l-desc">Organiza os e-mails e deixa as respostas prontas.</span><ul class="cena-l-aj"><li>E-mails</li><li>Organização</li><li>Respostas prontas</li></ul></li>
+        <li class="cena-l-bot" data-bot="rh"><img src="/assets/frutinhas/rh-104.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><strong class="cena-l-nome">Recrutamento</strong><span class="cena-l-desc">Lê candidaturas e separa os melhores perfis.</span><ul class="cena-l-aj"><li>Candidaturas</li><li>Leitura</li><li>Melhores perfis</li></ul></li>
+        <li class="cena-l-bot" data-bot="financeiro"><img src="/assets/frutinhas/financeiro-104.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><strong class="cena-l-nome">Despesas</strong><span class="cena-l-desc">Concilia recibos e pagamentos.</span><ul class="cena-l-aj"><li>Recibos</li><li>Pagamentos</li><li>Conciliação</li></ul></li>
+        <li class="cena-l-bot" data-bot="developer"><img src="/assets/frutinhas/developer-104.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><strong class="cena-l-nome">Programação</strong><span class="cena-l-desc">Altera o código direto no seu computador.</span><ul class="cena-l-aj"><li>Código</li><li>Alterações</li><li>Seu computador</li></ul></li>
+        <li class="cena-l-bot" data-bot="compras"><img src="/assets/frutinhas/compras-104.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><strong class="cena-l-nome">Gerente de contas</strong><span class="cena-l-desc">Prepara respostas e acompanha as renovações.</span><ul class="cena-l-aj"><li>Respostas</li><li>Renovações</li><li>Acompanhamento</li></ul></li>
+        <li class="cena-l-bot" data-bot="marketing"><img src="/assets/frutinhas/marketing-104.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><strong class="cena-l-nome">Mídia paga</strong><span class="cena-l-desc">Revisa o gasto com anúncios e avisa o que mudou.</span><ul class="cena-l-aj"><li>Gasto com anúncios</li><li>Revisão</li><li>Avisos</li></ul></li>
+        <li class="cena-l-bot" data-bot="suporte"><img src="/assets/frutinhas/suporte-104.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><strong class="cena-l-nome">Atendimento</strong><span class="cena-l-desc">Acompanha as mensagens dos clientes e avisa você no app.</span><ul class="cena-l-aj"><li>Mensagens</li><li>Avisos</li><li>Bugs</li></ul></li>
+      </ul>
+    </div>
+    <p class="cena-dica">Passe o mouse num bot para seguir o caminho dele. Clique ou toque para fixar.</p>
+  </div>
+</section><section id="berga" style="max-width: 1200px; margin: 0px auto; padding: calc(var(--sec) + 18px) 20px var(--sec); display: flex; flex-wrap: wrap; align-items: center; gap: clamp(28px, 4vw, 56px);">
+  <div style="flex: 1 1 420px; min-width: 0px; display: flex; flex-direction: column; gap: 18px;">
+    <span class="rv" style="margin-bottom: -10px; font-size: 13px; line-height: 16px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(180, 83, 10);">A lenda</span>
+    <h2 class="rv" style="margin: 0px; font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 46px); line-height: 1.08; letter-spacing: -0.01em;">Um líder. Uma equipe inteira atrás dele.</h2>
+    <p style="margin: 0px; font-size: 17px; line-height: 26px; color: rgb(110, 90, 76);">Você fala com o Berga. Ele divide o trabalho, passa a cada bot a sua parte e traz uma única resposta.</p>
+    <p style="margin: 0px; font-size: 17px; line-height: 26px; color: rgb(110, 90, 76);">Esse é o desenho do sistema. O chat com os bots não funciona nesta edição pública.</p>
+    <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 6px;">
+      
+        <div style="display: flex; gap: 14px; align-items: flex-start;">
+          <span aria-hidden="true" style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 999px; background: rgb(255, 241, 224); color: rgb(180, 83, 10); display: flex; align-items: center; justify-content: center; font: 800 14px Nunito, 'Nunito Fallback', sans-serif;">1</span>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <strong style="font-weight: 600;">Divide o trabalho</strong>
+            <span style="color: rgb(110, 90, 76);">Cada bot recebe a sua parte do pedido.</span>
+          </div>
+        </div>
+      
+        <div style="display: flex; gap: 14px; align-items: flex-start;">
+          <span aria-hidden="true" style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 999px; background: rgb(255, 241, 224); color: rgb(180, 83, 10); display: flex; align-items: center; justify-content: center; font: 800 14px Nunito, 'Nunito Fallback', sans-serif;">2</span>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <strong style="font-weight: 600;">Acompanha</strong>
+            <span style="color: rgb(110, 90, 76);">Confere cada tarefa e avisa o andamento.</span>
+          </div>
+        </div>
+      
+        <div style="display: flex; gap: 14px; align-items: flex-start;">
+          <span aria-hidden="true" style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 999px; background: rgb(255, 241, 224); color: rgb(180, 83, 10); display: flex; align-items: center; justify-content: center; font: 800 14px Nunito, 'Nunito Fallback', sans-serif;">3</span>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <strong style="font-weight: 600;">Presta contas</strong>
+            <span style="color: rgb(110, 90, 76);">Uma única resposta para você.</span>
+          </div>
+        </div>
+      
+    </div>
+  </div>
+
+  
+  <div style="flex: 1 1 440px; min-width: 0px; display: flex; justify-content: center; position: relative;">
+    <span class="legend" style="position: absolute; z-index: 1; top: -18px; left: max(8px, calc(50% - 242px)); padding: 6px 12px; border-radius: 14px 14px 14px 4px; background: rgb(245, 138, 31); color: rgb(42, 28, 20); font: 800 14px/18px Nunito, 'Nunito Fallback', sans-serif; white-space: nowrap; box-shadow: rgba(42, 28, 20, 0.18) 0px 4px 10px;">Este é o BERGA!</span>
+    <div style="width: 100%; max-width: 500px; background: rgb(255, 255, 255); border-radius: 20px; box-shadow: rgba(42, 28, 20, 0.08) 0px 1px 2px, rgba(42, 28, 20, 0.1) 0px 18px 48px; overflow: hidden;">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid rgb(234, 220, 201);">
+        <img src="/assets/berga-bust-128.webp" alt="" width="60" height="64" loading="lazy" decoding="async" style="width: 60px; height: 64px; object-fit: contain; margin: -6px 0px;">
+        <div style="display: flex; flex-direction: column;">
+          <strong style="font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 17px; line-height: 22px;">Berga</strong>
+          <span style="font-size: 12.5px; line-height: 16px; color: rgb(110, 90, 76);">Líder da equipe</span>
+        </div>
+      <div style="padding: 8px 18px 0px; background: rgb(255, 251, 245); display: flex; justify-content: flex-end;"><span class="demo-hint"><span class="demo-dot" aria-hidden="true"></span>Interativo · clique para testar</span></div>
+        <span style="margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: rgb(63, 122, 38); font-weight: 500;"><span class="live" aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: rgb(92, 155, 58);"></span>Trabalhando</span>
+      </div>
+      <p style="margin: 0; padding: 8px 18px 0;"><small>Exemplo ilustrativo, não é uma gravação do app.</small></p>
+      <div data-w="chat" aria-live="polite" style="padding: 18px; display: flex; flex-direction: column; gap: 12px; background: rgb(255, 251, 245);">
+        <div class="enter" style="animation-delay: 0.3s; align-self: flex-end; max-width: 78%; padding: 10px 14px; border-radius: 16px 16px 4px; background: rgb(245, 138, 31); color: rgb(42, 28, 20);">Berga, o que preciso saber hoje?</div>
+        <div class="enter" style="animation-delay: 0.9s; align-self: flex-start; max-width: 82%; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201);">Vou falar com a equipe. Já te conto.</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          
+            <span class="enter" style="animation-delay: 1.4s; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); font-size: 12.5px; line-height: 16px;">
+              <img src="/assets/frutinhas/vendas-104.webp" alt="" width="24" height="24" loading="lazy" decoding="async" style="width: 24px; height: 24px; object-fit: contain; display: block;">
+              <strong style="font-weight: 600;">Prospecção</strong>
+            </span>
+          
+            <span class="enter" style="animation-delay: 1.55s; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); font-size: 12.5px; line-height: 16px;">
+              <img src="/assets/frutinhas/pesquisa-104.webp" alt="" width="24" height="24" loading="lazy" decoding="async" style="width: 24px; height: 24px; object-fit: contain; display: block;">
+              <strong style="font-weight: 600;">Caixa de entrada</strong>
+            </span>
+          
+            <span class="enter" style="animation-delay: 1.7s; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); font-size: 12.5px; line-height: 16px;">
+              <img src="/assets/frutinhas/financeiro-104.webp" alt="" width="24" height="24" loading="lazy" decoding="async" style="width: 24px; height: 24px; object-fit: contain; display: block;">
+              <strong style="font-weight: 600;">Despesas</strong>
+            </span>
+          
+            <span class="enter" style="animation-delay: 1.85s; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); font-size: 12.5px; line-height: 16px;">
+              <img src="/assets/frutinhas/developer-104.webp" alt="" width="24" height="24" loading="lazy" decoding="async" style="width: 24px; height: 24px; object-fit: contain; display: block;">
+              <strong style="font-weight: 600;">Programação</strong>
+            </span>
+          
+        </div>
+        
+          <div class="enter" style="animation-delay: 2.3s; padding: 14px; border-radius: 14px; background: rgb(255, 255, 255); border: 1px solid rgb(148, 120, 95); display: flex; flex-direction: column; gap: 10px;">
+            <span style="align-self: flex-start; padding: 2px 8px; border-radius: 999px; background: rgb(255, 241, 224); color: rgb(180, 83, 10); font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;">Esperando você</span>
+            <strong style="font-size: 16px;">Enviar a proposta para a Acme?</strong>
+            <span style="font-size: 13px; color: rgb(110, 90, 76);">Pedido do bot de Prospecção</span>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button class="cta cta-pulse" type="button" data-go="chat:yes" style="height: 40px; padding: 0px 16px; border: 0px; border-radius: 10px; background: rgb(245, 138, 31); color: rgb(42, 28, 20); font: 600 14px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Permitir uma vez</button>
+              <button type="button" data-go="chat:no" style="height: 40px; padding: 0px 16px; border: 1px solid rgb(148, 120, 95); border-radius: 10px; background: rgb(255, 255, 255); color: rgb(42, 28, 20); font: 600 14px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Recusar</button>
+            </div>
+          </div>
+        
+        
+        
+      </div>
+      <div aria-hidden="true" style="padding: 12px 14px; border-top: 1px solid rgb(234, 220, 201); display: flex; gap: 10px; align-items: center;">
+        <div style="flex: 1 1 0%; min-width: 0px; height: 40px; padding: 0px 14px; display: flex; align-items: center; border-radius: 10px; background: rgb(245, 235, 221); color: rgb(110, 90, 76);">Escreva para o Berga</div>
+        <div style="width: 44px; height: 40px; border-radius: 10px; background: rgb(245, 235, 221); color: rgb(148, 120, 95); display: flex; align-items: center; justify-content: center;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </div>
+      </div>
+    </div>
+  </div></section><section id="inside" style="max-width: 1200px; margin: 0px auto; padding: var(--sec) 20px;">
+  <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: var(--head);">
+    <span class="rv" style="font-size: 13px; line-height: 16px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(180, 83, 10);">Por dentro do app</span>
+    <h2 class="rv" style="margin: 0px; font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 46px); line-height: 1.08; letter-spacing: -0.01em;">Uma janela para o app.</h2>
+    <p style="margin: 0px; max-width: 680px; font-size: 17px; line-height: 26px; color: rgb(110, 90, 76);">Converse com o Berga e organize seus bots em equipes.</p>
+  </div>
+  <div class="app-window rv">
+    <div class="app-titlebar">
+      <span class="app-dots" aria-hidden="true"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+      <strong style="color:#2A1C14;font-weight:600">Mexerica — Hub local</strong>
+      <span style="margin-left:auto;padding:2px 10px;border-radius:999px;background:#2A1C14;color:#FFF8EE;font-size:11.5px;font-weight:600">Espaço local</span>
+    </div>
+    <div class="app-body">
+      <aside class="app-side" aria-label="Mexerica — Hub local">
+        <div class="app-side-row is-active">
+          <img src="/assets/berga-bust-128.webp" alt="" width="28" height="30" loading="lazy" decoding="async" style="width:28px;height:30px;object-fit:contain">
+          <div style="display:flex;flex-direction:column;min-width:0"><span style="font-weight:700;line-height:16px">Berga</span><span style="font-size:11px;color:#6E5A4C;line-height:14px">Líder da equipe</span></div>
+          <span class="live" aria-hidden="true" style="margin-left:auto;width:7px;height:7px;border-radius:999px;background:#5C9B3A"></span>
+        </div>
+        <div class="app-side-sec">
+          <span class="app-side-lbl">Canais</span>
+          <div class="app-side-row"><span># lançamento</span><span style="margin-left:auto;font-size:11px;color:#6E5A4C">3 bots</span></div>
+          <div class="app-side-row"><span># suporte-vip</span><span style="margin-left:auto;font-size:11px;color:#6E5A4C">2 bots</span></div>
+        </div>
+        <div class="app-side-sec">
+          <span class="app-side-lbl">Equipes</span>
+          <div class="app-side-row" style="font-size:12px"><span style="width:7px;height:7px;border-radius:999px;background:#F58A1F;flex-shrink:0"></span><span>Comercial (Prospecção, Contas)</span></div>
+          <div class="app-side-row" style="font-size:12px"><span style="width:7px;height:7px;border-radius:999px;background:#5C9B3A;flex-shrink:0"></span><span>Operação (Caixa de entrada, Despesas, Dev)</span></div>
+        </div>
+      </aside>
+      <div class="app-main">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-radius:14px;background:#FFF8EE;border:1px solid #EADCC9">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span class="live" aria-hidden="true" style="width:8px;height:8px;border-radius:999px;background:#F58A1F"></span>
+              <strong style="font-family:Nunito,'Nunito Fallback',sans-serif;font-weight:800;font-size:15px">Mission Board</strong>
+            </div>
+            <span style="font-size:13px;color:#6E5A4C">Atividade dos bots e aprovações pendentes</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
+            <div style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:#FFFFFF;border:1px solid #EADCC9;font-size:12.5px">
+              <img src="/assets/frutinhas/vendas-104.webp" alt="" width="24" height="24" loading="lazy" decoding="async" style="width:24px;height:24px;object-fit:contain">
+              <span style="font-weight:600">Prospecção · rascunhos de follow-up</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:#FFFFFF;border:1px solid #EADCC9;font-size:12.5px">
+              <img src="/assets/frutinhas/pesquisa-104.webp" alt="" width="24" height="24" loading="lazy" decoding="async" style="width:24px;height:24px;object-fit:contain">
+              <span style="font-weight:600">Caixa de entrada · revisão de e-mails</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:#FFFFFF;border:1px solid #EADCC9;font-size:12.5px">
+              <img src="/assets/frutinhas/financeiro-104.webp" alt="" width="24" height="24" loading="lazy" decoding="async" style="width:24px;height:24px;object-fit:contain">
+              <span style="font-weight:600">Despesas · conciliação de recibos</span>
+            </div>
+          </div>
+        </div>
+        <div class="app-composer" aria-hidden="true">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="width:28px;height:28px;border-radius:999px;background:#F5EBDD;color:#2A1C14;display:inline-flex;align-items:center;justify-content:center;font-weight:700">+</span>
+            <span style="flex:1;color:#6E5A4C;font-size:14px">Fale com o Berga ou chame um bot com @...</span>
+            <span style="width:34px;height:34px;border-radius:999px;background:#F58A1F;color:#2A1C14;display:inline-flex;align-items:center;justify-content:center">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+            </span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px solid #F5EBDD;font-size:12px;color:#6E5A4C">
+            <span style="display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:999px;background:#FFF8EE;border:1px solid #EADCC9;color:#2A1C14;font-weight:600"><img src="/assets/logo-claude.svg" alt="" width="12" height="12" loading="lazy"> Motor local</span>
+            <span style="font-variant-numeric:tabular-nums">Uso de contexto</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p><small>Exemplo ilustrativo, não é uma gravação do app.</small></p>
+</section><section id="team" style="max-width: 1200px; margin: 0px auto; padding: var(--sec) 20px;">
+  <h2 class="rv" style="margin: 0px 0px 10px; font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 46px); line-height: 1.08; letter-spacing: -0.01em;">Dê uma função a cada bot</h2>
+  <p style="margin: 0px 0px var(--head); font-size: 17px; line-height: 26px; color: rgb(110, 90, 76);">Comece com um modelo. Estes são exemplos de funções que você pode configurar.</p>
+  <div class="bot-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 16px;">
+    
+      <article class="bot-card lift rv" style="display: flex; flex-direction: column; gap: 6px; padding: 22px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 16px;">
+        <div class="bot-ava" style="position: relative; width: 92px; height: 92px; margin-bottom: 10px;">
+          <img src="/assets/frutinhas/vendas-176.webp" alt="Avatar do bot de Prospecção" width="88" height="88" loading="lazy" decoding="async" style="width: 88px; height: 88px; object-fit: contain; display: block;">
+          <span aria-hidden="true" style="position: absolute; right: 0px; bottom: 4px; width: 34px; height: 34px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); box-shadow: rgba(42, 28, 20, 0.12) 0px 2px 6px; display: flex; align-items: center; justify-content: center; color: rgb(42, 28, 20);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"></path></svg>
+          </span>
+        </div>
+        <div class="bot-txt" style="display: flex; flex-direction: column; gap: 6px; min-width: 0px;"><h3 style="margin: 0px; font-size: 17px; line-height: 22px; font-weight: 600;">Prospecção</h3>
+        <p style="margin: 0px; color: rgb(110, 90, 76);">Pesquisa potenciais clientes e escreve os follow-ups.</p></div>
+      </article>
+    
+      <article class="bot-card lift rv" style="display: flex; flex-direction: column; gap: 6px; padding: 22px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 16px;">
+        <div class="bot-ava" style="position: relative; width: 92px; height: 92px; margin-bottom: 10px;">
+          <img src="/assets/frutinhas/pesquisa-176.webp" alt="Avatar do bot de Caixa de entrada" width="88" height="88" loading="lazy" decoding="async" style="width: 88px; height: 88px; object-fit: contain; display: block;">
+          <span aria-hidden="true" style="position: absolute; right: 0px; bottom: 4px; width: 34px; height: 34px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); box-shadow: rgba(42, 28, 20, 0.12) 0px 2px 6px; display: flex; align-items: center; justify-content: center; color: rgb(42, 28, 20);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 7l9 6 9-6"></path></svg>
+          </span>
+        </div>
+        <div class="bot-txt" style="display: flex; flex-direction: column; gap: 6px; min-width: 0px;"><h3 style="margin: 0px; font-size: 17px; line-height: 22px; font-weight: 600;">Caixa de entrada</h3>
+        <p style="margin: 0px; color: rgb(110, 90, 76);">Organiza os e-mails e deixa as respostas prontas.</p></div>
+      </article>
+    
+      <article class="bot-card lift rv" style="display: flex; flex-direction: column; gap: 6px; padding: 22px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 16px;">
+        <div class="bot-ava" style="position: relative; width: 92px; height: 92px; margin-bottom: 10px;">
+          <img src="/assets/frutinhas/rh-176.webp" alt="Avatar do bot de Recrutamento" width="88" height="88" loading="lazy" decoding="async" style="width: 88px; height: 88px; object-fit: contain; display: block;">
+          <span aria-hidden="true" style="position: absolute; right: 0px; bottom: 4px; width: 34px; height: 34px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); box-shadow: rgba(42, 28, 20, 0.12) 0px 2px 6px; display: flex; align-items: center; justify-content: center; color: rgb(42, 28, 20);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3"></path></svg>
+          </span>
+        </div>
+        <div class="bot-txt" style="display: flex; flex-direction: column; gap: 6px; min-width: 0px;"><h3 style="margin: 0px; font-size: 17px; line-height: 22px; font-weight: 600;">Recrutamento</h3>
+        <p style="margin: 0px; color: rgb(110, 90, 76);">Lê candidaturas e separa os melhores perfis.</p></div>
+      </article>
+    
+      <article class="bot-card lift rv" style="display: flex; flex-direction: column; gap: 6px; padding: 22px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 16px;">
+        <div class="bot-ava" style="position: relative; width: 92px; height: 92px; margin-bottom: 10px;">
+          <img src="/assets/frutinhas/financeiro-176.webp" alt="Avatar do bot de Despesas" width="88" height="88" loading="lazy" decoding="async" style="width: 88px; height: 88px; object-fit: contain; display: block;">
+          <span aria-hidden="true" style="position: absolute; right: 0px; bottom: 4px; width: 34px; height: 34px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); box-shadow: rgba(42, 28, 20, 0.12) 0px 2px 6px; display: flex; align-items: center; justify-content: center; color: rgb(42, 28, 20);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"></path></svg>
+          </span>
+        </div>
+        <div class="bot-txt" style="display: flex; flex-direction: column; gap: 6px; min-width: 0px;"><h3 style="margin: 0px; font-size: 17px; line-height: 22px; font-weight: 600;">Despesas</h3>
+        <p style="margin: 0px; color: rgb(110, 90, 76);">Concilia recibos e pagamentos.</p></div>
+      </article>
+    
+      <article class="bot-card lift rv" style="display: flex; flex-direction: column; gap: 6px; padding: 22px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 16px;">
+        <div class="bot-ava" style="position: relative; width: 92px; height: 92px; margin-bottom: 10px;">
+          <img src="/assets/frutinhas/developer-176.webp" alt="Avatar do bot de Programação" width="88" height="88" loading="lazy" decoding="async" style="width: 88px; height: 88px; object-fit: contain; display: block;">
+          <span aria-hidden="true" style="position: absolute; right: 0px; bottom: 4px; width: 34px; height: 34px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); box-shadow: rgba(42, 28, 20, 0.12) 0px 2px 6px; display: flex; align-items: center; justify-content: center; color: rgb(42, 28, 20);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"></path></svg>
+          </span>
+        </div>
+        <div class="bot-txt" style="display: flex; flex-direction: column; gap: 6px; min-width: 0px;"><h3 style="margin: 0px; font-size: 17px; line-height: 22px; font-weight: 600;">Programação</h3>
+        <p style="margin: 0px; color: rgb(110, 90, 76);">Altera o código direto no seu computador.</p></div>
+      </article>
+    
+      <article class="bot-card lift rv" style="display: flex; flex-direction: column; gap: 6px; padding: 22px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 16px;">
+        <div class="bot-ava" style="position: relative; width: 92px; height: 92px; margin-bottom: 10px;">
+          <img src="/assets/frutinhas/compras-176.webp" alt="Avatar do bot de Gerente de contas" width="88" height="88" loading="lazy" decoding="async" style="width: 88px; height: 88px; object-fit: contain; display: block;">
+          <span aria-hidden="true" style="position: absolute; right: 0px; bottom: 4px; width: 34px; height: 34px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); box-shadow: rgba(42, 28, 20, 0.12) 0px 2px 6px; display: flex; align-items: center; justify-content: center; color: rgb(42, 28, 20);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"></path></svg>
+          </span>
+        </div>
+        <div class="bot-txt" style="display: flex; flex-direction: column; gap: 6px; min-width: 0px;"><h3 style="margin: 0px; font-size: 17px; line-height: 22px; font-weight: 600;">Gerente de contas</h3>
+        <p style="margin: 0px; color: rgb(110, 90, 76);">Prepara respostas e acompanha as renovações.</p></div>
+      </article>
+    
+      <article class="bot-card lift rv" style="display: flex; flex-direction: column; gap: 6px; padding: 22px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 16px;">
+        <div class="bot-ava" style="position: relative; width: 92px; height: 92px; margin-bottom: 10px;">
+          <img src="/assets/frutinhas/marketing-176.webp" alt="Avatar do bot de Mídia paga" width="88" height="88" loading="lazy" decoding="async" style="width: 88px; height: 88px; object-fit: contain; display: block;">
+          <span aria-hidden="true" style="position: absolute; right: 0px; bottom: 4px; width: 34px; height: 34px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); box-shadow: rgba(42, 28, 20, 0.12) 0px 2px 6px; display: flex; align-items: center; justify-content: center; color: rgb(42, 28, 20);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M2 20h20"></path></svg>
+          </span>
+        </div>
+        <div class="bot-txt" style="display: flex; flex-direction: column; gap: 6px; min-width: 0px;"><h3 style="margin: 0px; font-size: 17px; line-height: 22px; font-weight: 600;">Mídia paga</h3>
+        <p style="margin: 0px; color: rgb(110, 90, 76);">Revisa o gasto com anúncios e avisa o que mudou.</p></div>
+      </article>
+    
+      <article class="bot-card lift rv" style="display: flex; flex-direction: column; gap: 6px; padding: 22px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 16px;">
+        <div class="bot-ava" style="position: relative; width: 92px; height: 92px; margin-bottom: 10px;">
+          <img src="/assets/frutinhas/suporte-176.webp" alt="Avatar do bot de Atendimento" width="88" height="88" loading="lazy" decoding="async" style="width: 88px; height: 88px; object-fit: contain; display: block;">
+          <span aria-hidden="true" style="position: absolute; right: 0px; bottom: 4px; width: 34px; height: 34px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); box-shadow: rgba(42, 28, 20, 0.12) 0px 2px 6px; display: flex; align-items: center; justify-content: center; color: rgb(42, 28, 20);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>
+          </span>
+        </div>
+        <div class="bot-txt" style="display: flex; flex-direction: column; gap: 6px; min-width: 0px;"><h3 style="margin: 0px; font-size: 17px; line-height: 22px; font-weight: 600;">Atendimento</h3>
+        <p style="margin: 0px; color: rgb(110, 90, 76);">Acompanha as mensagens dos clientes e avisa você no app.</p></div>
+      </article>
+    
+  </div>
+  <p style="margin: 20px 0px 0px; font-size: 13.5px; color: rgb(110, 90, 76);">O que cada bot consegue fazer depende dos aplicativos e das permissões que você ativa para ele.</p></section><section style="background: rgb(255, 255, 255); border-top: 1px solid rgb(234, 220, 201); border-bottom: 1px solid rgb(234, 220, 201);">
+  <div style="max-width: 1200px; margin: 0px auto; padding: var(--band) 20px; display: flex; flex-wrap: wrap; align-items: center; gap: clamp(28px, 4vw, 56px);">
+    <div style="flex: 1 1 380px; min-width: 0px; display: flex; flex-direction: column; gap: 18px;">
+      <h2 class="rv" style="margin: 0px; font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 46px); line-height: 1.08; letter-spacing: -0.01em;">Descreva o trabalho. Crie o bot.</h2>
+      <p style="margin: 0px; font-size: 17px; line-height: 26px; color: rgb(110, 90, 76);">Diga o que precisa com as suas palavras. Você escolhe o motor e as ferramentas; revisa e edita o bot antes de rodar.</p>
+    </div>
+    <div style="flex: 1 1 520px; min-width: 0px; display: flex; flex-direction: column; gap: 14px; padding: 24px; background: rgb(255, 248, 238); border: 1px solid rgb(234, 220, 201); border-radius: 20px;">
+      <div style="align-self: flex-end; max-width: 84%; padding: 10px 14px; border-radius: 16px 16px 4px; background: rgb(245, 138, 31); color: rgb(42, 28, 20);">Preciso de alguém para o atendimento: conferir as mensagens do conector que eu ativar e abrir um chamado quando for bug.</div>
+      <div style="display: flex; gap: 10px; align-items: flex-start;">
+        <img src="/assets/berga-bust-128.webp" alt="Berga" width="36" height="36" loading="lazy" decoding="async" style="width: 36px; height: 36px; object-fit: contain; flex-shrink: 0;">
+        <div style="padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201);">Montei o bot de Atendimento. Ele acompanha as mensagens dos conectores que você ativar e só pode criar chamados no Linear.</div>
+      </div>
+      <div style="margin-left: 46px; display: flex; justify-content: flex-end;"><span class="demo-hint"><span class="demo-dot" aria-hidden="true"></span>Interativo · clique para testar</span></div>
+      <p><small>Exemplo ilustrativo, não é uma gravação do app.</small></p>
+      <div class="build-card" data-w="build" aria-live="polite" style="margin-left: 46px; padding: 18px; background: rgb(255, 255, 255); border: 1px solid rgb(148, 120, 95); border-radius: 16px; display: flex; flex-direction: column; gap: 12px;">
+        <div class="build-head" style="display: flex; align-items: center; gap: 12px;">
+          <img src="/assets/frutinhas/suporte-104.webp" alt="" width="52" height="52" loading="lazy" decoding="async" style="width: 52px; height: 52px; object-fit: contain; display: block;">
+          <div style="display: flex; flex-direction: column;">
+            <strong style="font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 18px;">Atendimento</strong>
+          </div>
+          <span style="margin-left: auto; padding: 2px 10px; border-radius: 999px; background: rgb(234, 243, 225); color: rgb(63, 122, 38); font-size: 12px; font-weight: 600;">Proposta do Berga</span>
+        </div>
+        <p style="margin: 0px;">Acompanha as mensagens dos conectores que você ativar, avisa no app e abre chamados para bugs.</p>
+        <ul style="margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: rgb(110, 90, 76);">
+          <li style="display: flex; gap: 8px; align-items: flex-start;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px;"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"></path></svg>Motor e ferramentas à sua escolha</li>
+          <li style="display: flex; gap: 8px; align-items: flex-start;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px;"><path d="M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5z"></path></svg>Conector que você ativar · Linear (criar chamados)</li>
+          <li style="display: flex; gap: 8px; align-items: flex-start;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px;"><path d="M5 12l5 5L20 7"></path></svg>Primeira tarefa: resumir as 3 conversas de hoje</li>
+        </ul>
+        
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button class="cta" type="button" data-go="build:created" style="height: 40px; padding: 0px 16px; border: 0px; border-radius: 10px; background: rgb(245, 138, 31); color: rgb(42, 28, 20); font: 600 14px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Criar bot</button>
+            
+              <button class="ghost" type="button" data-go="build:editing" style="height: 40px; padding: 0px 16px; border: 1px solid rgb(148, 120, 95); border-radius: 10px; background: rgb(255, 255, 255); color: rgb(42, 28, 20); font: 600 14px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Editar antes</button>
+            
+            <button class="ghost" type="button" data-go="build:discarded" style="height: 40px; padding: 0px 16px; border: 0px; border-radius: 10px; background: transparent; color: rgb(110, 90, 76); font: 600 14px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Descartar</button>
+          </div>
+        
+        
+        
+        
+      </div>
+    </div>
+  </div></section><section id="features" style="max-width: 1200px; margin: 0px auto; padding: var(--sec) 20px;">
+  <h2 class="rv" style="margin: 0px 0px var(--head); font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 46px); line-height: 1.08; letter-spacing: -0.01em;">Mais que um chat</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px;">
+
+    
+    <article class="lift rv" style="background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+      <div style="min-height: 250px; background: rgb(243, 234, 251); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 20px; box-sizing: border-box;">
+        <span class="demo-hint"><span class="demo-dot" aria-hidden="true"></span>Interativo</span>
+        <div data-w="mem" aria-live="polite" style="width: 100%; max-width: 260px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 18px;">
+          <span style="font-size: 12px; color: rgb(110, 90, 76);">Memória</span>
+          <span style="display: flex; gap: 8px; align-items: center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F5BD0" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Prefere respostas curtas</span>
+          <span style="display: flex; gap: 8px; align-items: center; padding-bottom: 8px; border-bottom: 1px solid rgb(234, 220, 201);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F5BD0" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>A Acme renova em março</span>
+          <div role="group" aria-label="Modo de aprendizado da memória no Hub" style="display: flex; gap: 2px; padding: 2px; background: rgb(245, 235, 221); border-radius: 8px;">
+            
+              
+              
+                <button type="button" aria-pressed="false" data-go="mem:auto" style="flex: 1 1 0%; height: 32px; border: 0px; border-radius: 6px; background: transparent; color: rgb(110, 90, 76); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Aprende</button>
+              
+            
+              
+                <button type="button" aria-pressed="true" style="flex: 1 1 0%; height: 32px; border: 0px; border-radius: 6px; background: rgb(255, 255, 255); color: rgb(42, 28, 20); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; box-shadow: rgba(42, 28, 20, 0.12) 0px 1px 2px; cursor: default;">Sugere</button>
+              
+              
+            
+              
+              
+                <button type="button" aria-pressed="false" data-go="mem:off" style="flex: 1 1 0%; height: 32px; border: 0px; border-radius: 6px; background: transparent; color: rgb(110, 90, 76); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Desligada</button>
+              
+            
+          </div>
+          
+          
+          
+            <div class="enter" style="display: flex; flex-direction: column; gap: 6px;">
+              <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(63, 122, 38);">Nova memória</span>
+              <span>As notas fiscais saem no dia 5</span>
+              <div style="display: flex; gap: 6px;">
+                <button class="cta" type="button" data-go="mem:suggest-kept" style="height: 32px; padding: 0px 12px; border: 0px; border-radius: 8px; background: rgb(245, 138, 31); color: rgb(42, 28, 20); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Guardar</button>
+                <button class="ghost" type="button" data-go="mem:suggest-discarded" style="height: 32px; padding: 0px 12px; border: 1px solid rgb(148, 120, 95); border-radius: 8px; background: rgb(255, 255, 255); color: rgb(42, 28, 20); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Descartar</button>
+              </div>
+            </div>
+          
+          
+        </div>
+      </div>
+      <div style="padding: 22px; display: flex; flex-direction: column; gap: 8px;">
+        <h3 style="margin: 0px; font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 21px; line-height: 26px;">Você explica uma vez.</h3>
+        <p style="margin: 0px; color: rgb(110, 90, 76);">Cada bot tem a sua própria memória. Conte uma vez; a memória fica guardada no Hub, no seu computador.</p>
+        <small>Exemplo ilustrativo, não é uma gravação do app.</small>
+      </div>
+    </article>
+
+    
+    <article class="lift rv" style="background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+      <div style="min-height: 210px; background: rgb(253, 235, 211); display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box;">
+        <div style="width: 100%; max-width: 260px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 18px;">
+          <span style="display: flex; gap: 8px; align-items: center; font-size: 12px; color: rgb(110, 90, 76);"><span class="rec" aria-hidden="true" style="width: 9px; height: 9px; border-radius: 999px; background: rgb(221, 111, 16);"></span>Rascunho de skill<span style="margin-left: auto; font-variant-numeric: tabular-nums;">Para revisar</span></span>
+          
+            <div style="position: relative; display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; background: rgb(245, 235, 221); overflow: hidden;">
+              <span class="s1" aria-hidden="true" style="position: absolute; inset: 0px; background: rgb(255, 231, 204);"></span>
+              <span style="position: relative; flex: 1 1 0%;">Abrir o extrato</span>
+              <svg class="s1" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" style="position: relative;"><path d="M5 12l5 5L20 7"></path></svg>
+            </div>
+          
+            <div style="position: relative; display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; background: rgb(245, 235, 221); overflow: hidden;">
+              <span class="s2" aria-hidden="true" style="position: absolute; inset: 0px; background: rgb(255, 231, 204);"></span>
+              <span style="position: relative; flex: 1 1 0%;">Conferir cada recibo</span>
+              <svg class="s2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" style="position: relative;"><path d="M5 12l5 5L20 7"></path></svg>
+            </div>
+          
+            <div style="position: relative; display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; background: rgb(245, 235, 221); overflow: hidden;">
+              <span class="s3" aria-hidden="true" style="position: absolute; inset: 0px; background: rgb(255, 231, 204);"></span>
+              <span style="position: relative; flex: 1 1 0%;">Enviar o resumo</span>
+              <svg class="s3" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" style="position: relative;"><path d="M5 12l5 5L20 7"></path></svg>
+            </div>
+          
+          <span class="s4" style="display: flex; gap: 8px; align-items: center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3F7A26" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Rascunho de skill · <strong style="font-weight: 600;">fechamento-do-mes</strong></span>
+        </div>
+      </div>
+      <div style="padding: 22px; display: flex; flex-direction: column; gap: 8px;">
+        <h3 style="margin: 0px; font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 21px; line-height: 26px;">Skills que você revisa.</h3>
+        <p style="margin: 0px; color: rgb(110, 90, 76);">As skills ficam no catálogo do Hub. Você escolhe quais cada bot usa.</p>
+        <small>Exemplo ilustrativo, não é uma gravação do app.</small>
+      </div>
+    </article>
+
+    
+    <article class="lift rv" style="background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+      <div style="min-height: 210px; background: rgb(234, 243, 225); display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box;">
+        <div style="width: 100%; max-width: 270px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 14px; overflow: hidden; font-size: 13px; line-height: 18px;">
+          <div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid rgb(234, 220, 201);">
+            <img src="/assets/frutinhas/suporte-104.webp" alt="" width="26" height="26" loading="lazy" decoding="async" style="width: 26px; height: 26px; object-fit: contain; display: block; flex-shrink: 0;">
+            <div style="display: flex; flex-direction: column; min-width: 0px;"><strong style="font-weight: 600;">Atendimento · WhatsApp</strong><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: rgb(110, 90, 76);"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 999px; background: rgb(92, 155, 58);"></span>Caixa de exemplo</span></div>
+          </div>
+          <div style="padding: 10px; display: flex; flex-direction: column; gap: 6px; background: rgb(251, 247, 241);">
+            <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; background: rgb(245, 235, 221); color: rgb(110, 90, 76); font-size: 11px; font-weight: 600;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg>conteúdo de fora</span>
+            <span class="s1" style="align-self: flex-start; max-width: 85%; padding: 6px 10px; border-radius: 10px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201);">Oi! Meu pedido ainda chega na sexta?</span>
+            <div style="position: relative; align-self: flex-end; max-width: 85%;">
+              <span class="s3" style="display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; background: rgb(255, 241, 224); color: rgb(180, 83, 10); font-size: 11px; font-weight: 600;">Planejado, ainda não disponível.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="padding: 22px; display: flex; flex-direction: column; gap: 8px;">
+        <h3 style="margin: 0px; font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 21px; line-height: 26px;">WhatsApp: planejado.</h3>
+        <p style="margin: 0px; color: rgb(110, 90, 76);">Um número por bot está planejado. Ainda não faz parte desta edição.</p>
+      </div>
+    </article>
+
+    
+    <article class="lift rv" style="background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+      <div style="min-height: 210px; background: rgb(229, 241, 251); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; box-sizing: border-box;">
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+          
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 84px; padding: 10px 6px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 12px; font-size: 12.5px; line-height: 14px; text-align: center;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2A1C14" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H4zM2 19h20M10 15v4M14 15v4"></path></svg>
+              Mac do escritório
+              <span style="display: inline-flex; align-items: center; gap: 4px; color: rgb(63, 122, 38); font-weight: 600;"><span class="live" aria-hidden="true" style="width: 6px; height: 6px; border-radius: 999px; background: rgb(92, 155, 58);"></span>Berga</span>
+            </div>
+          
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 84px; padding: 10px 6px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 12px; font-size: 12.5px; line-height: 14px; text-align: center;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2A1C14" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H4zM2 19h20M10 15v4M14 15v4"></path></svg>
+              Servidor Linux
+              <span style="display: inline-flex; align-items: center; gap: 4px; color: rgb(63, 122, 38); font-weight: 600;"><span class="live" aria-hidden="true" style="width: 6px; height: 6px; border-radius: 999px; background: rgb(92, 155, 58);"></span>Berga</span>
+            </div>
+          
+          
+        </div>
+      </div>
+      <div style="padding: 22px; display: flex; flex-direction: column; gap: 8px;">
+        <h3 style="margin: 0px; font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 21px; line-height: 26px;">Seu Hub, no computador que você escolher.</h3>
+        <p style="margin: 0px; color: rgb(110, 90, 76);">Rode o Hub em um Mac, em uma máquina Linux ou em um servidor, e o app se conecta a ele. Cada Hub guarda seus próprios bots e memória.</p>
+      </div>
+    </article>
+
+    
+    <article class="lift rv" style="background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+      <div style="min-height: 210px; background: rgb(255, 243, 207); display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box;">
+        <div style="width: 100%; max-width: 250px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 12px; padding: 4px 14px; font-size: 13px; line-height: 18px;">
+          <div style="display: flex; gap: 10px; align-items: center; padding: 10px 0px; border-bottom: 1px solid rgb(234, 220, 201);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></svg>Dias úteis às 9:00<span class="s1" style="margin-left: auto; display: inline-flex; align-items: center; gap: 4px; color: rgb(63, 122, 38); font-weight: 600; font-size: 12px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>funciona hoje</span></div>
+          <div style="display: flex; gap: 10px; align-items: center; padding: 10px 0px; border-bottom: 1px solid rgb(234, 220, 201);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>Lead novo no WhatsApp<span class="s2" style="margin-left: auto; display: inline-flex; align-items: center; gap: 4px; color: rgb(63, 122, 38); font-weight: 600; font-size: 12px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>planejado</span></div>
+          <div style="display: flex; gap: 10px; align-items: center; padding: 10px 0px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg>Webhook da sua loja<span class="s3" style="margin-left: auto; display: inline-flex; align-items: center; gap: 4px; color: rgb(63, 122, 38); font-weight: 600; font-size: 12px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>sendo liberado</span></div>
+        </div>
+      </div>
+      <div style="padding: 22px; display: flex; flex-direction: column; gap: 8px;">
+        <h3 style="margin: 0px; font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 21px; line-height: 26px;">Rotinas com horário marcado.</h3>
+        <p style="margin: 0px; color: rgb(110, 90, 76);">Rotinas agendadas já rodam no código hoje. Gatilhos por webhook e evento ainda estão sendo liberados e não rodam nesta edição. Os resultados voltam para a conversa do bot.</p>
+        <small>Exemplo ilustrativo, não é uma gravação do app.</small>
+      </div>
+    </article>
+
+    
+    <article class="lift rv" style="background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+      <div style="min-height: 210px; background: rgb(253, 231, 234); display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box;">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 280px;">
+          
+            <span style="padding: 8px 12px; border-radius: 10px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;"><img src="/assets/app-gmail.svg" alt="" width="14" height="14" loading="lazy" decoding="async" style="width: 14px; height: 14px; display: block;">Gmail</span>
+          
+            <span style="padding: 8px 12px; border-radius: 10px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;"><img src="/assets/app-slack.svg" alt="" width="14" height="14" loading="lazy" decoding="async" style="width: 14px; height: 14px; display: block;">Slack</span>
+          
+            <span style="padding: 8px 12px; border-radius: 10px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;"><img src="/assets/app-notion.svg" alt="" width="14" height="14" loading="lazy" decoding="async" style="width: 14px; height: 14px; display: block;">Notion</span>
+          
+          
+            <span style="padding: 8px 12px; border-radius: 10px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;"><img src="/assets/app-stripe.svg" alt="" width="14" height="14" loading="lazy" decoding="async" style="width: 14px; height: 14px; display: block;">Stripe</span>
+          
+            <span style="padding: 8px 12px; border-radius: 10px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;"><img src="/assets/app-github.svg" alt="" width="14" height="14" loading="lazy" decoding="async" style="width: 14px; height: 14px; display: block;">GitHub</span>
+          
+          
+            <span style="padding: 8px 12px; border-radius: 10px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;"><img src="/assets/app-google-calendar.svg" alt="" width="14" height="14" loading="lazy" decoding="async" style="width: 14px; height: 14px; display: block;">Calendar</span>
+          
+            <span style="padding: 8px 12px; border-radius: 10px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;"><img src="/assets/app-mcp.svg" alt="" width="14" height="14" loading="lazy" decoding="async" style="width: 14px; height: 14px; display: block;">MCP</span>
+          
+        </div>
+      </div>
+      <div style="padding: 22px; display: flex; flex-direction: column; gap: 8px;">
+        <h3 style="margin: 0px; font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 21px; line-height: 26px;">Conectores desligados por padrão.</h3>
+        <p style="margin: 0px; color: rgb(110, 90, 76);">O Hub tem um catálogo de conectores. Tudo começa desligado; você escolhe qual bot usa o quê.</p>
+      </div>
+    </article>
+
+    
+    <article class="lift rv" style="background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+      <div style="min-height: 210px; background: rgb(253, 231, 234); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; box-sizing: border-box;">
+        <div style="position: relative; width: 230px; height: 64px; display: flex; align-items: center; justify-content: space-between;">
+          <div aria-hidden="true" style="position: absolute; left: 32px; right: 32px; top: 31px; height: 2px; background: rgb(148, 120, 95);"></div>
+          <span class="travel" aria-hidden="true" style="position: absolute; left: 34px; top: 26px; width: 12px; height: 12px; border-radius: 999px; background: rgb(221, 111, 16);"></span>
+          <span style="position: relative; width: 64px; height: 64px; border-radius: 999px; background: rgb(255, 255, 255); display: flex; align-items: center; justify-content: center;"><img src="/assets/frutinhas/vendas-104.webp" alt="Prospecção" width="50" height="50" loading="lazy" decoding="async" style="width: 50px; height: 50px; object-fit: contain; display: block;"></span>
+          <span style="position: relative; width: 64px; height: 64px; border-radius: 999px; background: rgb(255, 255, 255); display: flex; align-items: center; justify-content: center;"><img src="/assets/frutinhas/financeiro-104.webp" alt="Despesas" width="50" height="50" loading="lazy" decoding="async" style="width: 50px; height: 50px; object-fit: contain; display: block;"></span>
+        </div>
+        <span class="s2" style="padding: 6px 12px; border-radius: 10px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); font-size: 13px; line-height: 18px;">Prospecção → Despesas · a Acme fechou, emita a fatura</span>
+        <span class="s4" style="display: inline-flex; align-items: center; gap: 6px; color: rgb(47, 94, 28); font-weight: 600; font-size: 12.5px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Rascunho da fatura entregue ao Berga para você revisar</span>
+      </div>
+      <div style="padding: 22px; display: flex; flex-direction: column; gap: 8px;">
+        <h3 style="margin: 0px; font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 21px; line-height: 26px;">Os bots passam o trabalho adiante.</h3>
+        <p style="margin: 0px; color: rgb(110, 90, 76);">Os bots podem pedir ajuda uns aos outros e devolver o resultado ao Berga. As cadeias têm limites.</p>
+        <small>Exemplo ilustrativo, não é uma gravação do app.</small>
+      </div>
+    </article>
+
+    
+    <article class="lift rv" style="background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+      <div style="min-height: 210px; background: rgb(245, 235, 221); display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box;">
+        <div style="width: 100%; max-width: 270px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 12px; padding: 4px 14px; font-size: 13px; line-height: 18px;">
+          <div style="display: flex; justify-content: space-between; padding: 10px 0px; border-bottom: 1px solid rgb(234, 220, 201); color: rgb(110, 90, 76); font-size: 12.5px;"><span>Este mês</span><span style="padding: 0px 8px; border-radius: 999px; background: rgb(245, 235, 221); font-weight: 600;">Exemplo</span></div>
+          
+            <div style="display: flex; align-items: center; gap: 8px; padding: 9px 0px; border-bottom: 1px solid rgb(234, 220, 201);">
+              <span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 999px; background: rgb(79, 168, 232); flex-shrink: 0;"></span>
+              <strong style="font-weight: 600; flex: 1 1 0%;">Prospecção</strong>
+              <span style="color: rgb(110, 90, 76); font-variant-numeric: tabular-nums;">1.2M</span>
+              <span style="font-weight: 600; font-variant-numeric: tabular-nums; min-width: 52px; text-align: right;">$4.10</span>
+            </div>
+          
+            <div style="display: flex; align-items: center; gap: 8px; padding: 9px 0px; border-bottom: 1px solid rgb(234, 220, 201);">
+              <span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 999px; background: rgb(242, 184, 32); flex-shrink: 0;"></span>
+              <strong style="font-weight: 600; flex: 1 1 0%;">Caixa de entrada</strong>
+              <span style="color: rgb(110, 90, 76); font-variant-numeric: tabular-nums;">640k</span>
+              <span style="font-weight: 600; font-variant-numeric: tabular-nums; min-width: 52px; text-align: right;">$2.20</span>
+            </div>
+          
+            <div style="display: flex; align-items: center; gap: 8px; padding: 9px 0px; border-bottom: 1px solid rgb(234, 220, 201);">
+              <span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 999px; background: rgb(143, 91, 208); flex-shrink: 0;"></span>
+              <strong style="font-weight: 600; flex: 1 1 0%;">Programação</strong>
+              <span style="color: rgb(110, 90, 76); font-variant-numeric: tabular-nums;">3.4M</span>
+              <span style="font-weight: 600; font-variant-numeric: tabular-nums; min-width: 52px; text-align: right;">$11.80</span>
+            </div>
+          
+        </div>
+      </div>
+      <div style="padding: 22px; display: flex; flex-direction: column; gap: 8px;">
+        <h3 style="margin: 0px; font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 21px; line-height: 26px;">Saiba quanto cada bot custa.</h3>
+        <p style="margin: 0px; color: rgb(110, 90, 76);">Veja uma estimativa de custo por bot e por conversa, com base no uso informado por cada motor. Quem cobra é o seu plano; a Mexerica só mostra a estimativa.</p>
+        <small>Exemplo ilustrativo, não é uma gravação do app.</small>
+      </div>
+    </article>
+
+    
+    <article class="lift rv" style="background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+      <div style="min-height: 210px; background: rgb(229, 241, 251); display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box;">
+        <div style="width: 100%; max-width: 260px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 18px;">
+          <span style="font-size: 12px; color: rgb(110, 90, 76);">E-mail</span>
+          <span style="padding: 6px 10px; border: 1px solid rgb(148, 120, 95); border-radius: 8px;">user@example.invalid</span>
+          <span style="font-size: 12px; color: rgb(110, 90, 76);">Senha</span>
+          <span style="display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; border: 1px solid rgb(148, 120, 95); border-radius: 8px; letter-spacing: 0.15em;">••••••••••<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3F7A26" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5z"></path></svg></span>
+          <span style="display: flex; align-items: center; gap: 6px; color: rgb(63, 122, 38); font-weight: 600; font-size: 12.5px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg>Exemplo ilustrativo, não é uma gravação do app.</span>
+        </div>
+      </div>
+      <div style="padding: 22px; display: flex; flex-direction: column; gap: 8px;">
+        <h3 style="margin: 0px; font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 21px; line-height: 26px;">Logins salvos, ainda em desenvolvimento.</h3>
+        <p style="margin: 0px; color: rgb(110, 90, 76);">O cofre de credenciais está em desenvolvimento e fica desligado na edição pública.</p>
+      </div>
+    </article>
+
+  </div>
+  <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid rgb(234, 220, 201);">
+    <h3 class="rv" style="margin: 0px 0px 6px; font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: clamp(22px, 2.8vw, 28px); line-height: 1.15;">O que está em desenvolvimento</h3>
+    <p style="margin: 0px; color: rgb(110, 90, 76); font-size: 15.5px; max-width: 680px;">Estes recursos estão em desenvolvimento. Não são uma lista do que funciona na edição pública.</p>
+    <div class="eco-grid">
+      <div class="eco-card lift rv">
+      <div class="eco-top"><strong style="font-weight: 600; font-size: 15.5px;">Mission Board e Sessões</strong><span class="badge-ready">Em desenvolvimento</span></div>
+      <span style="color: rgb(110, 90, 76); font-size: 14px; line-height: 20px;">O Mission Board mostra a atividade dos bots e os pedidos pendentes. As sessões permitem gerenciar as conversas.</span>
+    </div>
+      <div class="eco-card lift rv">
+      <div class="eco-top"><strong style="font-weight: 600; font-size: 15.5px;">Canais de bots e Repasse em equipe</strong><span class="badge-ready">Em desenvolvimento</span></div>
+      <span style="color: rgb(110, 90, 76); font-size: 14px; line-height: 20px;">Canais permitem que vários bots se revezem. Os bots podem pedir ajuda uns aos outros dentro dos limites de delegação.</span>
+    </div>
+      <div class="eco-card lift rv">
+      <div class="eco-top"><strong style="font-weight: 600; font-size: 15.5px;">Voz ao vivo e Ilha no Notch do Mac</strong><span class="badge-ready">Em desenvolvimento</span></div>
+      <span style="color: rgb(110, 90, 76); font-size: 14px; line-height: 20px;">A voz e a ilha no notch do Mac estão em desenvolvimento. O build local documentado é só por texto.</span>
+    </div>
+      <div class="eco-card lift rv">
+      <div class="eco-top"><strong style="font-weight: 600; font-size: 15.5px;">Segredos colados e Cofre de credenciais</strong><span class="badge-ready">Em desenvolvimento</span></div>
+      <span style="color: rgb(110, 90, 76); font-size: 14px; line-height: 20px;">Algumas entradas verificam segredos colados. O cofre de credenciais fica desligado na edição pública.</span>
+    </div>
+      <div class="eco-card lift rv">
+      <div class="eco-top"><strong style="font-weight: 600; font-size: 15.5px;">Catálogo de Skills</strong><span class="badge-soon">Em desenvolvimento</span></div>
+      <span style="color: rgb(110, 90, 76); font-size: 14px; line-height: 20px;">O Hub tem um catálogo de skills. Você escolhe quais skills cada bot usa.</span>
+    </div>
+      <div class="eco-card lift rv">
+      <div class="eco-top"><strong style="font-weight: 600; font-size: 15.5px;">Spaces e Memória</strong><span class="badge-soon">Em desenvolvimento</span></div>
+      <span style="color: rgb(110, 90, 76); font-size: 14px; line-height: 20px;">O código em desenvolvimento inclui Spaces separados e consolidação de memória.</span>
+    </div>
+      <div class="eco-card lift rv">
+      <div class="eco-top"><strong style="font-weight: 600; font-size: 15.5px;">Kanban e Agendamentos</strong><span class="badge-soon">Em desenvolvimento</span></div>
+      <span style="color: rgb(110, 90, 76); font-size: 14px; line-height: 20px;">O Kanban acompanha tarefas manualmente. As rotinas agendadas rodam à parte.</span>
+    </div>
+      <div class="eco-card lift rv">
+      <div class="eco-top"><strong style="font-weight: 600; font-size: 15.5px;">Ajustes para tarefas de IA</strong><span class="badge-soon">Em desenvolvimento</span></div>
+      <span style="color: rgb(110, 90, 76); font-size: 14px; line-height: 20px;">Os ajustes em desenvolvimento permitem escolher IAs para algumas tarefas, como visão e compactação de contexto.</span>
+    </div>
+      <div class="eco-card lift rv">
+      <div class="eco-top"><strong style="font-weight: 600; font-size: 15.5px;">Navegador só de leitura</strong><span class="badge-soon">Em desenvolvimento</span></div>
+      <span style="color: rgb(110, 90, 76); font-size: 14px; line-height: 20px;">O navegador de desenvolvimento no Linux lê páginas públicas. Ele não clica, não digita e não faz login.</span>
+    </div>
+    </div>
+  </div></section><section id="rules" style="background: rgb(255, 255, 255); border-top: 1px solid rgb(234, 220, 201); border-bottom: 1px solid rgb(234, 220, 201);">
+  <div style="max-width: 1200px; margin: 0px auto; padding: var(--band) 20px;">
+    <h2 class="rv" style="margin: 0px 0px 10px; font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 46px); line-height: 1.08; letter-spacing: -0.01em;">Você decide até onde cada um vai.</h2>
+    <p style="margin: 0px 0px var(--head); font-size: 17px; line-height: 26px; color: rgb(110, 90, 76); max-width: 640px;">Cada bot só enxerga as ferramentas que recebeu. Ative ou desative as opções para ver como o acesso às ferramentas é definido.</p>
+    <p><small>Exemplo ilustrativo, não é uma gravação do app.</small></p>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px;">
+      
+      <div style="flex: 1 1 380px; min-width: 0px; padding: 22px; background: rgb(255, 248, 238); border: 1px solid rgb(234, 220, 201); border-radius: 16px; display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <img src="/assets/frutinhas/vendas-104.webp" alt="" width="44" height="44" loading="lazy" decoding="async" style="width: 44px; height: 44px; object-fit: contain; display: block;">
+          <div style="display: flex; flex-direction: column;"><strong style="font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 18px;">Prospecção</strong><span style="font-size: 12.5px; color: rgb(110, 90, 76);">Bot de exemplo</span></div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;"><span style="font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(110, 90, 76);">Acessos</span><span class="demo-hint"><span class="demo-dot" aria-hidden="true"></span>Ative ou desative as opções</span></div>
+        
+          <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 12px;">
+            <span style="flex: 1 1 0%; font-weight: 600;">Gmail</span>
+            <button type="button" role="switch" aria-checked="true" aria-label="Gmail" data-tool="gmail" style="position: relative; flex-shrink: 0; width: 48px; height: 28px; box-sizing: border-box; border: 1px solid rgb(245, 138, 31); border-radius: 999px; background: rgb(245, 138, 31); cursor: pointer; padding: 0px; transition: background-color 200ms, border-color 200ms;">
+              <span aria-hidden="true" style="position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 999px; background: rgb(255, 255, 255); box-shadow: rgba(42, 28, 20, 0.25) 0px 1px 2px; transform: translateX(20px); transition: transform 240ms cubic-bezier(0.25, 1, 0.5, 1), background-color 200ms;"></span>
+            </button>
+          </div>
+        
+        
+          <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 12px;">
+            <span style="flex: 1 1 0%; font-weight: 600;">Linear</span>
+            <button type="button" role="switch" aria-checked="false" aria-label="Linear" data-tool="hubspot" style="position: relative; flex-shrink: 0; width: 48px; height: 28px; box-sizing: border-box; border: 1px solid rgb(148, 120, 95); border-radius: 999px; background: rgb(245, 235, 221); cursor: pointer; padding: 0px; transition: background-color 200ms, border-color 200ms;">
+              <span aria-hidden="true" style="position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 999px; background: rgb(148, 120, 95); box-shadow: rgba(42, 28, 20, 0.25) 0px 1px 2px; transform: translateX(0px); transition: transform 240ms cubic-bezier(0.25, 1, 0.5, 1), background-color 200ms;"></span>
+            </button>
+          </div>
+        
+          <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 12px;">
+            <span style="flex: 1 1 0%; font-weight: 600;">Stripe</span>
+            <button type="button" role="switch" aria-checked="true" aria-label="Stripe" data-tool="stripe" style="position: relative; flex-shrink: 0; width: 48px; height: 28px; box-sizing: border-box; border: 1px solid rgb(245, 138, 31); border-radius: 999px; background: rgb(245, 138, 31); cursor: pointer; padding: 0px; transition: background-color 200ms, border-color 200ms;">
+              <span aria-hidden="true" style="position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 999px; background: rgb(255, 255, 255); box-shadow: rgba(42, 28, 20, 0.25) 0px 1px 2px; transform: translateX(20px); transition: transform 240ms cubic-bezier(0.25, 1, 0.5, 1), background-color 200ms;"></span>
+            </button>
+          </div>
+        
+      </div>
+      
+      <div style="flex: 1 1 380px; min-width: 0px; padding: 22px; background: rgb(255, 255, 255); border: 1px solid rgb(148, 120, 95); border-radius: 16px; display: flex; flex-direction: column; gap: 12px;">
+        <h3 style="margin: 0px; font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 20px;">Exemplo de permissões para Prospecção</h3>
+        
+          <div data-row="gmail" data-v="on" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3F7A26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>
+              <span>Ler e-mails e deixar respostas prontas</span>
+              
+            </div>
+            <div data-row="gmail" data-v="off" style="display: none; align-items: center; gap: 10px; color: rgb(110, 90, 76);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94785F" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+              <span style="text-decoration: line-through;">Ler e-mails e deixar respostas prontas</span>
+            </div>
+        
+        
+          <div data-row="hubspot" data-v="on" style="display: none; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3F7A26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>
+              <span>Criar chamados</span>
+              
+            </div>
+            <div data-row="hubspot" data-v="off" style="display: flex; align-items: center; gap: 10px; color: rgb(110, 90, 76);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94785F" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+              <span style="text-decoration: line-through;">Criar chamados</span>
+            </div>
+        
+          <div data-row="stripe" data-v="on" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3F7A26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>
+              <span>Emitir cobranças</span>
+              
+                <span style="padding: 2px 8px; border-radius: 999px; background: rgb(255, 241, 224); color: rgb(180, 83, 10); font-size: 12px; font-weight: 600;">pede o seu sim</span>
+              
+            </div>
+            <div data-row="stripe" data-v="off" style="display: none; align-items: center; gap: 10px; color: rgb(110, 90, 76);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94785F" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+              <span style="text-decoration: line-through;">Emitir cobranças</span>
+            </div>
+        
+      </div>
+    </div>
+
+    
+    <div style="margin-top: 16px; padding: 28px 20px; border-radius: 16px; background: rgb(245, 235, 221); display: flex; flex-direction: column; align-items: center; gap: 12px;">
+      <div style="max-width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; padding: 10px 12px 10px 10px; border-radius: 22px; background: rgb(27, 21, 17); color: rgb(255, 244, 230); font-size: 14px; line-height: 20px;">
+        <img src="/assets/frutinhas/vendas-104.webp" alt="" width="28" height="28" loading="lazy" decoding="async" style="width: 28px; height: 28px; object-fit: contain; display: block;">
+        <span style="min-width: 0px;">O bot de Prospecção quer enviar a proposta para a Acme</span>
+        <span style="display: inline-flex; align-items: center; gap: 6px;"><kbd style="padding: 2px 8px; border-radius: 6px; background: rgb(245, 138, 31); color: rgb(42, 28, 20); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif;">⌥Y</kbd>Permitir uma vez</span>
+        <span style="display: inline-flex; align-items: center; gap: 6px; color: rgb(191, 174, 159);"><kbd style="padding: 2px 8px; border-radius: 6px; background: rgb(58, 47, 39); color: rgb(255, 244, 230); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif;">⌥N</kbd>Recusar</span>
+      </div>
+      <span style="font-size: 14px; color: rgb(110, 90, 76); text-align: center;">No Mac, a ilha no notch está em desenvolvimento.</span>
+      <small>Exemplo ilustrativo, não é uma gravação do app.</small>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px;">
+      
+        <div class="lift rv" style="padding: 20px; border: 1px solid rgb(234, 220, 201); border-radius: 16px; background: rgb(255, 248, 238); display: flex; flex-direction: column; gap: 6px;">
+          <strong style="font-weight: 600; font-size: 16px;">Cada sim vale para uma ação</strong>
+          <span style="color: rgb(110, 90, 76);">Nas ações de conectores com suporte, o sim vale apenas para aquele pedido exato. Se algo mudar, ele pede de novo.</span>
+        </div>
+      
+        <div class="lift rv" style="padding: 20px; border: 1px solid rgb(234, 220, 201); border-radius: 16px; background: rgb(255, 248, 238); display: flex; flex-direction: column; gap: 6px;">
+          <strong style="font-weight: 600; font-size: 16px;">Limites na delegação.</strong>
+          <span style="color: rgb(110, 90, 76);">Cadeias de bots param em 5 níveis e 50 execuções por vez. Pausar rotinas interrompe novas execuções agendadas.</span>
+        </div>
+      
+        <div class="lift rv" style="padding: 20px; border: 1px solid rgb(234, 220, 201); border-radius: 16px; background: rgb(255, 248, 238); display: flex; flex-direction: column; gap: 6px;">
+          <strong style="font-weight: 600; font-size: 16px;">Aprove no app.</strong>
+          <span style="color: rgb(110, 90, 76);">Aprovações pelo celular e pelo notch estão em desenvolvimento.</span>
+        </div>
+      
+        <div class="lift rv" style="padding: 20px; border: 1px solid rgb(234, 220, 201); border-radius: 16px; background: rgb(255, 248, 238); display: flex; flex-direction: column; gap: 6px;">
+          <strong style="font-weight: 600; font-size: 16px;">Controles do seu motor.</strong>
+          <span style="color: rgb(110, 90, 76);">Os comandos usam os próprios controles do seu motor. Um ambiente Linux isolado à parte está planejado, ainda não está em uso.</span>
+        </div>
+      
+    </div>
+  </div></section><section style="max-width: 1200px; margin: 0px auto; padding: var(--sec) 20px;">
+  <h2 class="rv" style="margin: 0px 0px 10px; font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 46px); line-height: 1.08; letter-spacing: -0.01em;">Use os motores que você já configurou.</h2>
+  <p style="margin: 0px 0px 14px; font-size: 17px; line-height: 26px; color: rgb(110, 90, 76); max-width: 680px;">Os bots rodam nos motores configurados no seu computador. Dependendo do motor, pode ser um plano que você já tem, um login ou uma chave que você configura.</span>
+  <div class="eng-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px;">
+    
+      <div class="lift" style="display: flex; align-items: center; gap: 12px; padding: 14px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 14px;">
+        <span aria-hidden="true" style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: rgb(255, 248, 238); border: 1px solid rgb(234, 220, 201); color: rgb(42, 28, 20); display: flex; align-items: center; justify-content: center; font: 800 20px Nunito, 'Nunito Fallback', sans-serif;">
+          <img src="/assets/logo-claude.svg" alt="" width="24" height="24" loading="lazy" style="width: 24px; height: 24px; display: block;">
+          
+        </span>
+        <div style="display: flex; flex-direction: column; min-width: 0px;">
+          <strong style="font-weight: 600;">Claude Code</strong>
+          <span style="font-size: 12.5px; line-height: 16px; color: rgb(110, 90, 76);">Catálogo em desenvolvimento</span>
+        </div>
+        <span style="margin-left: auto; font-size: 12.5px; font-weight: 600; color: rgb(63, 122, 38);">configurado no seu computador</span>
+      </div>
+    
+      <div class="lift" style="display: flex; align-items: center; gap: 12px; padding: 14px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 14px;">
+        <span aria-hidden="true" style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: rgb(255, 248, 238); border: 1px solid rgb(234, 220, 201); color: rgb(42, 28, 20); display: flex; align-items: center; justify-content: center; font: 800 20px Nunito, 'Nunito Fallback', sans-serif;">
+          <img src="/assets/logo-codex.svg" alt="" width="24" height="24" loading="lazy" style="width: 24px; height: 24px; display: block;">
+          
+        </span>
+        <div style="display: flex; flex-direction: column; min-width: 0px;">
+          <strong style="font-weight: 600;">Codex</strong>
+          <span style="font-size: 12.5px; line-height: 16px; color: rgb(110, 90, 76);">Documentado para o build local</span>
+        </div>
+        <span style="margin-left: auto; font-size: 12.5px; font-weight: 600; color: rgb(63, 122, 38);">configurado no seu computador</span>
+      </div>
+    
+      <div class="lift" style="display: flex; align-items: center; gap: 12px; padding: 14px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 14px;">
+        <span aria-hidden="true" style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: rgb(255, 248, 238); border: 1px solid rgb(234, 220, 201); color: rgb(42, 28, 20); display: flex; align-items: center; justify-content: center; font: 800 20px Nunito, 'Nunito Fallback', sans-serif;">
+          <img src="/assets/logo-cursor.svg" alt="" width="24" height="24" loading="lazy" style="width: 24px; height: 24px; display: block;">
+          
+        </span>
+        <div style="display: flex; flex-direction: column; min-width: 0px;">
+          <strong style="font-weight: 600;">Cursor</strong>
+          <span style="font-size: 12.5px; line-height: 16px; color: rgb(110, 90, 76);">Catálogo em desenvolvimento</span>
+        </div>
+        <span style="margin-left: auto; font-size: 12.5px; font-weight: 600; color: rgb(63, 122, 38);">configurado no seu computador</span>
+      </div>
+    
+      <div class="lift" style="display: flex; align-items: center; gap: 12px; padding: 14px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 14px;">
+        <span aria-hidden="true" style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: rgb(255, 248, 238); border: 1px solid rgb(234, 220, 201); color: rgb(42, 28, 20); display: flex; align-items: center; justify-content: center; font: 800 20px Nunito, 'Nunito Fallback', sans-serif;">
+          <img src="/assets/logo-gemini.svg" alt="" width="24" height="24" loading="lazy" style="width: 24px; height: 24px; display: block;">
+          
+        </span>
+        <div style="display: flex; flex-direction: column; min-width: 0px;">
+          <strong style="font-weight: 600;">Gemini</strong>
+          <span style="font-size: 12.5px; line-height: 16px; color: rgb(110, 90, 76);">Catálogo em desenvolvimento</span>
+        </div>
+        <span style="margin-left: auto; font-size: 12.5px; font-weight: 600; color: rgb(63, 122, 38);">configurado no seu computador</span>
+      </div>
+    
+      <div class="lift" style="display: flex; align-items: center; gap: 12px; padding: 14px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 14px;">
+        <span aria-hidden="true" style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: rgb(255, 248, 238); border: 1px solid rgb(234, 220, 201); color: rgb(42, 28, 20); display: flex; align-items: center; justify-content: center; font: 800 20px Nunito, 'Nunito Fallback', sans-serif;">
+          <img src="/assets/logo-grok.svg" alt="" width="24" height="24" loading="lazy" style="width: 24px; height: 24px; display: block;">
+          
+        </span>
+        <div style="display: flex; flex-direction: column; min-width: 0px;">
+          <strong style="font-weight: 600;">Grok</strong>
+          <span style="font-size: 12.5px; line-height: 16px; color: rgb(110, 90, 76);">Catálogo em desenvolvimento</span>
+        </div>
+        <span style="margin-left: auto; font-size: 12.5px; font-weight: 600; color: rgb(63, 122, 38);">configurado no seu computador</span>
+      </div>
+    
+      <div class="lift" style="display: flex; align-items: center; gap: 12px; padding: 14px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 14px;">
+        <span aria-hidden="true" style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: rgb(255, 248, 238); border: 1px solid rgb(234, 220, 201); color: rgb(42, 28, 20); display: flex; align-items: center; justify-content: center; font: 800 20px Nunito, 'Nunito Fallback', sans-serif;">
+          <img src="/assets/logo-opencode.svg" alt="" width="24" height="24" loading="lazy" style="width: 24px; height: 24px; display: block;">
+          
+        </span>
+        <div style="display: flex; flex-direction: column; min-width: 0px;">
+          <strong style="font-weight: 600;">OpenCode</strong>
+          <span style="font-size: 12.5px; line-height: 16px; color: rgb(110, 90, 76);">Catálogo em desenvolvimento</span>
+        </div>
+        <span style="margin-left: auto; font-size: 12.5px; font-weight: 600; color: rgb(63, 122, 38);">configurado no seu computador</span>
+      </div>
+    
+  </div></section><section id="start" style="max-width: 1200px; margin: 0px auto; padding: var(--sec) 20px;">
+  <h2 class="rv" style="margin: 0px 0px var(--head); font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 46px); line-height: 1.08; letter-spacing: -0.01em; max-width: 720px;">Do código-fonte ao seu primeiro bot.</h2>
+  <ol style="margin: 0px; padding: 0px; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; border-top: 2px solid rgb(42, 28, 20);">
+    
+      <li class="rv" style="padding-top: 20px; display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 40px; line-height: 44px; color: rgb(180, 83, 10);">1</span>
+        <strong style="font-size: 18px; line-height: 24px; font-weight: 600;">Pegue o código no GitHub.</strong>
+        <span style="color: rgb(110, 90, 76);">As notas de build estão no repositório. <a href="https://github.com/guilherme-vasques-ltda/mexerica-agents" style="font-weight: 600; white-space: nowrap;">Ver no GitHub →</a></span>
+      </li>
+    
+      <li class="rv" style="padding-top: 20px; display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 40px; line-height: 44px; color: rgb(180, 83, 10);">2</span>
+        <strong style="font-size: 18px; line-height: 24px; font-weight: 600;">Configure um motor no seu computador.</strong>
+        <span style="color: rgb(110, 90, 76);">O motor documentado para o build local está marcado acima.</span>
+      </li>
+    
+      <li class="rv" style="padding-top: 20px; display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 40px; line-height: 44px; color: rgb(180, 83, 10);">3</span>
+        <strong style="font-size: 18px; line-height: 24px; font-weight: 600;">Crie um bot</strong>
+        <span style="color: rgb(110, 90, 76);">Revise os ajustes antes de rodar.</span>
+      </li>
+    
+  </ol></section><section style="max-width: 1200px; margin: 0px auto; padding: var(--sec) 20px;">
+  <div style="padding: clamp(20px, 4vw, 40px); background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px;">
+    <div style="flex: 1 1 320px; min-width: 0px; display: flex; flex-direction: column; gap: 12px;">
+      <h2 style="margin: 0px; font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: clamp(28px, 3.4vw, 38px); line-height: 1.1;">Nenhuma plataforma foi publicada ainda.</h2>
+      <p style="margin: 0px; color: rgb(110, 90, 76); font-size: 16px; line-height: 24px;">Ainda não há instalador publicado. As notas de build para Mac e Linux estão no repositório. Os apps de Windows e celular não fazem parte desta edição.</p>
+      <span style="font-size: 13px; color: rgb(63, 122, 38); font-weight: 600;">Código aberto · Apache-2.0</span>
+    </div>
+    <div class="plat-grid" style="flex: 2 1 480px; min-width: 0px; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px;">
+      
+        <a class="lift" href="https://accounts.mexerica.app/waitlist" style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid rgb(148, 120, 95); border-radius: 14px; background: rgb(255, 248, 238); color: rgb(42, 28, 20); text-decoration: none;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H4zM2 19h20M10 15v4M14 15v4"></path></svg>
+          <strong style="font-weight: 600;">Windows</strong>
+          <span style="font-size: 12.5px; line-height: 16px; color: rgb(110, 90, 76);">Não nesta edição</span>
+          <span class="plat-tag">Lista de espera →</span>
+        </a>
+      
+        <a class="lift" href="https://github.com/guilherme-vasques-ltda/mexerica-agents/blob/main/docs/guides/app-mac-local.md" style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid rgb(148, 120, 95); border-radius: 14px; background: rgb(255, 248, 238); color: rgb(42, 28, 20); text-decoration: none;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H4zM2 19h20M10 15v4M14 15v4"></path></svg>
+          <strong style="font-weight: 600;">macOS</strong>
+          <span style="font-size: 12.5px; line-height: 16px; color: rgb(110, 90, 76);">Notas de build local</span>
+          <span class="plat-tag">Notas de build →</span>
+        </a>
+      
+        <a class="lift" href="https://github.com/guilherme-vasques-ltda/mexerica-agents/blob/main/docs/guides/instalacao-hub-linux.md" style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid rgb(148, 120, 95); border-radius: 14px; background: rgb(255, 248, 238); color: rgb(42, 28, 20); text-decoration: none;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H4zM2 19h20M10 15v4M14 15v4"></path></svg>
+          <strong style="font-weight: 600;">Linux</strong>
+          <span style="font-size: 12.5px; line-height: 16px; color: rgb(110, 90, 76);">Notas de build do Hub</span>
+          <span class="plat-tag">Notas de build →</span>
+        </a>
+      
+        <a class="lift" href="https://accounts.mexerica.app/waitlist" style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid rgb(148, 120, 95); border-radius: 14px; background: rgb(255, 248, 238); color: rgb(42, 28, 20); text-decoration: none;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2"></path></svg>
+          <strong style="font-weight: 600;">iOS</strong>
+          <span style="font-size: 12.5px; line-height: 16px; color: rgb(110, 90, 76);">Não nesta edição</span>
+          <span class="plat-tag">Lista de espera →</span>
+        </a>
+      
+        <a class="lift" href="https://accounts.mexerica.app/waitlist" style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid rgb(148, 120, 95); border-radius: 14px; background: rgb(255, 248, 238); color: rgb(42, 28, 20); text-decoration: none;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2"></path></svg>
+          <strong style="font-weight: 600;">Android</strong>
+          <span style="font-size: 12.5px; line-height: 16px; color: rgb(110, 90, 76);">Não nesta edição</span>
+          <span class="plat-tag">Lista de espera →</span>
+        </a>
+      
+    </div>
+  </div></section><section id="faq" style="max-width: 860px; margin: 0px auto; padding: var(--sec) 20px;">
+  <h2 class="rv" style="margin: 0px 0px var(--head); font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 46px); line-height: 1.08; letter-spacing: -0.01em;">O que todo mundo pergunta primeiro.</h2>
+  <div style="display: flex; flex-direction: column; gap: 10px;">
+    
+      <details class="faq rv" style="background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 14px; padding: 0px 20px;">
+        <summary style="display: flex; align-items: center; gap: 16px; min-height: 60px; font-weight: 600; font-size: 17px;">
+          <span style="flex: 1 1 0%;">Quanto custa?</span>
+          <svg class="faq-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M12 5v14M5 12h14"></path></svg>
+        </summary>
+        <p style="margin: 0px 0px 20px; color: rgb(110, 90, 76); font-size: 16px; line-height: 25px;">O app é gratuito e de código aberto (Apache-2.0). A versão oficial exige uma conta Mexerica gratuita, sem cobrança. Os provedores que você conectar podem cobrar à parte.</p>
+      </details>
+    
+      <details class="faq rv" style="background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 14px; padding: 0px 20px;">
+        <summary style="display: flex; align-items: center; gap: 16px; min-height: 60px; font-weight: 600; font-size: 17px;">
+          <span style="flex: 1 1 0%;">Preciso de chave de API?</span>
+          <svg class="faq-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M12 5v14M5 12h14"></path></svg>
+        </summary>
+        <p style="margin: 0px 0px 20px; color: rgb(110, 90, 76); font-size: 16px; line-height: 25px;">Depende do motor. Alguns fazem login pela própria conta (o Codex usa um código de dispositivo); outros exigem uma chave configurada por você.</p>
+      </details>
+    
+      <details class="faq rv" style="background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 14px; padding: 0px 20px;">
+        <summary style="display: flex; align-items: center; gap: 16px; min-height: 60px; font-weight: 600; font-size: 17px;">
+          <span style="flex: 1 1 0%;">É seguro deixar os agentes trabalharem?</span>
+          <svg class="faq-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M12 5v14M5 12h14"></path></svg>
+        </summary>
+        <p style="margin: 0px 0px 20px; color: rgb(110, 90, 76); font-size: 16px; line-height: 25px;">Cada bot usa apenas as ferramentas que você ativar. Algumas ações pedem o seu sim antes, mas nem toda ação que um motor pode executar é coberta. Revise o que você libera.</p>
+      </details>
+    
+      <details class="faq rv" style="background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 14px; padding: 0px 20px;">
+        <summary style="display: flex; align-items: center; gap: 16px; min-height: 60px; font-weight: 600; font-size: 17px;">
+          <span style="flex: 1 1 0%;">Onde roda?</span>
+          <svg class="faq-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M12 5v14M5 12h14"></path></svg>
+        </summary>
+        <p style="margin: 0px 0px 20px; color: rgb(110, 90, 76); font-size: 16px; line-height: 25px;">No seu próprio computador ou servidor, compilado a partir do código-fonte. Ainda não há instalador publicado para nenhuma plataforma.</p>
+      </details>
+    
+      <details class="faq rv" style="background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 14px; padding: 0px 20px;">
+        <summary style="display: flex; align-items: center; gap: 16px; min-height: 60px; font-weight: 600; font-size: 17px;">
+          <span style="flex: 1 1 0%;">Onde ficam os meus dados?</span>
+          <svg class="faq-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M12 5v14M5 12h14"></path></svg>
+        </summary>
+        <p style="margin: 0px 0px 20px; color: rgb(110, 90, 76); font-size: 16px; line-height: 25px;">Conversas, memória e arquivos ficam guardados no Hub, no seu computador ou servidor. Os provedores que você conectar recebem o que for enviado a eles.</p>
+      </details>
+    
+      <details class="faq rv" style="background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 14px; padding: 0px 20px;">
+        <summary style="display: flex; align-items: center; gap: 16px; min-height: 60px; font-weight: 600; font-size: 17px;">
+          <span style="flex: 1 1 0%;">E se o meu plano chegar no limite?</span>
+          <svg class="faq-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M12 5v14M5 12h14"></path></svg>
+        </summary>
+        <p style="margin: 0px 0px 20px; color: rgb(110, 90, 76); font-size: 16px; line-height: 25px;">Para chats e rotinas elegíveis de Codex e Claude, o bot aguarda e retoma depois que o limite renova. Ele não troca sozinho para uma API paga.</p>
+      </details>
+
+      <details class="faq rv" style="background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); border-radius: 14px; padding: 0px 20px;">
+        <summary style="display: flex; align-items: center; gap: 16px; min-height: 60px; font-weight: 600; font-size: 17px;">
+          <span style="flex: 1 1 0%;">Já está pronto para uso?</span>
+          <svg class="faq-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M12 5v14M5 12h14"></path></svg>
+        </summary>
+        <p style="margin: 0px 0px 20px; color: rgb(110, 90, 76); font-size: 16px; line-height: 25px;">Ainda não. O código roda em desenvolvimento. Não há instalador publicado, serviço hospedado nem conta ativa, e o chat com os bots não funciona nesta edição pública.</p>
+      </details>
+    
+  </div></section><section style="max-width: 1200px; margin: 0px auto; padding: var(--sec) 20px;">
+  <div class="rv" style="padding: clamp(28px, 5vw, 56px) clamp(20px, 4vw, 40px); background: rgb(245, 138, 31); border-radius: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px;">
+    <picture class="cta-berga"><source type="image/avif" srcset="/assets/berga-full-320.avif"><img src="/assets/berga-full-320.webp" alt="" width="150" height="160" loading="lazy" decoding="async" style="width: 150px; height: 160px; object-fit: contain; display: block;"></picture>
+    <div style="flex: 1 1 380px; min-width: 0px; display: flex; flex-direction: column; gap: 10px; color: rgb(42, 28, 20);">
+      <h2 style="margin: 0px; font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: clamp(30px, 3.8vw, 44px); line-height: 1.08;">Acompanhe o projeto.</h2>
+      <p style="margin: 0px; font-size: 17px; line-height: 26px;">Leia o código no GitHub ou entre na lista de espera para saber quando um build estiver pronto.</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+      <a class="press cta-dark" href="https://github.com/guilherme-vasques-ltda/mexerica-agents" style="display: inline-flex; align-items: center; height: 52px; padding: 0px 24px; border-radius: 12px; background: rgb(42, 28, 20); color: rgb(255, 248, 238); font-weight: 600; font-size: 16px; text-decoration: none;">Ver no GitHub</a>
+      <a class="press cta-line" href="https://web.mexerica.app/" style="display: inline-flex; align-items: center; height: 52px; padding: 0px 22px; border-radius: 12px; background: transparent; border: 2px solid rgb(42, 28, 20); color: rgb(42, 28, 20); font-weight: 600; font-size: 16px; text-decoration: none;">Entrar</a>
+      <a class="press cta-line" href="https://accounts.mexerica.app/waitlist" style="display: inline-flex; align-items: center; height: 52px; padding: 0px 22px; border-radius: 12px; background: transparent; border: 2px solid rgb(42, 28, 20); color: rgb(42, 28, 20); font-weight: 600; font-size: 16px; text-decoration: none;">Entrar na lista de espera</a>
+      <a class="press cta-line" href="mailto:hi@mexerica.app" style="display: inline-flex; align-items: center; height: 52px; padding: 0px 22px; border-radius: 12px; background: transparent; border: 2px solid rgb(42, 28, 20); color: rgb(42, 28, 20); font-weight: 600; font-size: 16px; text-decoration: none;">Fale com a gente</a>
+    </div>
+  </div></section></main><footer style="border-top: 1px solid rgb(234, 220, 201); background: rgb(255, 255, 255);">
+  <div style="max-width: 1200px; margin: 0px auto; padding: 48px 24px 32px; display: flex; flex-wrap: wrap; gap: 40px;">
+    <div style="flex: 2 1 280px; display: flex; flex-direction: column; gap: 12px;">
+      <img src="/assets/logo-mexerica-mascote-168.webp" alt="Mexerica" width="176" height="60" loading="lazy" style="height: 60px; width: auto; align-self: flex-start;">
+      <p style="margin: 0px; color: rgb(110, 90, 76); max-width: 300px;">Agentes de IA open source, liderados pelo Berga.</p>
+      <a href="mailto:hi@mexerica.app" style="font-weight: 600;">hi@mexerica.app</a>
+      <a href="https://x.com/Ga_Vasques" aria-label="Desenvolvedor no X: @Ga_Vasques" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: rgb(42, 28, 20); text-decoration: none; font-weight: 600;">
+        <span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); display: flex; align-items: center; justify-content: center;"><img src="/assets/logo-x.svg" alt="" width="14" height="14" loading="lazy" style="width: 14px; height: 14px; display: block;"></span>@Ga_Vasques
+      </a>
+    </div>
+    <nav class="foot-nav" aria-label="Produto" style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 10px;">
+      <strong style="font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(110, 90, 76);">Produto</strong>
+      <a href="/pt/routines/">Rotinas</a>
+      <a href="/pt/vs/">Comparativo</a>
+      <a href="https://accounts.mexerica.app/waitlist" style="color: rgb(42, 28, 20); text-decoration: none;">Lista de espera</a>
+      <a href="/pt/docs/" style="color: rgb(42, 28, 20); text-decoration: none;">Docs</a>
+    </nav>
+    <nav class="foot-nav" aria-label="Empresa" style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 10px;">
+      <strong style="font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(110, 90, 76);">Empresa</strong>
+      <a href="/pt/about/" style="color: rgb(42, 28, 20); text-decoration: none;">Sobre</a>
+    </nav>
+    <nav class="foot-nav" aria-label="Legal" style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 10px;">
+      <strong style="font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(110, 90, 76);">Legal</strong>
+      <a href="/privacidade/" style="color: rgb(42, 28, 20); text-decoration: none;">Privacidade</a>
+      <a href="/termos/" style="color: rgb(42, 28, 20); text-decoration: none;">Termos</a>
+      <a href="/subprocessadores/" style="color: rgb(42, 28, 20); text-decoration: none;">Subprocessadores</a>
+    </nav>
+  </div>
+  <div style="max-width: 1200px; margin: 0px auto; padding: 18px 24px 32px; border-top: 1px solid rgb(234, 220, 201); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; color: rgb(110, 90, 76);">
+    <span>© 2026 Guilherme Vasques Ltda. Todos os direitos reservados.</span>
+    <span style="display: inline-flex; align-items: center; gap: 6px;"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(92, 155, 58);"></span>Feito no Brasil · feito por <a href="https://x.com/Ga_Vasques">@Ga_Vasques</a></span>
+  </div></footer></div>
+
+
+
+<div hidden id="estados"><template data-w="chat" data-s="yes">
+        <div class="enter" style="animation-delay: 0.3s; align-self: flex-end; max-width: 78%; padding: 10px 14px; border-radius: 16px 16px 4px; background: rgb(245, 138, 31); color: rgb(42, 28, 20);">Berga, o que preciso saber hoje?</div>
+        <div class="enter" style="animation-delay: 0.9s; align-self: flex-start; max-width: 82%; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201);">Vou falar com a equipe. Já te conto.</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          
+            <span class="enter" style="animation-delay: 1.4s; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); font-size: 12.5px; line-height: 16px;">
+              <img src="/assets/frutinhas/vendas-104.webp" alt="" width="24" height="24" loading="lazy" decoding="async" style="width: 24px; height: 24px; object-fit: contain; display: block;">
+              <strong style="font-weight: 600;">Prospecção</strong>
+            </span>
+          
+            <span class="enter" style="animation-delay: 1.55s; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); font-size: 12.5px; line-height: 16px;">
+              <img src="/assets/frutinhas/pesquisa-104.webp" alt="" width="24" height="24" loading="lazy" decoding="async" style="width: 24px; height: 24px; object-fit: contain; display: block;">
+              <strong style="font-weight: 600;">Caixa de entrada</strong>
+            </span>
+          
+            <span class="enter" style="animation-delay: 1.7s; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); font-size: 12.5px; line-height: 16px;">
+              <img src="/assets/frutinhas/financeiro-104.webp" alt="" width="24" height="24" loading="lazy" decoding="async" style="width: 24px; height: 24px; object-fit: contain; display: block;">
+              <strong style="font-weight: 600;">Despesas</strong>
+            </span>
+          
+            <span class="enter" style="animation-delay: 1.85s; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); font-size: 12.5px; line-height: 16px;">
+              <img src="/assets/frutinhas/developer-104.webp" alt="" width="24" height="24" loading="lazy" decoding="async" style="width: 24px; height: 24px; object-fit: contain; display: block;">
+              <strong style="font-weight: 600;">Programação</strong>
+            </span>
+          
+        </div>
+        
+        
+          <span class="enter" style="align-self: center; font-size: 12.5px; color: rgb(63, 122, 38); font-weight: 500;">Você permitiu uma vez.</span>
+          <div class="enter-2" style="align-self: flex-start; max-width: 86%; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); display: flex; flex-direction: column; gap: 8px;">
+            <span>Proposta enviada. Sua reunião é às 14h e o resumo está pronto.</span>
+            <button type="button" data-go="chat:pending" style="align-self: flex-start; height: 34px; padding: 0px 12px; border: 1px solid rgb(148, 120, 95); border-radius: 8px; background: rgb(255, 255, 255); color: rgb(42, 28, 20); font: 600 13px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Ver resumo</button>
+          </div>
+        
+        
+      </template><template data-w="chat" data-s="pending">
+        <div class="enter" style="animation-delay: 0.3s; align-self: flex-end; max-width: 78%; padding: 10px 14px; border-radius: 16px 16px 4px; background: rgb(245, 138, 31); color: rgb(42, 28, 20);">Berga, o que preciso saber hoje?</div>
+        <div class="enter" style="animation-delay: 0.9s; align-self: flex-start; max-width: 82%; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201);">Vou falar com a equipe. Já te conto.</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          
+            <span class="enter" style="animation-delay: 1.4s; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); font-size: 12.5px; line-height: 16px;">
+              <img src="/assets/frutinhas/vendas-104.webp" alt="" width="24" height="24" loading="lazy" decoding="async" style="width: 24px; height: 24px; object-fit: contain; display: block;">
+              <strong style="font-weight: 600;">Prospecção</strong>
+            </span>
+          
+            <span class="enter" style="animation-delay: 1.55s; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); font-size: 12.5px; line-height: 16px;">
+              <img src="/assets/frutinhas/pesquisa-104.webp" alt="" width="24" height="24" loading="lazy" decoding="async" style="width: 24px; height: 24px; object-fit: contain; display: block;">
+              <strong style="font-weight: 600;">Caixa de entrada</strong>
+            </span>
+          
+            <span class="enter" style="animation-delay: 1.7s; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); font-size: 12.5px; line-height: 16px;">
+              <img src="/assets/frutinhas/financeiro-104.webp" alt="" width="24" height="24" loading="lazy" decoding="async" style="width: 24px; height: 24px; object-fit: contain; display: block;">
+              <strong style="font-weight: 600;">Despesas</strong>
+            </span>
+          
+            <span class="enter" style="animation-delay: 1.85s; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); font-size: 12.5px; line-height: 16px;">
+              <img src="/assets/frutinhas/developer-104.webp" alt="" width="24" height="24" loading="lazy" decoding="async" style="width: 24px; height: 24px; object-fit: contain; display: block;">
+              <strong style="font-weight: 600;">Programação</strong>
+            </span>
+          
+        </div>
+        
+          <div class="enter" style="animation-delay: 0s; padding: 14px; border-radius: 14px; background: rgb(255, 255, 255); border: 1px solid rgb(148, 120, 95); display: flex; flex-direction: column; gap: 10px;">
+            <span style="align-self: flex-start; padding: 2px 8px; border-radius: 999px; background: rgb(255, 241, 224); color: rgb(180, 83, 10); font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;">Esperando você</span>
+            <strong style="font-size: 16px;">Enviar a proposta para a Acme?</strong>
+            <span style="font-size: 13px; color: rgb(110, 90, 76);">Pedido do bot de Prospecção</span>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button class="cta" type="button" data-go="chat:yes" style="height: 40px; padding: 0px 16px; border: 0px; border-radius: 10px; background: rgb(245, 138, 31); color: rgb(42, 28, 20); font: 600 14px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Permitir uma vez</button>
+              <button type="button" data-go="chat:no" style="height: 40px; padding: 0px 16px; border: 1px solid rgb(148, 120, 95); border-radius: 10px; background: rgb(255, 255, 255); color: rgb(42, 28, 20); font: 600 14px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Recusar</button>
+            </div>
+          </div>
+        
+        
+        
+      </template><template data-w="chat" data-s="no">
+        <div class="enter" style="animation-delay: 0.3s; align-self: flex-end; max-width: 78%; padding: 10px 14px; border-radius: 16px 16px 4px; background: rgb(245, 138, 31); color: rgb(42, 28, 20);">Berga, o que preciso saber hoje?</div>
+        <div class="enter" style="animation-delay: 0.9s; align-self: flex-start; max-width: 82%; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201);">Vou falar com a equipe. Já te conto.</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          
+            <span class="enter" style="animation-delay: 1.4s; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); font-size: 12.5px; line-height: 16px;">
+              <img src="/assets/frutinhas/vendas-104.webp" alt="" width="24" height="24" loading="lazy" decoding="async" style="width: 24px; height: 24px; object-fit: contain; display: block;">
+              <strong style="font-weight: 600;">Prospecção</strong>
+            </span>
+          
+            <span class="enter" style="animation-delay: 1.55s; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); font-size: 12.5px; line-height: 16px;">
+              <img src="/assets/frutinhas/pesquisa-104.webp" alt="" width="24" height="24" loading="lazy" decoding="async" style="width: 24px; height: 24px; object-fit: contain; display: block;">
+              <strong style="font-weight: 600;">Caixa de entrada</strong>
+            </span>
+          
+            <span class="enter" style="animation-delay: 1.7s; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); font-size: 12.5px; line-height: 16px;">
+              <img src="/assets/frutinhas/financeiro-104.webp" alt="" width="24" height="24" loading="lazy" decoding="async" style="width: 24px; height: 24px; object-fit: contain; display: block;">
+              <strong style="font-weight: 600;">Despesas</strong>
+            </span>
+          
+            <span class="enter" style="animation-delay: 1.85s; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); font-size: 12.5px; line-height: 16px;">
+              <img src="/assets/frutinhas/developer-104.webp" alt="" width="24" height="24" loading="lazy" decoding="async" style="width: 24px; height: 24px; object-fit: contain; display: block;">
+              <strong style="font-weight: 600;">Programação</strong>
+            </span>
+          
+        </div>
+        
+        
+        
+          <div class="enter" style="align-self: flex-start; max-width: 86%; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: rgb(255, 255, 255); border: 1px solid rgb(234, 220, 201); display: flex; flex-direction: column; gap: 8px;">
+            <span>Recusado. O bot de Prospecção guardou o rascunho para você.</span>
+            <button type="button" data-go="chat:pending" style="align-self: flex-start; height: 34px; padding: 0px 12px; border: 1px solid rgb(148, 120, 95); border-radius: 8px; background: rgb(255, 255, 255); color: rgb(42, 28, 20); font: 600 13px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Ver de novo</button>
+          </div>
+        
+      </template><template data-w="build" data-s="editing">
+        <div class="build-head" style="display: flex; align-items: center; gap: 12px;">
+          <img src="/assets/frutinhas/suporte-104.webp" alt="" width="52" height="52" loading="lazy" decoding="async" style="width: 52px; height: 52px; object-fit: contain; display: block;">
+          <div style="display: flex; flex-direction: column;">
+            <strong style="font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 18px;">Atendimento</strong>
+          </div>
+          <span style="margin-left: auto; padding: 2px 10px; border-radius: 999px; background: rgb(234, 243, 225); color: rgb(63, 122, 38); font-size: 12px; font-weight: 600;">Proposta do Berga</span>
+        </div>
+        <p style="margin: 0px;">Acompanha as mensagens dos conectores que você ativar, avisa no app e abre chamados para bugs.</p>
+        <ul style="margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: rgb(110, 90, 76);">
+          <li style="display: flex; gap: 8px; align-items: flex-start;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px;"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"></path></svg>Motor e ferramentas à sua escolha</li>
+          <li style="display: flex; gap: 8px; align-items: flex-start;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px;"><path d="M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5z"></path></svg>Conector que você ativar · Linear (criar chamados)</li>
+          <li style="display: flex; gap: 8px; align-items: flex-start;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px;"><path d="M5 12l5 5L20 7"></path></svg>Primeira tarefa: resumir as 3 conversas de hoje</li>
+        </ul>
+        
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button class="cta" type="button" data-go="build:created" style="height: 40px; padding: 0px 16px; border: 0px; border-radius: 10px; background: rgb(245, 138, 31); color: rgb(42, 28, 20); font: 600 14px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Criar bot</button>
+            
+            <button class="ghost" type="button" data-go="build:discarded" style="height: 40px; padding: 0px 16px; border: 0px; border-radius: 10px; background: transparent; color: rgb(110, 90, 76); font: 600 14px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Descartar</button>
+          </div>
+        
+        
+          <p class="enter" style="margin: 0px; padding: 10px 12px; border-radius: 10px; background: rgb(245, 235, 221); font-size: 14px;">As instruções do bot de Atendimento estão abertas. Ajuste o que quiser e depois crie o bot.</p>
+        
+        
+        
+      </template><template data-w="build" data-s="created">
+        <div class="build-head" style="display: flex; align-items: center; gap: 12px;">
+          <img src="/assets/frutinhas/suporte-104.webp" alt="" width="52" height="52" loading="lazy" decoding="async" style="width: 52px; height: 52px; object-fit: contain; display: block;">
+          <div style="display: flex; flex-direction: column;">
+            <strong style="font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 18px;">Atendimento</strong>
+          </div>
+          <span style="margin-left: auto; padding: 2px 10px; border-radius: 999px; background: rgb(234, 243, 225); color: rgb(63, 122, 38); font-size: 12px; font-weight: 600;">Proposta do Berga</span>
+        </div>
+        <p style="margin: 0px;">Acompanha as mensagens dos conectores que você ativar, avisa no app e abre chamados para bugs.</p>
+        <ul style="margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: rgb(110, 90, 76);">
+          <li style="display: flex; gap: 8px; align-items: flex-start;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px;"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"></path></svg>Motor e ferramentas à sua escolha</li>
+          <li style="display: flex; gap: 8px; align-items: flex-start;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px;"><path d="M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5z"></path></svg>Conector que você ativar · Linear (criar chamados)</li>
+          <li style="display: flex; gap: 8px; align-items: flex-start;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px;"><path d="M5 12l5 5L20 7"></path></svg>Primeira tarefa: resumir as 3 conversas de hoje</li>
+        </ul>
+        
+        
+        
+          <div class="enter" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px; border-radius: 10px; background: rgb(234, 243, 225);">
+            <span class="live" aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(92, 155, 58); flex-shrink: 0;"></span>
+            <span style="flex: 1 1 220px; color: rgb(42, 28, 20); font-size: 14px;">O bot de Atendimento foi criado neste exemplo.</span>
+            <button class="ghost" type="button" data-go="build:proposal" style="height: 36px; padding: 0px 12px; border: 1px solid rgb(148, 120, 95); border-radius: 8px; background: rgb(255, 255, 255); color: rgb(42, 28, 20); font: 600 13px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Recomeçar</button>
+          </div>
+        
+        
+      </template><template data-w="build" data-s="proposal">
+        <div class="build-head" style="display: flex; align-items: center; gap: 12px;">
+          <img src="/assets/frutinhas/suporte-104.webp" alt="" width="52" height="52" loading="lazy" decoding="async" style="width: 52px; height: 52px; object-fit: contain; display: block;">
+          <div style="display: flex; flex-direction: column;">
+            <strong style="font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 18px;">Atendimento</strong>
+          </div>
+          <span style="margin-left: auto; padding: 2px 10px; border-radius: 999px; background: rgb(234, 243, 225); color: rgb(63, 122, 38); font-size: 12px; font-weight: 600;">Proposta do Berga</span>
+        </div>
+        <p style="margin: 0px;">Acompanha as mensagens dos conectores que você ativar, avisa no app e abre chamados para bugs.</p>
+        <ul style="margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: rgb(110, 90, 76);">
+          <li style="display: flex; gap: 8px; align-items: flex-start;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px;"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"></path></svg>Motor e ferramentas à sua escolha</li>
+          <li style="display: flex; gap: 8px; align-items: flex-start;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px;"><path d="M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5z"></path></svg>Conector que você ativar · Linear (criar chamados)</li>
+          <li style="display: flex; gap: 8px; align-items: flex-start;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px;"><path d="M5 12l5 5L20 7"></path></svg>Primeira tarefa: resumir as 3 conversas de hoje</li>
+        </ul>
+        
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button class="cta" type="button" data-go="build:created" style="height: 40px; padding: 0px 16px; border: 0px; border-radius: 10px; background: rgb(245, 138, 31); color: rgb(42, 28, 20); font: 600 14px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Criar bot</button>
+            
+              <button class="ghost" type="button" data-go="build:editing" style="height: 40px; padding: 0px 16px; border: 1px solid rgb(148, 120, 95); border-radius: 10px; background: rgb(255, 255, 255); color: rgb(42, 28, 20); font: 600 14px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Editar antes</button>
+            
+            <button class="ghost" type="button" data-go="build:discarded" style="height: 40px; padding: 0px 16px; border: 0px; border-radius: 10px; background: transparent; color: rgb(110, 90, 76); font: 600 14px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Descartar</button>
+          </div>
+        
+        
+        
+        
+      </template><template data-w="build" data-s="discarded">
+        <div class="build-head" style="display: flex; align-items: center; gap: 12px;">
+          <img src="/assets/frutinhas/suporte-104.webp" alt="" width="52" height="52" loading="lazy" decoding="async" style="width: 52px; height: 52px; object-fit: contain; display: block;">
+          <div style="display: flex; flex-direction: column;">
+            <strong style="font-family: Nunito, 'Nunito Fallback', sans-serif; font-weight: 800; font-size: 18px;">Atendimento</strong>
+          </div>
+          <span style="margin-left: auto; padding: 2px 10px; border-radius: 999px; background: rgb(234, 243, 225); color: rgb(63, 122, 38); font-size: 12px; font-weight: 600;">Proposta do Berga</span>
+        </div>
+        <p style="margin: 0px;">Acompanha as mensagens dos conectores que você ativar, avisa no app e abre chamados para bugs.</p>
+        <ul style="margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: rgb(110, 90, 76);">
+          <li style="display: flex; gap: 8px; align-items: flex-start;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px;"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"></path></svg>Motor e ferramentas à sua escolha</li>
+          <li style="display: flex; gap: 8px; align-items: flex-start;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px;"><path d="M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5z"></path></svg>Conector que você ativar · Linear (criar chamados)</li>
+          <li style="display: flex; gap: 8px; align-items: flex-start;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4530A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px;"><path d="M5 12l5 5L20 7"></path></svg>Primeira tarefa: resumir as 3 conversas de hoje</li>
+        </ul>
+        
+        
+        
+        
+          <div class="enter" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px; border-radius: 10px; background: rgb(245, 235, 221);">
+            <span style="flex: 1 1 220px; font-size: 14px;">Descartado. Recomece para ver outro exemplo.</span>
+            <button class="ghost" type="button" data-go="build:proposal" style="height: 36px; padding: 0px 12px; border: 1px solid rgb(148, 120, 95); border-radius: 8px; background: rgb(255, 255, 255); color: rgb(42, 28, 20); font: 600 13px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Recomeçar</button>
+          </div>
+        
+      </template><template data-w="mem" data-s="suggest-kept">
+          <span style="font-size: 12px; color: rgb(110, 90, 76);">Memória</span>
+          <span style="display: flex; gap: 8px; align-items: center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F5BD0" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Prefere respostas curtas</span>
+          <span style="display: flex; gap: 8px; align-items: center; padding-bottom: 8px; border-bottom: 1px solid rgb(234, 220, 201);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F5BD0" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>A Acme renova em março</span>
+          <div role="group" aria-label="Modo de aprendizado da memória no Hub" style="display: flex; gap: 2px; padding: 2px; background: rgb(245, 235, 221); border-radius: 8px;">
+            
+              
+              
+                <button type="button" aria-pressed="false" data-go="mem:auto" style="flex: 1 1 0%; height: 32px; border: 0px; border-radius: 6px; background: transparent; color: rgb(110, 90, 76); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Aprende</button>
+              
+            
+              
+                <button type="button" aria-pressed="true" style="flex: 1 1 0%; height: 32px; border: 0px; border-radius: 6px; background: rgb(255, 255, 255); color: rgb(42, 28, 20); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; box-shadow: rgba(42, 28, 20, 0.12) 0px 1px 2px; cursor: default;">Sugere</button>
+              
+              
+            
+              
+              
+                <button type="button" aria-pressed="false" data-go="mem:off" style="flex: 1 1 0%; height: 32px; border: 0px; border-radius: 6px; background: transparent; color: rgb(110, 90, 76); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Desligada</button>
+              
+            
+          </div>
+          
+            <span class="enter" style="color: rgb(63, 122, 38); font-weight: 600;">Guardada.</span>
+          
+          
+          
+          
+        </template><template data-w="mem" data-s="auto">
+          <span style="font-size: 12px; color: rgb(110, 90, 76);">Memória</span>
+          <span style="display: flex; gap: 8px; align-items: center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F5BD0" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Prefere respostas curtas</span>
+          <span style="display: flex; gap: 8px; align-items: center; padding-bottom: 8px; border-bottom: 1px solid rgb(234, 220, 201);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F5BD0" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>A Acme renova em março</span>
+          <div role="group" aria-label="Modo de aprendizado da memória no Hub" style="display: flex; gap: 2px; padding: 2px; background: rgb(245, 235, 221); border-radius: 8px;">
+            
+              
+                <button type="button" aria-pressed="true" style="flex: 1 1 0%; height: 32px; border: 0px; border-radius: 6px; background: rgb(255, 255, 255); color: rgb(42, 28, 20); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; box-shadow: rgba(42, 28, 20, 0.12) 0px 1px 2px; cursor: default;">Aprende</button>
+              
+              
+            
+              
+              
+                <button type="button" aria-pressed="false" data-go="mem:suggest" style="flex: 1 1 0%; height: 32px; border: 0px; border-radius: 6px; background: transparent; color: rgb(110, 90, 76); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Sugere</button>
+              
+            
+              
+              
+                <button type="button" aria-pressed="false" data-go="mem:off" style="flex: 1 1 0%; height: 32px; border: 0px; border-radius: 6px; background: transparent; color: rgb(110, 90, 76); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Desligada</button>
+              
+            
+          </div>
+          
+          
+            <div class="enter" style="display: flex; flex-direction: column; gap: 6px;">
+              <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(63, 122, 38);">Guardada sozinha</span>
+              <span>As notas fiscais saem no dia 5</span>
+              <button type="button" data-go="mem:auto-undone" style="align-self: flex-start; height: 32px; padding: 0px 12px; border: 1px solid rgb(148, 120, 95); border-radius: 8px; background: rgb(255, 255, 255); color: rgb(42, 28, 20); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Desfazer</button>
+            </div>
+          
+          
+          
+        </template><template data-w="mem" data-s="auto-undone">
+          <span style="font-size: 12px; color: rgb(110, 90, 76);">Memória</span>
+          <span style="display: flex; gap: 8px; align-items: center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F5BD0" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Prefere respostas curtas</span>
+          <span style="display: flex; gap: 8px; align-items: center; padding-bottom: 8px; border-bottom: 1px solid rgb(234, 220, 201);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F5BD0" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>A Acme renova em março</span>
+          <div role="group" aria-label="Modo de aprendizado da memória no Hub" style="display: flex; gap: 2px; padding: 2px; background: rgb(245, 235, 221); border-radius: 8px;">
+            
+              
+                <button type="button" aria-pressed="true" style="flex: 1 1 0%; height: 32px; border: 0px; border-radius: 6px; background: rgb(255, 255, 255); color: rgb(42, 28, 20); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; box-shadow: rgba(42, 28, 20, 0.12) 0px 1px 2px; cursor: default;">Aprende</button>
+              
+              
+            
+              
+              
+                <button type="button" aria-pressed="false" data-go="mem:suggest" style="flex: 1 1 0%; height: 32px; border: 0px; border-radius: 6px; background: transparent; color: rgb(110, 90, 76); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Sugere</button>
+              
+            
+              
+              
+                <button type="button" aria-pressed="false" data-go="mem:off" style="flex: 1 1 0%; height: 32px; border: 0px; border-radius: 6px; background: transparent; color: rgb(110, 90, 76); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Desligada</button>
+              
+            
+          </div>
+          
+            <span class="enter" style="color: rgb(63, 122, 38); font-weight: 600;">Desfeita.</span>
+          
+          
+          
+          
+        </template><template data-w="mem" data-s="off">
+          <span style="font-size: 12px; color: rgb(110, 90, 76);">Memória</span>
+          <span style="display: flex; gap: 8px; align-items: center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F5BD0" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Prefere respostas curtas</span>
+          <span style="display: flex; gap: 8px; align-items: center; padding-bottom: 8px; border-bottom: 1px solid rgb(234, 220, 201);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F5BD0" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>A Acme renova em março</span>
+          <div role="group" aria-label="Modo de aprendizado da memória no Hub" style="display: flex; gap: 2px; padding: 2px; background: rgb(245, 235, 221); border-radius: 8px;">
+            
+              
+              
+                <button type="button" aria-pressed="false" data-go="mem:auto" style="flex: 1 1 0%; height: 32px; border: 0px; border-radius: 6px; background: transparent; color: rgb(110, 90, 76); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Aprende</button>
+              
+            
+              
+              
+                <button type="button" aria-pressed="false" data-go="mem:suggest" style="flex: 1 1 0%; height: 32px; border: 0px; border-radius: 6px; background: transparent; color: rgb(110, 90, 76); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Sugere</button>
+              
+            
+              
+                <button type="button" aria-pressed="true" style="flex: 1 1 0%; height: 32px; border: 0px; border-radius: 6px; background: rgb(255, 255, 255); color: rgb(42, 28, 20); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; box-shadow: rgba(42, 28, 20, 0.12) 0px 1px 2px; cursor: default;">Desligada</button>
+              
+              
+            
+          </div>
+          
+          
+          
+          
+            <span class="enter" style="color: rgb(110, 90, 76);">O aprendizado automático está desligado.</span>
+          
+        </template><template data-w="mem" data-s="suggest">
+          <span style="font-size: 12px; color: rgb(110, 90, 76);">Memória</span>
+          <span style="display: flex; gap: 8px; align-items: center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F5BD0" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Prefere respostas curtas</span>
+          <span style="display: flex; gap: 8px; align-items: center; padding-bottom: 8px; border-bottom: 1px solid rgb(234, 220, 201);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F5BD0" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>A Acme renova em março</span>
+          <div role="group" aria-label="Modo de aprendizado da memória no Hub" style="display: flex; gap: 2px; padding: 2px; background: rgb(245, 235, 221); border-radius: 8px;">
+            
+              
+              
+                <button type="button" aria-pressed="false" data-go="mem:auto" style="flex: 1 1 0%; height: 32px; border: 0px; border-radius: 6px; background: transparent; color: rgb(110, 90, 76); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Aprende</button>
+              
+            
+              
+                <button type="button" aria-pressed="true" style="flex: 1 1 0%; height: 32px; border: 0px; border-radius: 6px; background: rgb(255, 255, 255); color: rgb(42, 28, 20); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; box-shadow: rgba(42, 28, 20, 0.12) 0px 1px 2px; cursor: default;">Sugere</button>
+              
+              
+            
+              
+              
+                <button type="button" aria-pressed="false" data-go="mem:off" style="flex: 1 1 0%; height: 32px; border: 0px; border-radius: 6px; background: transparent; color: rgb(110, 90, 76); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Desligada</button>
+              
+            
+          </div>
+          
+          
+          
+            <div class="enter" style="display: flex; flex-direction: column; gap: 6px;">
+              <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(63, 122, 38);">Nova memória</span>
+              <span>As notas fiscais saem no dia 5</span>
+              <div style="display: flex; gap: 6px;">
+                <button class="cta" type="button" data-go="mem:suggest-kept" style="height: 32px; padding: 0px 12px; border: 0px; border-radius: 8px; background: rgb(245, 138, 31); color: rgb(42, 28, 20); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Guardar</button>
+                <button class="ghost" type="button" data-go="mem:suggest-discarded" style="height: 32px; padding: 0px 12px; border: 1px solid rgb(148, 120, 95); border-radius: 8px; background: rgb(255, 255, 255); color: rgb(42, 28, 20); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Descartar</button>
+              </div>
+            </div>
+          
+          
+        </template><template data-w="mem" data-s="suggest-discarded">
+          <span style="font-size: 12px; color: rgb(110, 90, 76);">Memória</span>
+          <span style="display: flex; gap: 8px; align-items: center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F5BD0" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Prefere respostas curtas</span>
+          <span style="display: flex; gap: 8px; align-items: center; padding-bottom: 8px; border-bottom: 1px solid rgb(234, 220, 201);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F5BD0" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>A Acme renova em março</span>
+          <div role="group" aria-label="Modo de aprendizado da memória no Hub" style="display: flex; gap: 2px; padding: 2px; background: rgb(245, 235, 221); border-radius: 8px;">
+            
+              
+              
+                <button type="button" aria-pressed="false" data-go="mem:auto" style="flex: 1 1 0%; height: 32px; border: 0px; border-radius: 6px; background: transparent; color: rgb(110, 90, 76); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Aprende</button>
+              
+            
+              
+                <button type="button" aria-pressed="true" style="flex: 1 1 0%; height: 32px; border: 0px; border-radius: 6px; background: rgb(255, 255, 255); color: rgb(42, 28, 20); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; box-shadow: rgba(42, 28, 20, 0.12) 0px 1px 2px; cursor: default;">Sugere</button>
+              
+              
+            
+              
+              
+                <button type="button" aria-pressed="false" data-go="mem:off" style="flex: 1 1 0%; height: 32px; border: 0px; border-radius: 6px; background: transparent; color: rgb(110, 90, 76); font: 600 12.5px &quot;DM Sans&quot;, &quot;DM Sans Fallback&quot;, sans-serif; cursor: pointer;">Desligada</button>
+              
+            
+          </div>
+          
+            <span class="enter" style="color: rgb(63, 122, 38); font-weight: 600;">Descartada.</span>
+          
+          
+          
+          
+        </template></div></body></html>

@@ -1,0 +1,18 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public browser telemetry identifier"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''(^|/)site/[^\n]+\.html$''']
+regexes = ['''^\s*<script defer src="https://cdn\.himetrica\.com/tracker\.js" data-api-key="hm_[0-9a-f]{48}"></script>(<link rel="stylesheet" href="/assets/header-bots\.css">)?\s*$''']
+
+[[allowlists]]
+description = "Clerk browser publishable identifier for the public site"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''(^|/)site/assets/site\.js$''']
+regexes = ['''^\s*var CLERK_KEY = "pk_live_[A-Za-z0-9_-]{22,32}";\s*$''']
