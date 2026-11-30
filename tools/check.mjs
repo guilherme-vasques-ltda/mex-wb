@@ -165,7 +165,7 @@ for (const f of planos) {
   ok(!/cloud|nuvem|nube|\bssh\b/i.test(s.replace(/<head>[\s\S]*?<\/head>/, "")), `${f}: sem cloud, nuvem nem SSH no texto`);
   ok(!/composio|plugin/i.test(s), `${f}: não cita o Composio nem plugins`);
   ok(/limite inteligente|límite inteligente|smart limit/.test(secao("power")) && /limite inteligente|límite inteligente|smart limit/.test(secao("teams")), `${f}: Power e Teams com IA incluída e limite inteligente`);
-  ok(/\bPower\b/.test(secao("teams")), `${f}: o Teams parte do Power`);
+  ok(/<li>(Everything in Power|Tudo do Power|Todo lo de Power)<\/li>/.test(secao("teams")), `${f}: o Teams parte do Power`);
   ok(!/\btokens?\b|R\$ 49|USD 19|uso justo|fair use|uso justo|classif/i.test(s), `${f}: sem número de token, preço antigo, uso justo nem classificador`);
   const externos = [...s.matchAll(/href="(https?:[^"]+)"/g)].map((m) => m[1]);
   ok(externos.every((h) => /^https:\/\/(github\.com\/guilherme-vasques-ltda\/mexerica-agents|accounts\.mexerica\.app\/waitlist|web\.mexerica\.app\/)$/.test(h)), `${f}: sem link de pagamento (só GitHub, lista de espera e login)`);
