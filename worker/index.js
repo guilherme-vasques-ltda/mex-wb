@@ -13,6 +13,13 @@ const LEGAL = {
   "/es/security": "/es/security/",
 };
 
+// /docs, /pt/docs e /es/docs (e tudo abaixo) foram para a documentação em docs.mexerica.app: 301 para o mesmo assunto quando ele existe lá, senão para a raiz.
+const DOCS = "https://docs.mexerica.app";
+const DOCS_PAGES = {
+  "/docs/start": "/usuarios/comecar",
+  "/docs/routines": "/features/routines",
+};
+
 // As páginas são HTML estático; os scripts são /assets/site.js (sem eval) e o gtm.js/gtag.js do Google,
 // que o site.js injeta quando GTM_ID ou GA_ID está preenchido. Nada de script inline.
 // Os estilos ainda vêm em atributos style e num <style> por página: por isso 'unsafe-inline' em style-src.
@@ -48,6 +55,13 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const key = url.pathname.length > 1 ? url.pathname.replace(/\/$/, "") : url.pathname;
+    const docsKey = key.replace(/^\/(?:pt|es)(?=\/docs(?:\/|$))/, "");
+    if (docsKey === "/docs" || docsKey.startsWith("/docs/")) {
+      return new Response(null, {
+        status: 301,
+        headers: { ...HEADERS, Location: DOCS + (Object.hasOwn(DOCS_PAGES, docsKey) ? DOCS_PAGES[docsKey] : "/") },
+      });
+    }
     const target = LEGAL[key];
     if (target && target !== url.pathname) {
       url.pathname = target;
