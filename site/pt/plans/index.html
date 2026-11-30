@@ -42,6 +42,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #B4530A;outline-offset:2p
 .cmp tbody th{font-weight:600;width:22%}
 .cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:0}
 .good h3{margin-top:24px}
+.tag-livre{display:inline-block;margin-right:4px;padding:1px 8px;border-radius:999px;background:#E6F3DD;color:#2F5F1C;font-size:12px;line-height:18px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
 @media (min-width:960px){
 .plan-tag{min-height:46px}
 }
@@ -101,7 +102,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #B4530A;outline-offset:2p
         <p class="plan-tag">100% grátis, nos seus próprios servidores.</p>
         <p class="plan-price">R$ 0</p>
         <p class="plan-unit">grátis</p>
-        <ul class="plan-list"><li>Roda no seu computador ou na sua própria VPS</li><li>Só para você (1 pessoa)</li><li>Você entra com a sua conta normalmente. Use sem conta, se preferir</li><li>Para usar entre computadores, você liga a rede à mão pelo Tailscale</li><li>Conectores de apps com limite pequeno</li></ul>
+        <ul class="plan-list"><li>Roda no seu computador ou na sua própria VPS</li><li>Só para você (1 pessoa)</li><li>Você entra com a sua conta normalmente. Use sem conta, se preferir</li><li>Para usar entre computadores, você liga a rede à mão pelo Tailscale</li><li>Demais conectores de apps, gerenciados por nós, com limite pequeno<li><span class="tag-livre">Livre</span> Conectores nativos e os que você liga com a sua própria conta: livres e sem limite, em todos os planos.</li></ul>
         <div class="plan-cta"><a class="btn ghost" href="https://github.com/guilherme-vasques-ltda/mexerica-agents">Ver no GitHub</a></div>
       </section>
       <section class="plan" aria-labelledby="plan-light">
@@ -109,7 +110,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #B4530A;outline-offset:2p
         <p class="plan-tag">Para um time pequeno, de até 3 pessoas.</p>
         <p class="plan-price">R$ 29</p>
         <p class="plan-unit">por workspace, por mês</p>
-        <ul class="plan-list"><li>Até 3 pessoas no workspace</li><li>Roda no seu computador ou na sua VPS</li><li>Acesso de qualquer lugar pelo nosso túnel, sem configurar rede</li><li>Contas das pessoas do workspace gerenciadas por nós</li><li>Conectores de apps com limite maior</li></ul>
+        <ul class="plan-list"><li>Até 3 pessoas no workspace</li><li>Roda no seu computador ou na sua VPS</li><li>Acesso de qualquer lugar pelo nosso túnel, sem configurar rede</li><li>Contas das pessoas do workspace gerenciadas por nós</li><li>Demais conectores de apps, gerenciados por nós, com limite maior<li><span class="tag-livre">Livre</span> Conectores nativos e os que você liga com a sua própria conta: livres e sem limite, em todos os planos.</li></ul>
         <div class="plan-cta"><button class="btn" type="button" disabled>Em breve</button></div>
       </section>
       <section class="plan" aria-labelledby="plan-power">
@@ -117,7 +118,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #B4530A;outline-offset:2p
         <p class="plan-tag">Para um time pequeno, de até 5 pessoas.</p>
         <p class="plan-price">R$ 79</p>
         <p class="plan-unit">por workspace, por mês</p>
-        <ul class="plan-list"><li>Até 5 pessoas no workspace</li><li>Roda no seu computador ou na sua VPS</li><li>Acesso de qualquer lugar pelo nosso túnel</li><li>IA incluída, com limite inteligente e contador de uso</li><li>Triagem automática (JEV)</li><li>Conectores de apps sem limite de chamadas</li></ul>
+        <ul class="plan-list"><li>Até 5 pessoas no workspace</li><li>Roda no seu computador ou na sua VPS</li><li>Acesso de qualquer lugar pelo nosso túnel</li><li>IA incluída, com limite inteligente e contador de uso</li><li>Triagem automática (JEV)</li><li>Demais conectores de apps, gerenciados por nós, sem limite de chamadas<li><span class="tag-livre">Livre</span> Conectores nativos e os que você liga com a sua própria conta: livres e sem limite, em todos os planos.</li></ul>
         <div class="plan-cta"><button class="btn" type="button" disabled>Em breve</button></div>
       </section>
       <section class="plan" aria-labelledby="plan-teams">
@@ -125,7 +126,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #B4530A;outline-offset:2p
         <p class="plan-tag">Para times de até 10 pessoas.</p>
         <p class="plan-price">R$ 99</p>
         <p class="plan-unit">por workspace, por mês</p>
-        <ul class="plan-list"><li>Até 10 pessoas no workspace</li><li>Tudo do Power</li><li>Conectores de apps sem limite de chamadas</li><li>Acesso de qualquer lugar pelo nosso túnel</li><li>Contas das pessoas do workspace gerenciadas por nós</li><li>Triagem automática (JEV)</li><li>IA incluída, com limite inteligente e contador de uso</li></ul>
+        <ul class="plan-list"><li>Até 10 pessoas no workspace</li><li>Tudo do Power</li><li>Demais conectores de apps, gerenciados por nós, sem limite de chamadas</li><li>Acesso de qualquer lugar pelo nosso túnel</li><li>Contas das pessoas do workspace gerenciadas por nós</li><li>Triagem automática (JEV)</li><li>IA incluída, com limite inteligente e contador de uso<li><span class="tag-livre">Livre</span> Conectores nativos e os que você liga com a sua própria conta: livres e sem limite, em todos os planos.</li></ul>
         <div class="plan-cta"><button class="btn" type="button" disabled>Em breve</button></div>
       </section>
     </div>
@@ -140,7 +141,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #B4530A;outline-offset:2p
           <tr role="row"><th scope="row" role="rowheader">Onde roda</th><td role="cell" data-label="Free">No seu computador ou na sua VPS</td><td role="cell" data-label="Light">No seu computador ou na sua VPS</td><td role="cell" data-label="Power">No seu computador ou na sua VPS</td><td role="cell" data-label="Teams">No seu computador ou na sua VPS</td></tr>
           <tr role="row"><th scope="row" role="rowheader">Acesso remoto</th><td role="cell" data-label="Free">Tailscale, ligado à mão</td><td role="cell" data-label="Light">Pelo nosso túnel, sem configurar rede</td><td role="cell" data-label="Power">Pelo nosso túnel, sem configurar rede</td><td role="cell" data-label="Teams">Pelo nosso túnel, sem configurar rede</td></tr>
           <tr role="row"><th scope="row" role="rowheader">Contas</th><td role="cell" data-label="Free">Você entra com a sua conta normalmente. Use sem conta, se preferir</td><td role="cell" data-label="Light">Gerenciadas por nós</td><td role="cell" data-label="Power">Gerenciadas por nós</td><td role="cell" data-label="Teams">Gerenciadas por nós</td></tr>
-          <tr role="row"><th scope="row" role="rowheader">Conectores de apps</th><td role="cell" data-label="Free">Limite pequeno</td><td role="cell" data-label="Light">Limite maior</td><td role="cell" data-label="Power">Sem limite de chamadas</td><td role="cell" data-label="Teams">Sem limite de chamadas</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Conectores nativos e da sua conta</th><td role="cell" data-label="Free"><span class="tag-livre">Livre</span> Uso livre e sem limite</td><td role="cell" data-label="Light"><span class="tag-livre">Livre</span> Uso livre e sem limite</td><td role="cell" data-label="Power"><span class="tag-livre">Livre</span> Uso livre e sem limite</td><td role="cell" data-label="Teams"><span class="tag-livre">Livre</span> Uso livre e sem limite</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Demais conectores de apps (gerenciados por nós)</th><td role="cell" data-label="Free">Limite pequeno</td><td role="cell" data-label="Light">Limite maior</td><td role="cell" data-label="Power">Sem limite de chamadas</td><td role="cell" data-label="Teams">Sem limite de chamadas</td></tr>
           <tr role="row"><th scope="row" role="rowheader">Triagem automática (JEV)</th><td role="cell" data-label="Free">—</td><td role="cell" data-label="Light">—</td><td role="cell" data-label="Power">Incluído</td><td role="cell" data-label="Teams">Incluído</td></tr>
           <tr role="row"><th scope="row" role="rowheader">Nossa IA</th><td role="cell" data-label="Free">—</td><td role="cell" data-label="Light">—</td><td role="cell" data-label="Power">Incluída, com limite inteligente e contador de uso</td><td role="cell" data-label="Teams">Incluída, com limite inteligente e contador de uso</td></tr>
           <tr role="row"><th scope="row" role="rowheader">Planos de IA e VPS de terceiros</th><td role="cell" data-label="Free">Pagos por você, direto a eles</td><td role="cell" data-label="Light">Pagos por você, direto a eles</td><td role="cell" data-label="Power">Pagos por você, direto a eles</td><td role="cell" data-label="Teams">Pagos por você, direto a eles</td></tr>
@@ -153,7 +155,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #B4530A;outline-offset:2p
     <h3>O que é um workspace?</h3>
     <p>Um workspace é uma instalação da Mexerica: os bots, a memória e os arquivos dela, juntos. O Light, o Power e o Teams são cobrados por workspace, por mês.</p>
     <h3>Onde os planos pagos rodam?</h3>
-    <p>No seu computador ou na sua VPS, como o Free. O que os planos pagos acrescentam é o nosso túnel para acessar de qualquer lugar, a gestão das contas do workspace e mais chamadas nos conectores de apps: limite maior no Light, sem limite de chamadas no Power e no Teams. O Power e o Teams acrescentam também a triagem automática (JEV) e a IA incluída.</p>
+    <p>No seu computador ou na sua VPS, como o Free. O que os planos pagos acrescentam é o nosso túnel para acessar de qualquer lugar, a gestão das contas do workspace e mais chamadas nos conectores de apps gerenciados por nós: limite maior no Light, sem limite de chamadas no Power e no Teams. O Power e o Teams acrescentam também a triagem automática (JEV) e a IA incluída.</p>
     <h3>O que é o JEV?</h3>
     <p>O JEV é um ajudante opcional que confere o que chega, como um e-mail novo, e indica o bot certo, seguindo as regras que você definir. Vem incluído no Power e no Teams.</p>
     <h3>O que é o limite inteligente?</h3>
