@@ -21,7 +21,7 @@ var POSTHOG_HOST = "https://us.i.posthog.com";
 
   function clean(text) {
     return String(text == null ? "" : text)
-      .replace(/https?:\/\/\S+/g, "[url]")
+      .replace(/\b[a-z][a-z0-9+.-]*:\/\/\S+/gi, "[url]")
       .replace(/[^\s@]+@[^\s@]+/g, "[email]")
       .slice(0, 200);
   }
@@ -56,6 +56,7 @@ var POSTHOG_HOST = "https://us.i.posthog.com";
 
   window.addEventListener("error", function (e) {
     var file = "";
+    if (!e.filename) return;
     try {
       var u = new URL(e.filename, location.href);
       if (u.origin !== location.origin) return;

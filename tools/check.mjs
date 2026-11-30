@@ -199,14 +199,15 @@ function rodaErros(chave) {
 const desl = rodaErros("");
 ok(!desl.handlers.error && !desl.handlers.unhandledrejection && desl.chamadas.length === 0, "erros de JS desligado (sem chave): nenhum listener e nenhuma requisição");
 const lig = rodaErros("phc_chavedeteste");
-lig.handlers.error({ filename: "https://mexerica.app/assets/site.js", lineno: 42, message: "x".repeat(300) + " https://a.com/?t=1 a@b.co", error: { name: "TypeError" } });
-lig.handlers.error({ filename: "https://mexerica.app/assets/site.js", lineno: 42, message: "x".repeat(300) + " https://a.com/?t=1 a@b.co", error: { name: "TypeError" } });
+lig.handlers.error({ filename: "https://mexerica.app/assets/site.js", lineno: 42, message: "falha HTTPS://a.com/?t=1 em a@b.co " + "x".repeat(300), error: { name: "TypeError" } });
+lig.handlers.error({ filename: "", lineno: 0, message: "Script error.", error: null });
+lig.handlers.error({ filename: "https://mexerica.app/assets/site.js", lineno: 42, message: "falha HTTPS://a.com/?t=1 em a@b.co " + "x".repeat(300), error: { name: "TypeError" } });
 lig.handlers.error({ filename: "https://www.googletagmanager.com/gtm.js", lineno: 1, message: "de terceiro", error: null });
 ok(lig.chamadas.length === 1, "erros de JS ligado: erro repetido vira um só evento e erro de script de terceiro é ignorado (" + lig.chamadas.length + ")");
 const ev = lig.chamadas[0] ? JSON.parse(lig.chamadas[0].opts.body) : {};
 const p = ev.properties || {};
 ok(lig.chamadas[0]?.url === "https://us.i.posthog.com/i/v0/e/?ip=0" && lig.chamadas[0].opts.credentials === "omit" && lig.chamadas[0].opts.referrerPolicy === "no-referrer", "erros de JS: envia ao host de captura com ip=0, sem credenciais nem referrer");
-ok(ev.event === "$exception" && /^[0-9a-f]{32}$/.test(ev.distinct_id) && p.$process_person_profile === false && p.page_path === "/pt/docs/" && p.page_lang === "pt-BR" && p.script_file === "/assets/site.js" && p.script_line === 42 && p.$exception_list?.[0]?.type === "TypeError" && p.$exception_list[0].value.length <= 200 && !/https?:|@/.test(p.$exception_list[0].value), "erros de JS: só as propriedades previstas (mensagem curta sem URL/e-mail, nome, arquivo, linha, idioma, caminho sem query)");
+ok(ev.event === "$exception" && /^[0-9a-f]{32}$/.test(ev.distinct_id) && p.$process_person_profile === false && p.page_path === "/pt/docs/" && p.page_lang === "pt-BR" && p.script_file === "/assets/site.js" && p.script_line === 42 && p.$exception_list?.[0]?.type === "TypeError" && p.$exception_list[0].value.length <= 200 && /^falha \[url\] em \[email\] /.test(p.$exception_list[0].value) && !/:\/\/|@/.test(p.$exception_list[0].value), "erros de JS: só as propriedades previstas (mensagem curta sem URL/e-mail, nome, arquivo, linha, idioma, caminho sem query)");
 ok(Object.keys(p).sort().join() === "$exception_list,$process_person_profile,page_lang,page_path,script_file,script_line", "erros de JS: nenhuma outra propriedade");
 for (let i = 0; i < 10; i++) lig.handlers.unhandledrejection({ reason: new Error("falha " + i) });
 ok(lig.chamadas.length === 5, "erros de JS: no máximo 5 eventos por carga (" + lig.chamadas.length + ")");
