@@ -218,7 +218,8 @@ ok(new Set(lig.chamadas.map((x) => JSON.parse(x.opts.body).distinct_id)).size ==
 ok(lig.acesso() === 0, "erros de JS: não toca em cookie, referrer nem storage");
 for (const [f, nome] of [["privacy", "PostHog"], ["privacidade", "PostHog"], ["es/privacy", "PostHog"], ["subprocessors", "PostHog"], ["subprocessadores", "PostHog"], ["es/subprocessors", "PostHog"]]) {
   const s = readFileSync(join(siteDir, f, "index.html"), "utf8");
-  ok(s.includes(nome) && /turned off|not active|desligado|não ativo|desactivado|no activo/.test(s), f + ": cita " + nome + " como desligado, sem prometer descarte de IP");
+  ok(s.includes(nome) && /turned off|not active|desligado|não ativo|desactivado|no activo/.test(s), f + ": cita " + nome + " e a captura do site como desligada");
+  ok(/PostHog, Inc\./.test(s) && /hash/.test(s), f + ": PostHog, Inc. e identificador com hash da telemetria do app");
 }
 
 // 4. Rotas no servidor (wrangler dev, produção ou worker local se 8787 não estiver aberto).
