@@ -29,6 +29,8 @@ const files = [];
   }
 })(siteDir, "");
 const html = files.filter((f) => f.endsWith(".html"));
+// Páginas da lista de espera da nuvem, em PR separado: o link vindo da página de planos é aceito até elas entrarem (remover depois).
+const cloudPendente = ["/cloud/", "/pt/cloud/", "/es/cloud/"].filter((p) => !files.includes(`${p.slice(1)}index.html`));
 
 // Nada fora de site/ é publicado: os arquivos do repositório não aparecem na lista.
 for (const fora of ["README.md", "THIRD_PARTY.md", "wrangler.jsonc", "worker/index.js", "tools/check.mjs"]) {
@@ -53,7 +55,7 @@ for (const f of html) {
     else continue;
     const clean = path.split("?")[0];
     const target = clean.endsWith("/") ? `${clean.slice(1)}index.html` : clean.slice(1);
-    ok(files.includes(target) || files.includes(`${clean.slice(1)}/index.html`), `${f}: link ${href}`);
+    ok(files.includes(target) || files.includes(`${clean.slice(1)}/index.html`) || cloudPendente.includes(clean), `${f}: link ${href}`);
   }
 }
 
@@ -125,6 +127,27 @@ for (const f of landings) {
   ok(n >= 7 && !achou.length, `${f}: bot de Atendimento não promete responder clientes (${n} trechos${achou.length ? `; achou "${achou.join('", "')}"` : ""})`);
   const frase = /answers? (today(&#x27;|'|’)s )?customers|respond(e|er) (a |os |as |a los )?clientes/i.exec(s);
   ok(!frase, `${f}: nenhuma frase promete responder clientes${frase ? ` (achou "${frase[0]}")` : ""}`);
+}
+
+// 3e. Página de planos (rascunho): existe nas 3 línguas, com noindex,nofollow, sem canonical nem hreflang, sem link de
+//     pagamento, e nada a anuncia: nenhuma outra página, o sitemap.xml, o llms.txt nem o robots.txt a citam.
+const planos = ["plans/index.html", "pt/plans/index.html", "es/plans/index.html"];
+const precos = { "plans/index.html": ["USD 9", "USD 19"], "pt/plans/index.html": ["R$ 29", "R$ 49"], "es/plans/index.html": ["USD 9", "USD 19"] };
+for (const f of planos) {
+  ok(files.includes(f), `${f}: existe`);
+  const s = readFileSync(join(siteDir, f), "utf8");
+  ok(/<meta name="robots" content="noindex,nofollow">/.test(s), `${f}: noindex,nofollow`);
+  ok(!/rel="canonical"|hreflang="x-default"|rel="alternate"/.test(s), `${f}: sem canonical nem alternates`);
+  ok(!/\bMEXE-\d|claude|gpt|gemini|capy/i.test(s), `${f}: sem texto de bastidor`);
+  ok(s.includes('href="/plans/"') && s.includes('href="/pt/plans/"') && s.includes('href="/es/plans/"'), `${f}: seletor de idioma entre as 3 línguas`);
+  const planoCloud = s.match(/href="(\/(?:pt\/|es\/)?cloud\/)"/g) || [];
+  ok(planoCloud.length === 2 && new Set(planoCloud).size === 1, `${f}: Light e Teams levam à mesma página /cloud/ da língua`);
+  const externos = [...s.matchAll(/href="(https?:[^"]+)"/g)].map((m) => m[1]);
+  ok(externos.every((h) => /^https:\/\/(github\.com\/guilherme-vasques-ltda\/mexerica-agents|accounts\.mexerica\.app\/waitlist|web\.mexerica\.app\/)$/.test(h)), `${f}: sem link de pagamento (só GitHub, lista de espera e login)`);
+  ok(precos[f].every((p) => s.includes(p)), `${f}: preços do Light e do Teams (${precos[f].join(" e ")})`);
+}
+for (const f of [...html.filter((x) => !planos.includes(x)), "sitemap.xml", "llms.txt", "robots.txt"]) {
+  ok(!/\/plans\b/.test(readFileSync(join(siteDir, f), "utf8")), `${f}: não cita a página de planos`);
 }
 
 // 4. Rotas no servidor (wrangler dev, produção ou worker local se 8787 não estiver aberto).
