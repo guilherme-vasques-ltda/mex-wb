@@ -7,6 +7,74 @@
 // 7. revelação ao rolar (.rv); 8. cenas fora da tela ficam pausadas; a troca de estado das demos anima a altura;
 // 9. modal de lista de espera in-page (Clerk Waitlist em mexerica.app + fallback direto) e memória de idioma.
 
+// 10. erros de JavaScript no PostHog (desligado enquanto POSTHOG_KEY estiver vazio): só window error e unhandledrejection.
+// Sem SDK, cookie, storage, referrer nem identificação de pessoa; distinct_id aleatório por carga da página.
+// Não preencher POSTHOG_KEY antes de provar o descarte de IP e GeoIP no projeto (ip=0 só pede), trocar texto livre por campos permitidos e atualizar a política.
+var POSTHOG_KEY = "";
+var POSTHOG_HOST = "https://us.i.posthog.com";
+(function () {
+  if (!POSTHOG_KEY || !window.fetch) return;
+  var sent = 0;
+  var seen = {};
+  var id = new Uint8Array(16);
+  crypto.getRandomValues(id);
+  var distinct = Array.prototype.map.call(id, function (b) { return (b < 16 ? "0" : "") + b.toString(16); }).join("");
+
+  function clean(text) {
+    return String(text == null ? "" : text)
+      .replace(/\b[a-z][a-z0-9+.-]*:\/\/\S+/gi, "[url]")
+      .replace(/[^\s@]+@[^\s@]+/g, "[email]")
+      .slice(0, 200);
+  }
+
+  function report(name, message, file, line) {
+    if (sent >= 5) return;
+    name = clean(name || "Error").slice(0, 60);
+    message = clean(message);
+    var key = [name, message, file, line].join("|");
+    if (seen[key]) return;
+    seen[key] = true;
+    sent++;
+    var props = {
+      $process_person_profile: false,
+      $exception_list: [{ type: name, value: message, mechanism: { handled: false, synthetic: false } }],
+      page_path: location.pathname,
+      page_lang: document.documentElement.lang || ""
+    };
+    if (file) props.script_file = file;
+    if (line) props.script_line = line;
+    try {
+      fetch(POSTHOG_HOST + "/i/v0/e/?ip=0", {
+        method: "POST",
+        body: JSON.stringify({ api_key: POSTHOG_KEY, event: "$exception", distinct_id: distinct, properties: props }),
+        headers: { "Content-Type": "text/plain" },
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  window.addEventListener("error", function (e) {
+    var file = "";
+    if (!e.filename) return;
+    try {
+      var u = new URL(e.filename, location.href);
+      if (u.origin !== location.origin) return;
+      file = u.pathname;
+    } catch (err) {
+      return;
+    }
+    report(e.error && e.error.name, e.message, file, e.lineno);
+  });
+
+  window.addEventListener("unhandledrejection", function (e) {
+    var r = e.reason;
+    var isError = r && typeof r === "object";
+    report(isError ? r.name : "UnhandledRejection", isError ? r.message : r, "", 0);
+  });
+})();
+
 var GTM_ID = "GTM-5ZSHGN5P";
 var GA_ID = "";
 (function () {
