@@ -137,12 +137,20 @@ export function checkDestination(worker, subdomain, deployments, service, previo
 }
 
 export function uploadedVersion(output, previous) {
-  const lines = output.trim().split('\n').map(line => JSON.parse(line));
-  const entry = lines[0];
-  gate(lines.length === 1 && entry?.type === 'version-upload' && entry.version === 1 &&
-    entry.worker_name === WORKER && entry.worker_name_overridden === false && !entry.wrangler_environment &&
-    entry.preview_url == null && entry.preview_alias_url == null && uuid.test(entry.version_id) && entry.version_id !== previous,
-  'upload', 'saída do Wrangler: versão nova não comprovada');
+  const entries = output.trim().split('\n').map(line => JSON.parse(line)).filter(line => line?.type === 'version-upload');
+  gate(entries.length === 1, 'upload', 'saída do Wrangler: version-upload ausente ou repetido');
+  const [entry] = entries;
+  const checks = {
+    version: entry.version === 1,
+    worker_name: entry.worker_name === WORKER,
+    worker_name_overridden: entry.worker_name_overridden === false,
+    wrangler_environment: !entry.wrangler_environment,
+    preview_url: entry.preview_url == null,
+    preview_alias_url: entry.preview_alias_url == null,
+    version_id: uuid.test(entry.version_id) && entry.version_id !== previous,
+  };
+  const failed = Object.keys(checks).find(field => !checks[field]);
+  gate(!failed, 'upload', `saída do Wrangler: campo ${failed} não comprovado`);
   return entry.version_id;
 }
 
