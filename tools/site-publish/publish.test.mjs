@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { build, scanContent, verify } from './package.mjs';
-import { checkCredential, checkDestination, checkEnvironment, checkTip, checkTrigger, destino, dryRunFlags, uploadFlags, failureDetail, lerDestino, request, StepError, uploadedVersion } from './publish.mjs';
+import { checkCredential, checkDestination, checkEnvironment, checkTip, checkTrigger, destino, dryRunFlags, uploadFlags, failureDetail, lerDestino, promotionProof, request, StepError, uploadedVersion } from './publish.mjs';
 
 const repo = destino.repo;
 const sha = 'a'.repeat(40);
@@ -262,4 +262,18 @@ test('the real upload omits --strict while the dry-run keeps it', () => {
   assert.ok(!uploadFlags(sha).includes('--strict'));
   assert.deepEqual(uploadFlags(sha), ['--tag', sha, '--keep-vars']);
   assert.ok(dryRunFlags.includes('--strict') && dryRunFlags.includes('--dry-run'));
+});
+
+test('the promotion read back from the deployment (the POST only returns its id) must be one deployment of the uploaded version at 100% and names only the failing field', () => {
+  const deployment = { id: '33333333-3333-4333-9333-333333333333', versions: [{ version_id: next, percentage: 100 }] };
+  promotionProof(deployment, deployment.id, next);
+  const rule = (result) => { try { promotionProof(result, deployment.id, next); } catch (error) { return error instanceof StepError ? error.rule : 'outro'; } return 'aceito'; };
+  assert.match(rule({ ...deployment, id: 'x' }), /campo id /);
+  assert.match(rule({ ...deployment, id: previous }), /campo id /);
+  assert.match(rule({ ...deployment, versions: [] }), /campo versions /);
+  assert.match(rule({ ...deployment, versions: deployment.versions.concat(deployment.versions) }), /campo versions /);
+  assert.match(rule({ ...deployment, versions: [{ version_id: previous, percentage: 100 }] }), /campo version_id /);
+  assert.match(rule({ ...deployment, versions: [{ version_id: next, percentage: 50 }] }), /campo percentage /);
+  assert.match(rule({ ...deployment, versions: [{ version_id: next, percentage: '100' }] }), /campo percentage /);
+  assert.match(rule({}), /campo id /);
 });
