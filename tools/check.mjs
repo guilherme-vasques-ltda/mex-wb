@@ -160,7 +160,7 @@ for (const f of planos) {
   ok(!/\bMEXE-\d|claude|gpt|gemini|capy/i.test(s), `${f}: sem texto de bastidor`);
   ok(s.includes('href="/plans/"') && s.includes('href="/pt/plans/"') && s.includes('href="/es/plans/"'), `${f}: seletor de idioma entre as 3 línguas`);
   const secao = (id) => s.match(new RegExp('id="plan-' + id + '"[\\s\\S]*?<\\/section>'))?.[0] ?? "";
-  ok(["light", "power", "teams"].every((id) => !/<a\b|href=/.test(secao(id)) && /<button[^>]*\bdisabled\b[^>]*>[^<]+<\/button>/.test(secao(id))), `${f}: botões do Light, do Power e do Teams desativados, sem link`);
+  ok(["light", "power", "teams"].every((id) => !/<a\b|href=/.test(secao(id)) && /<button[^>]*\sdisabled(?=[\s>])[^>]*>[^<]+<\/button>/.test(secao(id))), `${f}: botões do Light, do Power e do Teams desativados, sem link`);
   ok(!/cloud|nuvem|nube|\bssh\b/i.test(s.replace(/<head>[\s\S]*?<\/head>/, "")), `${f}: sem cloud, nuvem nem SSH no texto`);
   ok(!/composio|plugin/i.test(s), `${f}: não cita o Composio nem plugins`);
   ok(/limite inteligente|límite inteligente|smart limit/.test(secao("power")) && /limite inteligente|límite inteligente|smart limit/.test(secao("teams")), `${f}: Power e Teams com IA incluída e limite inteligente`);
