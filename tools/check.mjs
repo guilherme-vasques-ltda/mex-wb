@@ -143,7 +143,7 @@ for (const f of cloudPages) {
 const cloudJs = readFileSync(join(siteDir, "assets/cloud-waitlist.js"), "utf8");
 ok(/^var ENDPOINT = "(\/[^"]*)?";$/m.test(cloudJs), "assets/cloud-waitlist.js: ENDPOINT vazio (desligado) ou caminho da mesma origem");
 ok(!/innerHTML|outerHTML|insertAdjacentHTML|\beval\b|new Function|https?:\/\//.test(cloudJs), "assets/cloud-waitlist.js: sem innerHTML, eval nem endereço externo");
-for (const f of files.filter((x) => /\.(html|txt|xml|js|css)$/.test(x) && !cloudOwn.includes(x) && !/^(pt\/|es\/)?plans\//.test(x))) {
+for (const f of files.filter((x) => /\.(html|txt|xml|js|css)$/.test(x) && !cloudOwn.includes(x))) {
   const s = readFileSync(join(siteDir, f), "utf8");
   ok(!/\/cloud\/?["'<\s)]|cloud-waitlist|cloud\.css|Mexerica Cloud/i.test(s), `${f}: não menciona a página Mexerica Cloud`);
 }
@@ -159,9 +159,10 @@ for (const f of planos) {
   ok(!/rel="canonical"|hreflang="x-default"|rel="alternate"/.test(s), `${f}: sem canonical nem alternates`);
   ok(!/\bMEXE-\d|claude|gpt|gemini|capy/i.test(s), `${f}: sem texto de bastidor`);
   ok(s.includes('href="/plans/"') && s.includes('href="/pt/plans/"') && s.includes('href="/es/plans/"'), `${f}: seletor de idioma entre as 3 línguas`);
-  const planoCloud = s.match(/href="(\/(?:pt\/|es\/)?cloud\/)"/g) || [];
-  const cloudDaLingua = `href="/${f.startsWith("plans/") ? "" : f.split("/")[0] + "/"}cloud/"`;
-  ok(planoCloud.length === 2 && planoCloud.every((l) => l === cloudDaLingua), `${f}: Light e Teams levam à mesma página /cloud/ da língua`);
+  const botoes = ["plan-light", "plan-teams"].map((id) => s.match(new RegExp('id="' + id + '"[\\s\\S]*?<\\/section>'))?.[0] ?? "");
+  ok(botoes.every((b) => !/<a\b|href=/.test(b) && /<button[^>]*\bdisabled\b[^>]*>[^<]+<\/button>/.test(b)), `${f}: botões do Light e do Teams desativados, sem link`);
+  ok(!/cloud|nuvem|nube|\bssh\b/i.test(s.replace(/<head>[\s\S]*?<\/head>/, "")), `${f}: sem cloud, nuvem nem SSH no texto`);
+  ok(!/composio|plugin/i.test(s), `${f}: não cita o Composio nem plugins`);
   const externos = [...s.matchAll(/href="(https?:[^"]+)"/g)].map((m) => m[1]);
   ok(externos.every((h) => /^https:\/\/(github\.com\/guilherme-vasques-ltda\/mexerica-agents|accounts\.mexerica\.app\/waitlist|web\.mexerica\.app\/)$/.test(h)), `${f}: sem link de pagamento (só GitHub, lista de espera e login)`);
   ok(precos[f].every((p) => s.includes(p)), `${f}: preços do Light e do Teams (${precos[f].join(" e ")})`);
