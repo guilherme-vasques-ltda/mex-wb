@@ -219,6 +219,7 @@ ok(lig.acesso() === 0, "erros de JS: não toca em cookie, referrer nem storage")
 for (const [f, nome] of [["privacy", "PostHog"], ["privacidade", "PostHog"], ["es/privacy", "PostHog"], ["subprocessors", "PostHog"], ["subprocessadores", "PostHog"], ["es/subprocessors", "PostHog"]]) {
   const s = readFileSync(join(siteDir, f, "index.html"), "utf8");
   ok(s.includes(nome) && /turned off|not active|desligado|não ativo|desactivado|no activo/.test(s), f + ": cita " + nome + " e a captura do site como desligada");
+  ok(!/drops the IP|descarta o endereço IP|descarta la dirección IP|United States|Estados Unidos|Estados Unidos/.test(s.slice(s.indexOf("PostHog"))), f + ": não afirma descarte de IP nem região do PostHog");
   ok(/PostHog, Inc\./.test(s) && /hash/.test(s), f + ": PostHog, Inc. e identificador com hash da telemetria do app");
 }
 
