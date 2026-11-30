@@ -154,6 +154,18 @@ export function uploadedVersion(output, previous) {
   return entry.version_id;
 }
 
+export function promotionProof(result, version) {
+  const [entry] = result.versions ?? [];
+  const checks = {
+    id: uuid.test(result.id),
+    versions: result.versions?.length === 1,
+    version_id: entry?.version_id === version,
+    percentage: entry?.percentage === 100,
+  };
+  const failed = Object.keys(checks).find(field => !checks[field]);
+  gate(!failed, 'promoção', `campo ${failed} não confirmado; confira o histórico antes de repetir`);
+}
+
 export const dryRunFlags = ['--dry-run', '--strict', '--keep-vars'];
 export const uploadFlags = source => ['--tag', source, '--keep-vars'];
 
@@ -208,8 +220,7 @@ async function publish(env, target, scratch) {
     strategy: 'percentage', versions: [{ version_id: version, percentage: 100 }],
     annotations: { 'workers/message': `Publicação estática ${source}` },
   }, 'promoção');
-  gate(uuid.test(result.id) && result.versions?.length === 1 && result.versions[0].version_id === version &&
-    result.versions[0].percentage === 100, 'promoção', 'não confirmada; confira o histórico antes de repetir');
+  promotionProof(result, version);
   console.log(`Worker ${WORKER}: fonte ${source}, versão ${version}, anterior ${previous}, deployment ${result.id}.`);
 }
 
