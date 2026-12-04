@@ -2,6 +2,6 @@
   "name": "site-publish",
   "private": true,
   "dependencies": {
-    "wrangler": "4.167.0"
+    "wrangler": "4.171.0"
   }
 }
